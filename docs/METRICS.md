@@ -44,7 +44,7 @@ Es la referencia para la pantalla de Estadísticas, el informe profesional (`doc
 | `MoodLevel` | Ánimo 1–5 (5 caritas, `MoodLevel` enum) | Usuario | **Variable principal** de todas las métricas de ánimo | B |
 | `EmotionType` | Una de las 8 emociones (selección única) | Usuario | Distribución, emodiversidad, valencia/activación derivadas | B |
 | `SelectedEmotionTags` | JSON con la emoción elegida (selección única: repite `EmotionType`) | Usuario | Ninguno adicional | — |
-| `SelectedMotiveTags` | JSON con los motivos: hobbies del perfil + fijos (*Trabajo, Familia, Salud, Ocio, Relaciones, Estudio, Deporte*) + texto libre "Otro" | Usuario | Análisis de contexto | B |
+| `SelectedMotiveTags` | JSON con los motivos: fijos (*Trabajo, Familia, Salud, Ocio, Relaciones, Estudio, Deporte*) + aficiones del perfil sin repetir (`MotiveTags.ForProfile`; los deportes antiguos como "Football" cuentan como *Deporte*) + texto libre "Otro" | Usuario | Análisis de contexto | B |
 | `Notes` | Nota libre | Usuario | Solo en el informe si el usuario lo autoriza | — |
 | `IntensityLevel` | **Copia de `MoodLevel`** (`EmotionCheckController`) | — | **No se usa en métricas.** Se mantiene la columna por compatibilidad | — |
 | `PhotoPath`, `SongTitle`, `SongArtist` | Foto local / reservado | Usuario | No se analizan | — |

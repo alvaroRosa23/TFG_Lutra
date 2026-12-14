@@ -33,7 +33,7 @@ galaxias, nebulosa y vía láctea al fondo, Luna con cráteres en primer plano).
   dedo, **lentamente** (con suavizado; el anzuelo sigue al dedo con retraso).
 - Aparecen **zonas brillantes** en el espacio; mantener el anzuelo dentro de ellas **aumenta la
   probabilidad de rareza**.
-- **Picada**: aviso visual + vibración (+ sonido, pendiente). El jugador tiene **2 s** para tocar la pantalla.
+- **Picada**: aviso visual + vibración (`Haptics.Vibrate()`, respeta el ajuste "Vibración"; + sonido, pendiente). El jugador tiene **2 s** para tocar la pantalla.
   - Si no toca a tiempo: la estrella se escapa con un mensaje suave, sin castigo visual. Ese
     lanzamiento cuenta como perdido (ya no se puede alcanzar el 100 %).
 

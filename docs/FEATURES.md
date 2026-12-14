@@ -66,7 +66,7 @@ Delega en `DiaryController.OpenDiary()` al enfocarse.
 - Servicio lazy: `DataRepository`
 
 ### DiaryView
-`ShowMainView()` / `ShowEditorView(entry)` / `RefreshEntries(list, emptyMessage)` / `SetMonthNavigation(label, canPrev, canNext)` / `ShowDeleteConfirm(entry)` / `HideDeleteConfirm()` / `ClearSearch()` / `GetTitle()` / `GetContent()`.
+`ShowMainView()` / `ShowEditorView(entry)` / `RefreshEntries(list, emptyMessage, moodFor)` / `SetMonthNavigation(label, canPrev, canNext)` / `ShowDeleteConfirm(entry)` / `HideDeleteConfirm()` / `ClearSearch()` / `GetTitle()` / `GetContent()`.
 - Campos: `_previousMonthButton`, `_nextMonthButton`, `_monthLabel`, `_deleteConfirmPanel`, `_deleteConfirmLabel`, `_deleteConfirmButton`, `_deleteCancelButton`.
 - `_moodSprites` (5): caritas de la lista, de muy mal a muy bien (`Sprites/UI/Diary_screen/very_bad_icon` … `very_good_icon`). `RefreshEntries(list, emptyMessage, moodFor)` recibe el ánimo (1-5) de cada día: `DiaryController` lo toma de `ReportCalculator.DailySeries` (check-in de Día del usuario, el mismo dato que Estadísticas).
 - `_getEmotionColor(mood)` — mapa hardcoded de EmotionType a color; solo para el punto del editor

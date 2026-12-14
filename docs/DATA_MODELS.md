@@ -13,7 +13,7 @@ string       Notes                // texto libre del usuario (nullable)
 int          MoodLevel            // 1-5 (caritas del check-in)
 string       SelectedEmotionTags  // JSON array de strings
 string       SelectedMotiveTags   // JSON array de strings
-string       PhotoPath            // ruta local a foto adjunta (nullable)
+string       PhotoPath            // ruta local a foto adjunta (nullable). Sin uso: fotos = "Próximamente"
 string       SongTitle            // reservado para uso futuro
 string       SongArtist           // reservado para uso futuro
 RecordSource Source               // User=0 (defecto), RestoredFirestore=1, RestoredFirestoreHistory=2

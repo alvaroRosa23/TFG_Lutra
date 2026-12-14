@@ -61,6 +61,8 @@ Guía para Claude Code en este repositorio.
 | `ReportCalculator` | Todas las métricas de seguimiento (clase pura con tests); `ReportDataLoader.LoadAsync(from, to)` |
 | `Who5Scheduler` | Disponibilidad del WHO-5 (línea base y cada 14 días) → notificación anclada |
 | `StreakWarningChecker` | Programa aviso si racha ≥ 3 días sin check-in |
+| `RegistrationFlow` | Registro a medias: `IsPending`, `Complete()` al aceptar el consentimiento, `CancelAsync()` al abandonarlo (borra la cuenta recién creada) |
+| `Haptics` | `Vibrate()`: única forma de vibrar; respeta el ajuste "Vibración" |
 | `ScreenManager` | `NavigateTo` / `NavigateBack`, historial de pantallas |
 
 ### Estados de la aplicación (AppState)
@@ -82,6 +84,8 @@ Login correcto
         └── Sin check-in hoy → EmotionCheck
 
 Registro correcto → OnboardingProfile → Consent → EmotionCheck → MainMenu
+  └── Atrás en el primer paso del onboarding o "No acepto" → RegistrationFlow.CancelAsync → Login
+      (la cuenta recién creada se borra para que el email quede libre)
 
 Tras el arranque, el login y el onboarding se navega con ConsentGate.ContinueTo(destino):
 si el perfil no tiene el consentimiento de datos de salud vigente, pasa antes por Consent.
@@ -103,10 +107,12 @@ Assets/
 │   │   ├── Data/
 │   │   │   ├── Models/    (EmotionRecord, DiaryEntry, MinigameSession, UserProfile, enums...)
 │   │   │   ├── Persistence/ (DatabaseManager, DataRepository)
-│   │   │   └── ScriptableObjects/ (EmotionTheme, CultureColorOverride, MinigameDefinition, EmotionMinigameMap)
+│   │   │   └── ScriptableObjects/ (EmotionTheme, CultureColorOverride, MinigameDefinition, EmotionMinigameMap,
+│   │   │                          SliceableDefinition; FruitNinja/ = pompas, Minigames/ = definiciones)
 │   │   ├── Events/        (EventBus)
-│   │   ├── Systems/       (AuthManager, FirestoreManager, RewardSystem, StreakManager,
-│   │   │                   NotificationManager, SettingsManager, StreakWarningChecker)
+│   │   ├── Systems/       (AuthManager, FirestoreManager, CloudSync, RewardSystem, StreakManager,
+│   │   │                   NotificationManager, NotificationCenter, SettingsManager, StreakWarningChecker,
+│   │   │                   ConsentGate, RegistrationFlow, Haptics, SupportProtocol, Who5Scheduler)
 │   │   └── Utils/         (LutraBootstrapTest — eliminar antes del build)
 │   ├── Features/
 │   │   ├── Auth/          (Login, Register, OnboardingProfile)
@@ -119,12 +125,13 @@ Assets/
 │   │   ├── Notifications/ (centro de notificaciones)
 │   │   ├── Who5/          (cuestionario de bienestar WHO-5)
 │   │   ├── Consent/       (consentimiento de datos de salud)
-│   │   ├── MainMenu/      (MascotController)
+│   │   ├── MainMenu/      (MascotController, sin uso en la escena)
 │   │   └── Onboarding/    (legacy, mantener por compatibilidad)
 │   ├── Minigames/         (IMinigame, MinigameBase, MinigameLoader, MinigameResult)
 │   └── UI/
 │       ├── Screens/       (UIScreen, ScreenManager, MainMenuScreen, ChartsScreen)
-│       ├── Components/    (BottomNavBar, SafeAreaHandler, ToastNotification, StreakIconController...)
+│       ├── Components/    (BottomNavBar, SafeAreaHandler, ToastNotification, StreakIconPrefabSetup,
+│       │                   PasswordVisibilityToggle, SpriteFrameAnimator...)
 │       └── Theme/         (ThemeManager)
 ├── Plugins/SQLite/
 └── Scenes/Main.unity      (única escena; minijuegos como escenas aditivas)
@@ -224,7 +231,7 @@ Ver `docs/SYSTEMS.md` y `docs/FEATURES.md` para detalles de cada archivo.
 
 `ColorblindFeature` ya está añadido al `Renderer2D.asset` con el shader `Lutra/Colorblind`.
 
-**Minijuegos**: Beatmaker, BreathJump, FruitNinja y StarFisher implementados, con escenas montadas y jugables; los tres últimos con arte provisional (placeholders). StarFisher: faltan los paneles de la colección y el telescopio en SafeZone (la habitación panorámica ya está hecha; el libro va dentro de `RoomContent`). 4 por implementar (ver `docs/MINIGAMES.md` y `docs/STARFISHER.md`).
+**Minijuegos**: Beatmaker, BreathJump, FruitNinja y StarFisher implementados, con escenas montadas y jugables. El arte de diseño ya está en fondos, iconos y carátulas (tarjetas y panel de detalle) y en las pompas de FruitNinja; quedan elementos provisionales y audio en BreathJump y StarFisher. StarFisher: faltan los paneles de la colección y el telescopio en SafeZone (la habitación panorámica ya está hecha; el libro va dentro de `RoomContent`). 4 por implementar (ver `docs/MINIGAMES.md` y `docs/STARFISHER.md`).
 
 **Estadísticas, informe profesional y centro de notificaciones** (fases 1-7 completas en código, con tests, y montadas en Unity; falta la comprobación de edad ≥ 18): usuarios ≥ 18 años; un profesional usa Lutra con sus pacientes y el paciente exporta el informe (PDF + CSV). Antes de tocar `Features/Charts`, minijuegos (ánimo antes/después), recompensas o el diario, leer `docs/METRICS.md` y el registro de decisiones de `docs/ROADMAP.md`. Puntos clave:
 - Las estadísticas excluyen siempre los registros con `Source != RecordSource.User`

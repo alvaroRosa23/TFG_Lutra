@@ -6,11 +6,13 @@ La infraestructura base está lista (`IMinigame`, `MinigameBase`, `MinigameLoade
 
 **Beatmaker**: implementado y montado (escena `Assets/Scenes/Beatmaker.unity`).
 
-**BreathJump**: implementado y montado (escena `Assets/Scenes/BreathJump.unity`), jugable con arte provisional (placeholders).
+**BreathJump**: implementado y montado (escena `Assets/Scenes/BreathJump.unity`), jugable; fondo e indicador de respiración de diseño, resto provisional.
 
-**FruitNinja**: implementado y montado (escena `Assets/Scenes/FruitNinja.unity`), jugable con arte provisional; temática por decidir.
+**FruitNinja**: implementado y montado (escena `Assets/Scenes/FruitNinja.unity`), jugable; temática: la nutria explota pompas (arte de diseño). En la tarjeta aún se llama "Frutas Frutosas" (pendiente de confirmar, ver `ROADMAP.md`).
 
-**StarFisher**: implementado y montado (escena `Assets/Scenes/StarFisher.unity`), jugable con arte provisional.
+**StarFisher**: implementado y montado (escena `Assets/Scenes/StarFisher.unity`), jugable; fondo de diseño, resto provisional.
+
+Los cuatro tienen su icono (`MinigameDefinition.logo`, tarjeta) y su carátula (`previewImage`, panel de detalle).
 Pendientes: arte, audio y los paneles de la colección de estrellas y el telescopio en SafeZone
 (se harán con el rediseño de la Zona Segura). Diseño y guía en `docs/STARFISHER.md`.
 
@@ -23,13 +25,13 @@ El resto de carpetas de minijuegos están pendientes de implementar.
 | Orden | Carpeta | Mecánica | Emociones objetivo |
 |---|---|---|---|
 | 1 | `Unpacking/` | Ordenar objetos | tristeza, agotamiento |
-| 2 | `FruitNinja/` | Cortar objetos — **implementado** (arte provisional) | frustración, ira |
+| 2 | `FruitNinja/` | Explotar pompas — **implementado** | frustración, ira |
 | 3 | `Beatmaker/` | Secuenciador 8 pistas × 8 beats — **implementado** | tristeza, apatía |
 | 4 | `SandCastle/` | Arena + acelerómetro | estrés |
 | 5 | `FluidSim/` | Fluido interactivo | ansiedad |
-| 6 | `BreathJump/` | Plataformas con respiración como control — **implementado** (arte provisional) | ansiedad, agobio |
+| 6 | `BreathJump/` | Plataformas con respiración como control — **implementado** (arte en parte provisional) | ansiedad, agobio |
 | 7 | `Puzzle/` | Por definir | ansiedad, rumiación |
-| 8 | `StarFisher/` | Astronauta pesca estrellas con frases — **implementado** (arte provisional; `docs/STARFISHER.md`) | tristeza, soledad |
+| 8 | `StarFisher/` | Astronauta pesca estrellas con frases — **implementado** (arte en parte provisional; `docs/STARFISHER.md`) | tristeza, soledad |
 
 Crear las carpetas en `Assets/_Project/Minigames/`.
 
@@ -235,7 +237,7 @@ igual para todos los minijuegos (`MinigamesController._getRecordText`).
    de BPM, texto de puntuación y botón de salida.
 4. Registrar la escena en `MinigameLoader._minigameScenes` (`MinigameSceneData { type = Beatmaker, sceneName = "..." }`).
 
-## BreathJump (implementado, arte provisional)
+## BreathJump (implementado, arte en parte provisional)
 
 La nutria avanza hacia la derecha, subiendo suavemente, por plataformas generadas de forma
 procedural. Cada salto es **una respiración** con ritmo fijo **4-6** (inspirar 4 s, espirar 6 s).
@@ -468,7 +470,7 @@ mantener pulsado oscurece bordes y hace zoom, soltar salta y aterriza en el cent
 toques cortos no saltan, caer reaparece, el botón de salida vuelve a la lista y la meta abre
 PostMinigameScreen. Para probar rápido el final, bajar `breathsToComplete` a 3 en el Inspector.
 
-## FruitNinja (implementado, arte provisional)
+## FruitNinja (implementado, pompas de diseño)
 
 Temática: **la nutria explota pompas** (arte de diseño: `Sprites/Minigames/Bubble_ninja/bubble.png`).
 Los elementos son genéricos (`SliceableView` + `SliceableDefinition`). `FruitNinjaField._definitions`
@@ -590,7 +592,7 @@ estimada ya puesta a 120 s; el nombre visible "Frutas Frutosas" habrá que cambi
 `releaseEndSeconds` (10) y `calmStartSeconds` (20); para ver especiales, subir `specialChancePerWave` a 1
 y bajar `minSecondsBetweenSpecials`.
 
-## StarFisher (implementado, arte provisional)
+## StarFisher (implementado, arte en parte provisional)
 
 Documentación completa (diseño, reglas, probabilidades, persistencia, archivos y montaje paso a
 paso) en **`docs/STARFISHER.md`**. Resumen: 5 lanzamientos; barra de fuerza que oscila; espera de
