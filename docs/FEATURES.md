@@ -5,12 +5,17 @@
 ### LoginController + LoginScreen + LoginView
 - Tras login correcto con perfil: llama a `ThemeManager.SetActiveCulture(profile.Culture)`, `CloudSync.SyncAllAsync` (todo: diario, emociones, partidas, estrellas, inventario, monedas, preferencias) → comprueba check-in → navega
 - Perfil local de otra cuenta → `DeleteAllData` antes de restaurar
+- `OpenLogin` → `LoginView.ClearAll()`: email y contraseña vacíos al entrar (nunca se ven los del último usuario) y contraseña oculta.
+- Botón **Ver / Ocultar** dentro del campo de contraseña: `PasswordVisibilityToggle` (`UI/Components`), asignado en `LoginView._passwordToggle`.
 
 ### RegisterController + RegisterScreen + RegisterView
-Registro Firebase → navega a OnboardingProfile.
+Registro Firebase → navega a OnboardingProfile. `OpenRegister` vacía los campos.
+- **Registro a medias** (`RegistrationFlow`): la cuenta de Firebase se crea aquí, pero el registro termina al aceptar el consentimiento. Atrás en el primer paso del onboarding o "No acepto" en el consentimiento → `RegistrationFlow.CancelAsync()` borra la cuenta recién creada (datos locales, perfil de Firestore y usuario de Auth, reautenticando con las credenciales que `AuthManager` guarda solo en memoria) para que el email quede libre. Una cuenta sin perfil que llega por el login o al abrir la app solo cierra sesión (podría tener datos en Firestore que no se han podido leer).
 
 ### OnboardingProfileController + Screen + View
 5 pasos: nombre/apellido, fecha de nacimiento, cultura, hobbies, resumen; guarda en SQLite y crea el perfil en Firestore con el saldo inicial (`SaveUserProfile(profile, includeCoins: true)`, sin esperar).
+- `OpenOnboarding` → `OnboardingProfileView.ResetAll()`: campos vacíos, primera cultura marcada y **ninguna afición marcada** (en la escena estaban todas a `isOn`, por eso "elige al menos una" no frenaba).
+- Aficiones: 18 toggles en `Step3/HobbiesGrid`, en el mismo orden que `_hobbyTypes` (Deporte = `Fitness`, Cine, Videojuegos, Lectura, Música, Pintura, Fotografía, Escritura, Cocina, Manualidades, Jardinería, Idiomas = `Languages`, Baile, Meditación, Viajes, Pasear = `Hiking`, Teatro, Voluntariado). Si se añade o reordena un toggle, actualizar `_hobbyTypes` en el Inspector.
 - `_finishOnboarding`: llama a `ThemeManager.SetActiveCulture(profile.Culture)` tras guardar el perfil, antes de navegar a `EmotionCheck`
 
 ### OnboardingProfileData
@@ -33,7 +38,10 @@ DTO temporal entre pasos del onboarding.
 
 ### EmotionCheckView
 Tags de emoción como radio buttons (seleccionar uno deselecciona los demás de ambos contenedores).
-Por eso `SelectedEmotionTags` contiene solo la emoción elegida (repite `EmotionType`). Motivos: hobbies del perfil (nombre del enum) + fijos (`MotiveTags.Fixed`) + "Otro" con texto libre.
+Por eso `SelectedEmotionTags` contiene solo la emoción elegida (repite `EmotionType`).
+- Las 8 emociones se ven siempre en la misma cuadrícula (sin "Ver más"). Cuadrículas de emociones y motivos: 3 columnas, celdas 265×100, espaciado 16 (`GridLayoutGroup` en la escena); texto del `EmotionTagPrefab` a 40.
+- Motivos: `MotiveTags.ForProfile(hobbies)` → primero los fijos (`MotiveTags.Fixed`) y después las aficiones del perfil sin repetir (Deporte es fijo, así que la afición Deporte no se duplica) + "Otro" con texto libre.
+- Foto: el botón queda desactivado con el texto "Próximamente" debajo (`PhotoSection/ComingSoonLabel`); las fotos no se implementan.
 
 ### EmotionTagButton
 Tag seleccionable reutilizable.
@@ -60,10 +68,11 @@ Delega en `DiaryController.OpenDiary()` al enfocarse.
 ### DiaryView
 `ShowMainView()` / `ShowEditorView(entry)` / `RefreshEntries(list, emptyMessage)` / `SetMonthNavigation(label, canPrev, canNext)` / `ShowDeleteConfirm(entry)` / `HideDeleteConfirm()` / `ClearSearch()` / `GetTitle()` / `GetContent()`.
 - Campos: `_previousMonthButton`, `_nextMonthButton`, `_monthLabel`, `_deleteConfirmPanel`, `_deleteConfirmLabel`, `_deleteConfirmButton`, `_deleteCancelButton`.
-- `_getEmotionColor(mood)` — mapa hardcoded de EmotionType a hex color para el punto de color de las tarjetas
+- `_moodSprites` (5): caritas de la lista, de muy mal a muy bien (`Sprites/UI/Diary_screen/very_bad_icon` … `very_good_icon`). `RefreshEntries(list, emptyMessage, moodFor)` recibe el ánimo (1-5) de cada día: `DiaryController` lo toma de `ReportCalculator.DailySeries` (check-in de Día del usuario, el mismo dato que Estadísticas).
+- `_getEmotionColor(mood)` — mapa hardcoded de EmotionType a color; solo para el punto del editor
 
 ### DiaryEntryCard
-`SetupCard(entry, emotionColor)`; muestra título, fecha, preview (80 chars), punto de color. La tarjeta **no** es pulsable: botones `_editButton` / `_deleteButton` a la izquierda del punto de emoción → `OnEditClicked` / `OnDeleteClicked`.
+`SetupCard(entry, moodIcon)`; muestra título, fecha, preview (80 chars) y la **carita del ánimo de ese día** (`_emotionDot`; oculta si ese día no hubo check-in). La tarjeta **no** es pulsable: botones `_editButton` / `_deleteButton` a la izquierda de la carita → `OnEditClicked` / `OnDeleteClicked`.
 
 ### DiaryEntryPromptData
 ScriptableObject con 10 prompts de escritura.
@@ -117,7 +126,7 @@ Métodos públicos clave:
 - `EnterPlacementMode(PlacementType, bool revealValidPoint = false)` — bloquea raycasts del inventario, esconde barra y botón de inventario (CanvasGroup alfa 0; la barra no se desactiva porque el objeto arrastrado vuelve a ella), colorea PlacementPoints; con `revealValidPoint` (botón "Colocar") desliza hasta el primer punto válido si no se ve ninguno
 - `ExitPlacementMode()` — restaura raycasts e inventario, quita colores de modo colocación
 
-Filtro de tienda: `bool? _activeShopFilter` — `null` = mostrar todos (defecto al abrir), `false` = solo Decoración, `true` = solo Accesorios. Solo se filtra al pulsar un tab de categoría explícitamente.
+Filtro de tienda: `bool? _activeShopFilter` — `null` = mostrar todos (defecto al abrir), `false` = solo Decoración, `true` = pestaña Accesorios. Los accesorios de la mascota **aún no se venden**: no aparecen en ninguna pestaña y la de Accesorios solo muestra "PRÓXIMAMENTE" (`_shopComingSoonLabel`, `Scroll View_Shop/ComingSoonLabel`).
 
 Eventos: `OnBuyRequested`, `OnBuyConfirmed`, `OnBuyCancelled`, `OnPlaceRequested`, `OnPlacementConfirmed`, `OnPlacementCancelled`, `OnSellInventoryRequested`, `OnRoomItemTapped`, `OnRemoveConfirmed`, `OnSellPreviewRequested`, `OnSellConfirmed`, `OnSellCancelled`, `OnDropReceived`
 
@@ -153,8 +162,11 @@ Eventos: `OnBuyRequested`, `OnBuyConfirmed`, `OnBuyCancelled`, `OnPlaceRequested
 
 ## Features/MainMenu
 
+### Nutria del menú
+`CenterArea/Otter/OtterIdle`: `Image` + `SpriteFrameAnimator` con los 41 fotogramas de `Sprites/Animations/animacion_nutria_iddle` (Group 1…39 y los dos `0041`) a 24 fps. `lower_body_otter_0` queda desactivado (la nutria era dos mitades estáticas).
+
 ### MascotController
-Animator, hashes pre-cacheados, idle aleatorio, EventBus.
+Animator, hashes pre-cacheados, idle aleatorio, EventBus. Pensado para el búho con Animator; **no está en la escena** (la nutria usa `SpriteFrameAnimator`).
 
 ---
 
@@ -164,26 +176,25 @@ Animator, hashes pre-cacheados, idle aleatorio, EventBus.
 `OnScreenFocused` delega en `MinigamesController.OpenMinigames()`; `AppState.Minigames`.
 
 ### MinigamesController
-Lógica de filtrado, búsqueda y recomendaciones.
+Búsqueda y recomendaciones (el filtro por etiquetas se quitó en dic. 2026).
 - Inspector: `_view` (MinigamesView), `_allMinigames` (MinigameDefinition[]), `_emotionMap` (EmotionMinigameMap)
 - `OpenMinigames()` — suscribe eventos de la vista, carga definiciones, calcula recomendadas por emoción actual
-- `_onSearchChanged(string)` / `_onFilterChanged(MinigameTag?)` — filtran `_allMinigames` y llaman a `_view.UpdateAllSection`
-- `_onFilterDropdownRequested()` — obtiene tags únicos con `_getDistinctTags()` y llama a `_view.ShowFilterDropdown`
+- `_onSearchChanged(string)` — filtra por nombre las dos secciones (`_applySearch`)
 - `_getRecordText(MinigameType)` — `DataRepository.GetBestRelaxationScore` → "Mejor puntuación: N" (0-100) o "Sin récord"; se consulta cada vez que se abre el panel de detalle
 
 ### MinigamesView
 UI del selector; campos serializados:
-- **Header**: `_searchInput`, `_filterButton`, `_filterDropdown` (GameObject), `_filterTagsContainer`
+- **Header**: `_searchInput`
 - **Recomendados**: `_recommendedSection` (GameObject on/off), `_recommendedContainer`
 - **Todos**: `_allMinigamesContainer`
 - **Panel detalle**: `_detailPanel`, `_detailTitle`, `_detailPreviewImage`, `_detailDescription`, `_detailTime`, `_detailRecord`, `_detailTagsContainer`, `_detailPlayButton`, `_detailCloseButton`
-- **Layout**: `_scrollViewRect` (RectTransform del ScrollView), `_filterDropdownRect` (RectTransform del panel dropdown)
 - **Prefabs**: `_minigameCardPrefab`, `_tagPrefab`
-- Dropdown dinámico: `ShowFilterDropdown` activa el panel y arranca corrutina `_adjustScrollViewAfterDropdown` que espera un frame, lee `_filterDropdownRect.rect.height` y ajusta `_scrollViewRect.offsetMax = (0, -(160 + height))`; `HideFilterDropdown` resetea a `(0, -160)`
+- El código **no** toca el `RectTransform` del Scroll View (el antiguo filtro le ponía `offsetMax = (0, -160)` al abrir la pantalla y lo desplazaba a la derecha, encima de la barra de búsqueda)
 - `_clearContainer` y `_populateContainer` siguen el patrón de layout obligatorio (ver CLAUDE.md)
 
 ### MinigameCard
 Card individual; campos: `_logoImage`, `_nameLabel`, `_timeNumberLabel`, `_timeUnitLabel`, `_tagsContainer`, `_tagPrefab`, `_cardButton`; método `Setup(MinigameDefinition, Action onClicked)`.
+Imágenes: `MinigameDefinition.logo` = icono de la tarjeta (`logo_*.png`, 195×195) y `previewImage` = foto de presentación del panel de detalle (`caratula_*.png`, 950×483). Asignadas en BeatMaker, BreathJump, FruitNinja y StarFisher.
 
 ### PostMinigameScreen
 Pantalla post-minijuego; `AppState.MinigameActive`.
@@ -239,13 +250,14 @@ Centro de notificaciones (`AppState.Notifications`). Especificación completa en
 `UIScreen`; `OnScreenFocused` → `NotificationsController.OpenNotifications()`. La barra inferior se oculta.
 
 ### NotificationsController
-Carga ancladas y la primera página (30, pide una más para saber si hay otra), marca como leídas las no ancladas al abrir y pagina con "Cargar más". Atrás → MainMenu. Acción de anclada según `NotificationType`: `Who5Available` → `AppState.Who5`.
+Carga ancladas y la primera página (30, pide una más para saber si hay otra), marca como leídas las no ancladas al abrir y pagina con "Cargar más". Atrás → MainMenu. Acción de anclada según `NotificationType`: `Who5Available` → `AppState.Who5`. Papelera → `NotificationCenter.Dismiss` sin confirmación.
 
 ### NotificationsView
-Campos: `_backButton`, `_pinnedSection`, `_pinnedContainer`, `_pinnedCardPrefab`, `_listContainer`, `_cardPrefab`, `_groupHeaderPrefab`, `_loadMoreButton`, `_emptyState` y sprites opcionales por tipo/origen. Agrupa por "Hoy", "Ayer", "Esta semana" y fecha. Eventos: `OnBackRequested`, `OnLoadMoreRequested`, `OnActionRequested(AppNotification)`.
+Campos: `_backButton`, `_pinnedSection`, `_pinnedContainer`, `_pinnedCardPrefab`, `_listContainer`, `_cardPrefab`, `_groupHeaderPrefab`, `_loadMoreButton`, `_emptyState` y sprites opcionales por tipo/origen. Agrupa por "Hoy", "Ayer", "Esta semana" y fecha. Eventos: `OnBackRequested`, `OnLoadMoreRequested`, `OnActionRequested(AppNotification)`, `OnDeleteRequested(AppNotification)`. Al borrar quita la tarjeta al momento y la cabecera de grupo si se queda vacía.
 
 ### NotificationCard
-Icono, título, cuerpo, hora, `_unreadDot` y `_actionButton`/`_actionLabel` opcionales. `Setup(notification, icon, timeText, actionText)`.
+Icono, título, cuerpo, hora, `_unreadDot`, `_actionButton`/`_actionLabel` y `_deleteButton` (papelera) opcionales. `Setup(notification, icon, timeText, actionText)`. La papelera solo aparece si `AppNotification.CanBeDismissed` (no en el WHO-5 pendiente).
+- `PinnedNotificationPrefab`: su `HorizontalLayoutGroup` controla la altura de los hijos (*Control Child Size → Height*); sin eso la columna de textos se quedaba con la altura del editor y el texto y el botón del WHO-5 se solapaban.
 
 ### NotificationTimeFormatter
 Clase pura: `GroupLabel(createdAt, today)` y `TimeText(createdAt, today)`.
@@ -276,7 +288,7 @@ Consentimiento de datos de salud (`AppState.Consent`). Especificación en `docs/
 
 ### ConsentScreen / ConsentController / ConsentView / ConsentTexts
 - `ConsentScreen.OnScreenFocused` → `ConsentController.OpenConsent()` (rellena textos, casilla obligatoria desmarcada y la del diario marcada).
-- Aceptar → `ConsentGate.SaveConsent(diaryAnalysis)` → `TransitionTo(ConsentGate.PendingTarget)`. No acepto → `AuthManager.Logout()` + toast + Login.
+- Aceptar → `ConsentGate.SaveConsent(diaryAnalysis)` → `RegistrationFlow.Complete()` → `TransitionTo(ConsentGate.PendingTarget)`. No acepto → si es un registro a medias, `RegistrationFlow.CancelAsync()` (borra la cuenta) + toast `RegistrationCancelledToast`; si no, `AuthManager.Logout()` + toast. Después, Login.
 - `ConsentView`: `_titleLabel`, `_bodyLabel` (rich text), `_requiredToggle` / `_requiredLabel`, `_diaryAnalysisToggle` / `_diaryAnalysisLabel`, `_continueButton` (solo activo con la obligatoria), `_declineButton`.
 - `ConsentTexts`: todos los textos. Si cambian, subir `ConsentGate.CurrentVersion`.
 
@@ -287,6 +299,8 @@ Consentimiento de datos de salud (`AppState.Consent`). Especificación en `docs/
 `SettingsController`, `SettingsView`, `SettingsScreen` — `AppState.Settings`.
 - Exportar datos: `SettingsManager.ExportUserData()` genera `lutra_datos.json` con todos los datos (perfil, registros, diario, partidas, cuestionarios, notificaciones) y se comparte con `FileSharer`.
 - Ayuda y privacidad: `_helpResourcesButton` → `SupportDialog.ShowResources()`; `_diaryAnalysisToggle` → `ConsentGate.SetDiaryAnalysis` (se carga del perfil en `OpenSettings`).
+- Sin modo oscuro (quitado en dic. 2026; `RowDarkMode` desactivado en la escena).
+- Vibración: `_hapticsToggle` → `OnHapticsSettingsChanged` → `SettingsManager.UpdateHaptics`. Antes el toggle lanzaba el evento de apariencia y no se guardaba. Lo lee `Haptics` (ver `SYSTEMS.md`).
 
 ---
 

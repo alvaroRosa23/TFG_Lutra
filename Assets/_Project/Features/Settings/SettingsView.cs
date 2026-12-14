@@ -22,7 +22,6 @@ namespace Lutra.Features.Settings
         [SerializeField] private TextMeshProUGUI _reminderTimeLabel;
 
         [Header("Apariencia")]
-        [SerializeField] private Toggle _darkModeToggle;
 
         [Header("Accesibilidad")]
         [SerializeField] private Toggle _hapticsToggle;
@@ -98,8 +97,8 @@ namespace Lutra.Features.Settings
         /// <summary>notificationsEnabled, reminderHour, reminderMinute</summary>
         public event Action<bool, int, int>        OnNotificationSettingsChanged;
 
-        /// <summary>darkMode, reduceAnimations, fontSize, highContrast</summary>
-        public event Action<bool, bool, int, bool> OnAppearanceSettingsChanged;
+        /// <summary>Vibración activada o no.</summary>
+        public event Action<bool>                  OnHapticsSettingsChanged;
 
         /// <summary>musicVolume [0-1], sfxVolume [0-1]</summary>
         public event Action<float, float>          OnAudioSettingsChanged;
@@ -126,7 +125,6 @@ namespace Lutra.Features.Settings
         // ── Estado interno ─────────────────────────────────────────────
 
         private Coroutine     _feedbackCoroutine;
-        private int           _currentFontSize     = 1;
         private ColorblindMode _activeColorblind   = ColorblindMode.None;
         private string        _activeLanguage      = "es";
 
@@ -145,7 +143,6 @@ namespace Lutra.Features.Settings
             _notificationsToggle?.onValueChanged.AddListener(_onNotificationToggleChanged);
 
             // Apariencia
-            _darkModeToggle?.onValueChanged.AddListener(_onAppearanceChanged);
             _hapticsToggle?.onValueChanged.AddListener(_onHapticsChanged);
 
             // Audio
@@ -221,7 +218,6 @@ namespace Lutra.Features.Settings
             _diaryAnalysisToggle?.onValueChanged.RemoveAllListeners();
             _reminderHourSlider?.onValueChanged.RemoveAllListeners();
             _notificationsToggle?.onValueChanged.RemoveAllListeners();
-            _darkModeToggle?.onValueChanged.RemoveAllListeners();
             _hapticsToggle?.onValueChanged.RemoveAllListeners();
             _musicVolumeSlider?.onValueChanged.RemoveAllListeners();
             _sfxVolumeSlider?.onValueChanged.RemoveAllListeners();
@@ -248,7 +244,7 @@ namespace Lutra.Features.Settings
             _deleteAccountConfirm2No?.onClick.RemoveAllListeners();
 
             OnNotificationSettingsChanged = null;
-            OnAppearanceSettingsChanged   = null;
+            OnHapticsSettingsChanged      = null;
             OnAudioSettingsChanged        = null;
             OnColorblindModeChanged       = null;
             OnLanguageChanged             = null;
@@ -268,11 +264,8 @@ namespace Lutra.Features.Settings
         {
             if (settings == null) return;
 
-            _currentFontSize = settings.FontSize;
-
             // Desactivar listeners temporalmente para evitar disparar eventos durante la carga
             _silentSetToggle(_notificationsToggle, settings.NotificationsEnabled);
-            _silentSetToggle(_darkModeToggle,      settings.DarkMode);
             _silentSetToggle(_hapticsToggle,       settings.HapticsEnabled);
 
             if (_reminderHourSlider != null)
@@ -364,16 +357,9 @@ namespace Lutra.Features.Settings
 
         // ── Handlers de apariencia ─────────────────────────────────────
 
-        private void _onAppearanceChanged(bool _)
-        {
-            bool dark = _darkModeToggle != null && _darkModeToggle.isOn;
-            OnAppearanceSettingsChanged?.Invoke(dark, false, _currentFontSize, false);
-        }
-
         private void _onHapticsChanged(bool enabled)
         {
-            bool dark = _darkModeToggle != null && _darkModeToggle.isOn;
-            OnAppearanceSettingsChanged?.Invoke(dark, false, _currentFontSize, false);
+            OnHapticsSettingsChanged?.Invoke(enabled);
         }
 
         // ── Handlers de audio ──────────────────────────────────────────

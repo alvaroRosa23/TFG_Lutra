@@ -464,6 +464,7 @@ MonoBehaviour:
   _timeLabel: {fileID: 9219744246111371988}
   _unreadDot: {fileID: 7367221656314042227}
   _actionButton: {fileID: 0}
+  _deleteButton: {fileID: 6289994333618155728}
   _actionLabel: {fileID: 0}
 --- !u!1 &5107708539975190535
 GameObject:

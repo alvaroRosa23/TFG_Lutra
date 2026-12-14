@@ -106,7 +106,8 @@ namespace Lutra.Minigames
             float diameter = _tuning.baseDiameter * request.sizeScale * (definition != null ? definition.sizeMultiplier : 1f);
             Sprite sprite = definition != null && definition.sprite != null ? definition.sprite : _circleSprite;
             Color  color  = definition != null ? definition.color : _randomFallbackColor();
-            item.Setup(sprite, color, diameter, request.kind, _markerColor(request.kind));
+            item.Setup(sprite, color, diameter, request.kind, _markerColor(request.kind),
+                       definition != null && definition.popsOnSlice);
 
             _computeLaunch(request, diameter * 0.5f, out var position, out var velocity, out float gravity);
             item.Launch(position, velocity, gravity, request.spin);

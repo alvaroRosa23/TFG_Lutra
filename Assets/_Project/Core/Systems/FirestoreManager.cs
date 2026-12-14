@@ -567,7 +567,8 @@ namespace Lutra.Core.Systems
                 { "sourceRef",  notification.SourceRef },
                 { "isRead",     notification.IsRead },
                 { "isPinned",   notification.IsPinned },
-                { "resolvedAt", notification.ResolvedAt?.ToString("o") }
+                { "resolvedAt", notification.ResolvedAt?.ToString("o") },
+                { "dismissed",  notification.IsDismissed }
             });
         }
 
@@ -598,7 +599,8 @@ namespace Lutra.Core.Systems
                         SourceRef  = _nullableString(d, "sourceRef"),
                         IsRead     = d.TryGetValue("isRead",   out var read)   && read   is bool r && r,
                         IsPinned   = d.TryGetValue("isPinned", out var pinned) && pinned is bool p && p,
-                        ResolvedAt = _tryParseTimestamp(d, "resolvedAt", out var resolvedAt) ? resolvedAt : (DateTime?)null
+                        ResolvedAt = _tryParseTimestamp(d, "resolvedAt", out var resolvedAt) ? resolvedAt : (DateTime?)null,
+                        IsDismissed = d.TryGetValue("dismissed", out var dismissed) && dismissed is bool x && x
                     });
                 }
                 return notifications;

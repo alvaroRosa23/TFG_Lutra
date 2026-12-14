@@ -9,13 +9,15 @@ namespace Lutra.Features.Diary
 {
     /// <summary>
     /// Tarjeta de una entrada en la lista del diario. La tarjeta no es pulsable: la edición y el
-    /// borrado se hacen con sus dos botones, a la izquierda del punto de emoción.
+    /// borrado se hacen con sus dos botones, a la izquierda de la carita del ánimo de ese día
+    /// (oculta si ese día no hubo check-in).
     /// </summary>
     public class DiaryEntryCard : MonoBehaviour
     {
         [SerializeField] private TextMeshProUGUI _titleLabel;
         [SerializeField] private TextMeshProUGUI _dateLabel;
         [SerializeField] private TextMeshProUGUI _previewLabel;
+        [Tooltip("Carita del ánimo del día")]
         [SerializeField] private Image           _emotionDot;
         [SerializeField] private Button          _editButton;
         [SerializeField] private Button          _deleteButton;
@@ -37,7 +39,7 @@ namespace Lutra.Features.Diary
             _deleteButton?.onClick.RemoveAllListeners();
         }
 
-        public void SetupCard(DiaryEntry entry, Color emotionColor)
+        public void SetupCard(DiaryEntry entry, Sprite moodIcon)
         {
             _entry = entry;
 
@@ -60,7 +62,15 @@ namespace Lutra.Features.Diary
                     : entry.Content ?? "";
 
             if (_emotionDot != null)
-                _emotionDot.color = emotionColor;
+            {
+                _emotionDot.enabled = moodIcon != null;
+                if (moodIcon != null)
+                {
+                    _emotionDot.sprite         = moodIcon;
+                    _emotionDot.color          = Color.white;
+                    _emotionDot.preserveAspect = true;
+                }
+            }
         }
     }
 }

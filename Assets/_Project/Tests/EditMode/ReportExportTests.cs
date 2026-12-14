@@ -164,7 +164,7 @@ namespace Lutra.Tests
                                                                "who5.csv", "diario_semanal.csv", "avisos_apoyo.csv", "LEEME.txt" });
             Assert.IsFalse(without.ContainsKey("diario.csv"));
             StringAssert.DoesNotContain("mi perro", without["registros.csv"]);
-            StringAssert.Contains("Football|Otros", without["registros.csv"]);
+            StringAssert.Contains("Deporte|Otros", without["registros.csv"]);
             StringAssert.DoesNotContain("reunión", without["registros.csv"]);
 
             var with = ReportCsvBuilder.Build(input, data, includeNotes: true, appVersion: "1.0").ToDictionary(f => f.name, f => f.content);

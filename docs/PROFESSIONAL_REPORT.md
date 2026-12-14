@@ -76,7 +76,7 @@ Código: `Features/Who5/` (`Who5Questionnaire` con ítems, puntuación y calenda
 ### 3.3 Flujo
 
 ```
-Centro de notificaciones → notificación anclada "Cuestionario de bienestar" → [Hacer ahora]
+Centro de notificaciones → notificación anclada "Cuestionario de bienestar" → [Completar]
   → Who5Screen (AppState.Who5, sin barra inferior)
       Introducción: "Piensa en cómo te has sentido durante las últimas dos semanas…" → [Empezar]
       5 ítems, uno por pantalla: progreso "Pregunta N de 5", 6 opciones, [Anterior] / [Siguiente]

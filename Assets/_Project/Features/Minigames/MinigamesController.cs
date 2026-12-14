@@ -35,7 +35,6 @@ namespace Lutra.Features.Minigames
 
         private EmotionType  _currentEmotion;
         private string       _currentSearch = string.Empty;
-        private MinigameTag? _currentFilter;
 
         // ── Unity lifecycle ────────────────────────────────────────────
 
@@ -63,9 +62,7 @@ namespace Lutra.Features.Minigames
             try
             {
                 _view?.HideDetailPanel();
-                _view?.HideFilterDropdown();
                 _currentSearch = string.Empty;
-                _currentFilter = null;
 
                 var lastRecord  = await DataRepo.GetLastEmotion();
                 _currentEmotion = lastRecord != null ? lastRecord.EmotionType : EmotionType.Calm;
@@ -104,15 +101,8 @@ namespace Lutra.Features.Minigames
         private void _onSearchChanged(string query)
         {
             _currentSearch = query ?? string.Empty;
-            _view?.UpdateAllSection(_getFilteredAll(_currentSearch, _currentFilter));
-            _view?.UpdateRecommendedSection(_applyFilters(_getRecommended(_currentEmotion), _currentSearch, _currentFilter));
-        }
-
-        private void _onFilterChanged(MinigameTag? tag)
-        {
-            _currentFilter = tag;
-            _view?.UpdateAllSection(_getFilteredAll(_currentSearch, _currentFilter));
-            _view?.UpdateRecommendedSection(_applyFilters(_getRecommended(_currentEmotion), _currentSearch, _currentFilter));
+            _view?.UpdateAllSection(_getFilteredAll(_currentSearch));
+            _view?.UpdateRecommendedSection(_applySearch(_getRecommended(_currentEmotion), _currentSearch));
         }
 
         private void _onCardSelected(MinigameDefinition def)
@@ -133,15 +123,10 @@ namespace Lutra.Features.Minigames
 
         private void _onPlayRequested(MinigameType type) => _ = StartMinigame(type);
 
-        private void _onFilterDropdownRequested()
-        {
-            _view?.ShowFilterDropdown(_getDistinctTags());
-        }
-
         private void _onCurrentEmotionChanged(EmotionType emotion)
         {
             _currentEmotion = emotion;
-            _view?.UpdateRecommendedSection(_applyFilters(_getRecommended(emotion), _currentSearch, _currentFilter));
+            _view?.UpdateRecommendedSection(_applySearch(_getRecommended(emotion), _currentSearch));
         }
 
         // ── Suscripciones ──────────────────────────────────────────────
@@ -149,21 +134,17 @@ namespace Lutra.Features.Minigames
         private void _subscribeToView()
         {
             if (_view == null) return;
-            _view.OnSearchChanged           += _onSearchChanged;
-            _view.OnFilterChanged           += _onFilterChanged;
-            _view.OnCardSelected            += _onCardSelected;
-            _view.OnPlayRequested           += _onPlayRequested;
-            _view.OnFilterDropdownRequested += _onFilterDropdownRequested;
+            _view.OnSearchChanged += _onSearchChanged;
+            _view.OnCardSelected  += _onCardSelected;
+            _view.OnPlayRequested += _onPlayRequested;
         }
 
         private void _unsubscribeFromView()
         {
             if (_view == null) return;
-            _view.OnSearchChanged           -= _onSearchChanged;
-            _view.OnFilterChanged           -= _onFilterChanged;
-            _view.OnCardSelected            -= _onCardSelected;
-            _view.OnPlayRequested           -= _onPlayRequested;
-            _view.OnFilterDropdownRequested -= _onFilterDropdownRequested;
+            _view.OnSearchChanged -= _onSearchChanged;
+            _view.OnCardSelected  -= _onCardSelected;
+            _view.OnPlayRequested -= _onPlayRequested;
         }
 
         // ── Helpers ────────────────────────────────────────────────────
@@ -192,10 +173,10 @@ namespace Lutra.Features.Minigames
             return result;
         }
 
-        private List<MinigameDefinition> _getFilteredAll(string query, MinigameTag? filterTag)
-            => _applyFilters(new List<MinigameDefinition>(_allMinigames ?? Array.Empty<MinigameDefinition>()), query, filterTag);
+        private List<MinigameDefinition> _getFilteredAll(string query)
+            => _applySearch(new List<MinigameDefinition>(_allMinigames ?? Array.Empty<MinigameDefinition>()), query);
 
-        private static List<MinigameDefinition> _applyFilters(List<MinigameDefinition> source, string query, MinigameTag? filterTag)
+        private static List<MinigameDefinition> _applySearch(List<MinigameDefinition> source, string query)
         {
             var result = new List<MinigameDefinition>();
 
@@ -207,34 +188,7 @@ namespace Lutra.Features.Minigames
                     !def.displayName.Contains(query, StringComparison.OrdinalIgnoreCase))
                     continue;
 
-                if (filterTag.HasValue)
-                {
-                    if (def.tags == null) continue;
-                    bool hasTag = false;
-                    foreach (var tag in def.tags)
-                        if (tag == filterTag.Value) { hasTag = true; break; }
-                    if (!hasTag) continue;
-                }
-
                 result.Add(def);
-            }
-
-            return result;
-        }
-
-        private List<MinigameTag> _getDistinctTags()
-        {
-            var result = new List<MinigameTag>();
-            var seen   = new HashSet<MinigameTag>();
-
-            if (_allMinigames == null) return result;
-
-            foreach (var def in _allMinigames)
-            {
-                if (def?.tags == null) continue;
-                foreach (var tag in def.tags)
-                    if (seen.Add(tag))
-                        result.Add(tag);
             }
 
             return result;

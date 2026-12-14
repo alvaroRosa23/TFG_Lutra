@@ -109,7 +109,7 @@ Envío completo de una escala validada (WHO-5). Enum `ScaleType { Who5 = 0 }`. C
 ## Clases auxiliares de modelos (`Core/Data/Models/`)
 
 - **`EmotionCircumplex`**: `ValenceOf()` (`Valence`: Unpleasant / Mixed / Pleasant), `ArousalOf()` (`Arousal`: Low / High), `QuadrantOf()` (`AffectQuadrant`: Tension, LowMood, Calm, Enthusiasm, Mixed). Derivación teórica (`docs/METRICS.md` §3.1).
-- **`MotiveTags`**: `Fixed` (motivos fijos del check-in), `Parse(json)`, `GroupKey(tag)` (hobby o fijo → él mismo; texto libre → "Otros"), `DisplayName(key)`.
+- **`MotiveTags`**: `Fixed` (motivos fijos del check-in), `ForProfile(hobbies)` (motivos del check-in: fijos + aficiones sin repetir), `KeyForHobby(hobby)` (el fijo con el mismo nombre —Deporte— o el nombre del enum canónico), `Parse(json)`, `GroupKey(tag)` (fijo → él mismo; afición → `KeyForHobby`, así "Football" antiguo cuenta como "Deporte"; texto libre → "Otros"), `DisplayName(key)`.
 - **`UserProfile.Preferences`** — claves en uso: `consentVersion`, `consentDate`, `diaryLanguageAnalysis` (`ConsentGate`), `lastDiaryRewardDate` (`DiaryController`), `featherColorIndex`, `mascotAccessoryId` (`MascotCustomizer`), `appSettings` (JSON de `AppSettings`: todos los ajustes del usuario, `SettingsManager`).
 
 ---
@@ -166,12 +166,13 @@ Nombres en español: usar siempre las extensiones `ToDisplayName()` de `EmotionT
 Descarga, Energia, Respiracion, Calma, Ritmo, Foco, Orden, Tierra, Flujo, Relax, Logica, Contemplacion
 ```
 
-### HobbyType (25 valores)
+### HobbyType (26 valores)
 ```
 Football, Basketball, Tennis, Swimming, Cycling, Running, Yoga, Dancing, Cooking, Reading,
 Gaming, Music, Drawing, Photography, Traveling, Hiking, Meditation, Writing, Cinema, Theater,
-Crafts, Gardening, Volunteering, Fitness, Surfing
+Crafts, Gardening, Volunteering, Fitness, Surfing, Languages
 ```
+El onboarding ofrece 18 (ver `FEATURES.md` → OnboardingProfile): `Fitness` ("Deporte") agrupa todos los deportes. Los deportes sueltos (`Football`…`Running`, `Yoga`, `Surfing`) ya no se ofrecen, pero se mantienen porque hay perfiles y registros con ellos: `Canonical()` los convierte en `Fitness` y `ToDisplayName()` usa el nombre del canónico. Los nuevos valores van siempre al final.
 
 ### CultureType
 ```

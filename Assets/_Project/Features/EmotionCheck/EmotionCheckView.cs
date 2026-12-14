@@ -11,7 +11,7 @@ namespace Lutra.Features.EmotionCheck
 {
     /// <summary>
     /// Vista del check-in emocional. Gestiona los 5 niveles de ánimo, los tags de emoción
-    /// y motivo, la foto opcional y el botón de confirmar.
+    /// y motivo y el botón de confirmar. La foto queda como "Próximamente" (botón desactivado).
     /// No contiene lógica de negocio; delega en EmotionCheckController.
     /// </summary>
     public class EmotionCheckView : MonoBehaviour
@@ -32,9 +32,6 @@ namespace Lutra.Features.EmotionCheck
         [Header("Emociones")]
         [SerializeField] private Transform   _emotionTagsContainer;
         [SerializeField] private GameObject  _emotionTagPrefab;
-        [SerializeField] private Button      _seeMoreEmotionsButton;
-        [Tooltip("Obsoleto: las emociones extra van en _emotionTagsContainer. Se mantiene oculto.")]
-        [SerializeField] private GameObject  _extraEmotionsPanel;
 
         [Header("Motivo")]
         [SerializeField] private Transform      _motiveTagsContainer;
@@ -43,9 +40,8 @@ namespace Lutra.Features.EmotionCheck
         [SerializeField] private GameObject     _otherMotiveInputPanel;
         [SerializeField] private TMP_InputField _otherMotiveInput;
 
-        [Header("Foto")]
+        [Header("Foto (próximamente)")]
         [SerializeField] private Button     _addPhotoButton;
-        [SerializeField] private Image      _photoPreview;
         [SerializeField] private GameObject _photoPreviewPanel;
 
         [Header("Confirmar")]
@@ -67,16 +63,9 @@ namespace Lutra.Features.EmotionCheck
         private bool         _emotionSelected    = false;
         private List<string> _selectedEmotionTags = new();
         private List<string> _selectedMotiveTags  = new();
-        private string       _photoPath           = null;
 
         private List<EmotionTagButton> _emotionTagButtons = new();
         private List<EmotionTagButton> _motiveTagButtons  = new();
-        private List<(GameObject go, EmotionType emotion)> _extraEmotionTags = new();
-        private bool _extraEmotionsShown = false;
-
-        private const int    VisibleEmotionCount = 6;
-        private const string SeeMoreText         = "Ver más";
-        private const string SeeLessText         = "Ver menos";
 
         // ── Unity lifecycle ────────────────────────────────────────────
 
@@ -104,9 +93,7 @@ namespace Lutra.Features.EmotionCheck
 
             _backButton?.onClick.RemoveAllListeners();
             _confirmButton?.onClick.RemoveAllListeners();
-            _seeMoreEmotionsButton?.onClick.RemoveAllListeners();
             _otherMotiveButton?.onClick.RemoveAllListeners();
-            _addPhotoButton?.onClick.RemoveAllListeners();
             _otherMotiveInput?.onEndEdit.RemoveAllListeners();
         }
 
@@ -131,10 +118,13 @@ namespace Lutra.Features.EmotionCheck
             _emotionSelected   = false;
             _selectedEmotionTags.Clear();
             _selectedMotiveTags.Clear();
-            _photoPath = null;
             ClearError();
 
-            _setExtraEmotionsShown(false);
+            foreach (var btn in _emotionTagButtons)
+                if (btn != null) btn.SetSelected(false);
+            foreach (var btn in _motiveTagButtons)
+                if (btn != null) btn.SetSelected(false);
+
             if (_otherMotiveInputPanel != null)
             {
                 _otherMotiveInputPanel.SetActive(false);
@@ -153,8 +143,8 @@ namespace Lutra.Features.EmotionCheck
         }
 
         /// <summary>
-        /// Recrea los tags de motivo: primero los hobbies del perfil,
-        /// luego los contextos fijos.
+        /// Recrea los tags de motivo: los fijos y después las aficiones del perfil, sin repetir
+        /// (MotiveTags.ForProfile).
         /// </summary>
         public void LoadUserHobbies(List<HobbyType> hobbies)
         {
@@ -167,11 +157,8 @@ namespace Lutra.Features.EmotionCheck
             _motiveTagButtons.Clear();
             _selectedMotiveTags.Clear();
 
-            foreach (var hobby in hobbies)
-                _spawnMotiveTag(hobby.ToString(), hobby.ToDisplayName());
-
-            foreach (var tag in MotiveTags.Fixed)
-                _spawnMotiveTag(tag, tag);
+            foreach (var (key, display) in MotiveTags.ForProfile(hobbies))
+                _spawnMotiveTag(key, display);
 
             // Forzar recálculo del layout en orden correcto
             Canvas.ForceUpdateCanvases();
@@ -203,16 +190,9 @@ namespace Lutra.Features.EmotionCheck
             Canvas.ForceUpdateCanvases();
         }
 
-        /// <summary>
-        /// Instancia los 8 EmotionType como tags en el mismo contenedor; a partir del 6.º
-        /// quedan ocultos hasta pulsar "Ver más", así la cuadrícula crece hacia abajo.
-        /// </summary>
+        /// <summary>Instancia los 8 EmotionType como tags, todos visibles en la misma cuadrícula.</summary>
         public void LoadEmotionTags()
         {
-            Debug.Log($"[EmotionCheckView] LoadEmotionTags called. " +
-                      $"Container: {_emotionTagsContainer != null}, " +
-                      $"Prefab: {_emotionTagPrefab != null}, " +
-                      $"ExtraPanel: {_extraEmotionsPanel != null}");
             if (_emotionTagPrefab == null || _emotionTagsContainer == null) return;
 
             for (int i = _emotionTagsContainer.childCount - 1; i >= 0; i--)
@@ -222,15 +202,10 @@ namespace Lutra.Features.EmotionCheck
                       $"Hijos restantes: {_emotionTagsContainer.childCount}");
 
             _emotionTagButtons.Clear();
-            _extraEmotionTags.Clear();
 
-            var emotions = (EmotionType[])Enum.GetValues(typeof(EmotionType));
-            for (int i = 0; i < emotions.Length; i++)
+            foreach (EmotionType emotion in Enum.GetValues(typeof(EmotionType)))
             {
-                var emotion = emotions[i];
-                var go      = Instantiate(_emotionTagPrefab, _emotionTagsContainer, false);
-                if (i >= VisibleEmotionCount)
-                    _extraEmotionTags.Add((go, emotion));
+                var go = Instantiate(_emotionTagPrefab, _emotionTagsContainer, false);
 
                 var btn = go.GetComponent<EmotionTagButton>();
                 if (btn == null) continue;
@@ -270,19 +245,6 @@ namespace Lutra.Features.EmotionCheck
                 _emotionTagButtons.Add(btn);
             }
 
-            Debug.Log($"[EmotionCheckView] Tags instanciados: " +
-                      $"{_emotionTagsContainer.childCount} hijos en container");
-
-            foreach (Transform child in _emotionTagsContainer)
-            {
-                Debug.Log($"[EmotionCheckView] Tag: {child.name}, " +
-                          $"active: {child.gameObject.activeSelf}, " +
-                          $"pos: {child.localPosition}");
-            }
-
-            if (_extraEmotionsPanel != null)
-                _extraEmotionsPanel.SetActive(false);
-            _setExtraEmotionsShown(false);
 
             // Forzar recálculo del layout en orden correcto
             Canvas.ForceUpdateCanvases();
@@ -328,7 +290,6 @@ namespace Lutra.Features.EmotionCheck
         public bool         IsEmotionSelected()        => _selectedEmotion.HasValue;
         public List<string> GetSelectedEmotionTags()   => _selectedEmotionTags;
         public List<string> GetSelectedMotiveTags()    => _selectedMotiveTags;
-        public string       GetPhotoPath()             => _photoPath;
 
         public void ShowError(string msg)
         {
@@ -414,12 +375,6 @@ namespace Lutra.Features.EmotionCheck
 
         private void _registerExtras()
         {
-            _seeMoreEmotionsButton?.onClick.AddListener(() =>
-            {
-                _setExtraEmotionsShown(!_extraEmotionsShown);
-                _ = _refreshLayoutNextFrame();
-            });
-
             _otherMotiveButton?.onClick.AddListener(() =>
             {
                 bool newState = !_otherMotiveInputPanel.activeSelf;
@@ -436,22 +391,8 @@ namespace Lutra.Features.EmotionCheck
                     _otherMotiveInput.text = "";
             });
 
-            _addPhotoButton?.onClick.AddListener(() =>
-                Debug.Log("[EmotionCheckView] Foto: próximamente"));
-        }
-
-        private void _setExtraEmotionsShown(bool shown)
-        {
-            _extraEmotionsShown = shown;
-            // Una emoción extra seleccionada sigue visible al plegar
-            foreach (var (go, emotion) in _extraEmotionTags)
-                if (go != null) go.SetActive(shown || _selectedEmotion == emotion);
-
-            var label = _seeMoreEmotionsButton != null
-                ? _seeMoreEmotionsButton.GetComponentInChildren<TextMeshProUGUI>(true)
-                : null;
-            if (label != null)
-                label.text = shown ? SeeLessText : SeeMoreText;
+            // Las fotos no se implementan: el botón se ve desactivado con "Próximamente" debajo
+            if (_addPhotoButton != null) _addPhotoButton.interactable = false;
         }
 
         private async Task _refreshLayoutNextFrame()

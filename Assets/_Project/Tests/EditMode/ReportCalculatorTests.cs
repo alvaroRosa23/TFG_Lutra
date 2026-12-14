@@ -203,8 +203,10 @@ namespace Lutra.Tests
             Assert.AreEqual(13f / 3f, trabajo.MeanMoodWithout.Value, 0.001f);
             Assert.AreEqual(EmotionType.Anxiety, trabajo.MostFrequentEmotion);
 
-            var futbol = data.Motives.Single(m => m.Key == "Football");
-            Assert.AreEqual("Fútbol", futbol.DisplayName);
+            // Los deportes antiguos ("Football") se agrupan en el motivo fijo "Deporte"
+            var deporte = data.Motives.Single(m => m.Key == "Deporte");
+            Assert.AreEqual(3, deporte.Count);
+            Assert.AreEqual("Deporte", deporte.DisplayName);
 
             Assert.AreEqual(3, data.Motives.Single(m => m.Key == MotiveTags.OtherKey).Count);
         }

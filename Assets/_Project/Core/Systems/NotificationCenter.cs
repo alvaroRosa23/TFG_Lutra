@@ -55,6 +55,13 @@ namespace Lutra.Core.Systems
         public Task<List<AppNotification>> GetPage(int offset, int count = PageSize)
             => Repo.GetNotificationsPage(offset, count);
 
+        /// <summary>Quita una notificación de la bandeja (papelera). Las ancladas pendientes no se borran.</summary>
+        public async Task Dismiss(AppNotification notification)
+        {
+            await Repo.DismissNotification(notification);
+            await _emitAttention();
+        }
+
         /// <summary>Marca como leídas las no ancladas (al abrir el centro).</summary>
         public async Task MarkAllRead()
         {

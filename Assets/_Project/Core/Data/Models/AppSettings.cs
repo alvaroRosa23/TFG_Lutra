@@ -19,8 +19,8 @@ namespace Lutra.Core.Data.Models
         public int  ReminderMinute       { get; set; } = 0;
 
         // ── Apariencia ─────────────────────────────────────────────────
+        // (El modo oscuro se quitó en dic. 2026: no se va a usar.)
 
-        public bool DarkMode          { get; set; } = false;
         public bool ReduceAnimations  { get; set; } = false;
 
         /// <summary>Tamaño de fuente: 0 = pequeño, 1 = normal, 2 = grande.</summary>
@@ -52,7 +52,6 @@ namespace Lutra.Core.Data.Models
         private const string K_NOTIF_ENABLED    = "settings_notif_enabled";
         private const string K_REMINDER_HOUR    = "settings_reminder_hour";
         private const string K_REMINDER_MINUTE  = "settings_reminder_minute";
-        private const string K_DARK_MODE        = "settings_dark_mode";
         private const string K_REDUCE_ANIM      = "settings_reduce_animations";
         private const string K_FONT_SIZE        = "settings_font_size";
         private const string K_HIGH_CONTRAST    = "settings_high_contrast";
@@ -94,7 +93,6 @@ namespace Lutra.Core.Data.Models
                 NotificationsEnabled = PlayerPrefs.GetInt(K_NOTIF_ENABLED,   1) == 1,
                 ReminderHour         = PlayerPrefs.GetInt(K_REMINDER_HOUR,   20),
                 ReminderMinute       = PlayerPrefs.GetInt(K_REMINDER_MINUTE, 0),
-                DarkMode             = PlayerPrefs.GetInt(K_DARK_MODE,       0) == 1,
                 ReduceAnimations     = PlayerPrefs.GetInt(K_REDUCE_ANIM,     0) == 1,
                 FontSize             = PlayerPrefs.GetInt(K_FONT_SIZE,       1),
                 HighContrast         = PlayerPrefs.GetInt(K_HIGH_CONTRAST,   0) == 1,
@@ -113,7 +111,6 @@ namespace Lutra.Core.Data.Models
             PlayerPrefs.SetInt(K_NOTIF_ENABLED,   NotificationsEnabled ? 1 : 0);
             PlayerPrefs.SetInt(K_REMINDER_HOUR,   ReminderHour);
             PlayerPrefs.SetInt(K_REMINDER_MINUTE, ReminderMinute);
-            PlayerPrefs.SetInt(K_DARK_MODE,       DarkMode ? 1 : 0);
             PlayerPrefs.SetInt(K_REDUCE_ANIM,     ReduceAnimations ? 1 : 0);
             PlayerPrefs.SetInt(K_FONT_SIZE,       FontSize);
             PlayerPrefs.SetInt(K_HIGH_CONTRAST,   HighContrast ? 1 : 0);
@@ -132,7 +129,6 @@ namespace Lutra.Core.Data.Models
             PlayerPrefs.DeleteKey(K_NOTIF_ENABLED);
             PlayerPrefs.DeleteKey(K_REMINDER_HOUR);
             PlayerPrefs.DeleteKey(K_REMINDER_MINUTE);
-            PlayerPrefs.DeleteKey(K_DARK_MODE);
             PlayerPrefs.DeleteKey(K_REDUCE_ANIM);
             PlayerPrefs.DeleteKey(K_FONT_SIZE);
             PlayerPrefs.DeleteKey(K_HIGH_CONTRAST);

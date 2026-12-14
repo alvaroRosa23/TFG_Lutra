@@ -20,6 +20,8 @@ namespace Lutra.Features.Diary
         [Header("Vista principal")]
         [SerializeField] private Transform         _entriesContainer;
         [SerializeField] private GameObject        _entryCardPrefab;
+        [Tooltip("Caritas de la lista, de 1 (muy mal) a 5 (muy bien): very_bad … very_good")]
+        [SerializeField] private Sprite[]          _moodSprites = new Sprite[5];
         [SerializeField] private Button            _newEntryButton;
         [SerializeField] private TMP_InputField    _searchInput;
         [SerializeField] private TextMeshProUGUI   _emptyStateLabel;
@@ -160,7 +162,8 @@ namespace Lutra.Features.Diary
         }
 
         /// <param name="emptyMessage">Texto que se muestra si la lista está vacía.</param>
-        public void RefreshEntries(List<DiaryEntry> entries, string emptyMessage)
+        /// <param name="moodFor">Ánimo (1-5) del día de cada entrada, 0 si no hubo check-in.</param>
+        public void RefreshEntries(List<DiaryEntry> entries, string emptyMessage, Func<DateTime, int> moodFor = null)
         {
             if (_entriesContainer == null) return;
 
@@ -188,7 +191,7 @@ namespace Lutra.Features.Diary
                 var card = go.GetComponent<DiaryEntryCard>();
                 if (card == null) continue;
 
-                card.SetupCard(entry, _getEmotionColor(entry.Mood));
+                card.SetupCard(entry, _moodSprite(moodFor?.Invoke(entry.Date) ?? 0));
                 card.OnEditClicked   = e => OnEditEntryClicked?.Invoke(e);
                 card.OnDeleteClicked = e => OnDeleteEntryClicked?.Invoke(e);
             }
@@ -219,6 +222,12 @@ namespace Lutra.Features.Diary
         }
 
         // ── Métodos privados ───────────────────────────────────────────
+
+        private Sprite _moodSprite(int mood)
+        {
+            if (_moodSprites == null || mood < 1 || mood > _moodSprites.Length) return null;
+            return _moodSprites[mood - 1];
+        }
 
         private static Color _getEmotionColor(string mood)
         {

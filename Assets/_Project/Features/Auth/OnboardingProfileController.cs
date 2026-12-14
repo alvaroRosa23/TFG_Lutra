@@ -33,6 +33,7 @@ namespace Lutra.Features.Auth
 
         private OnboardingProfileData _data = new OnboardingProfileData();
         private int _currentStep = 0;
+        private bool _cancelling;
 
         private void Awake()
         {
@@ -44,6 +45,7 @@ namespace Lutra.Features.Auth
         {
             _currentStep = 0;
             _data        = new OnboardingProfileData();
+            _view.ResetAll();
             _view.ShowStep(0);
             return Task.CompletedTask;
         }
@@ -73,8 +75,29 @@ namespace Lutra.Features.Auth
             }
             else
             {
-                AppStateMachine.Instance.TransitionTo(AppState.Login);
+                _ = _safeCancelRegistration();
             }
+        }
+
+        /// <summary>
+        /// Atrás en el primer paso: se abandona el registro. Una cuenta recién creada se borra para
+        /// que el email quede libre; si no, se cierra la sesión (RegistrationFlow).
+        /// </summary>
+        private async Task _safeCancelRegistration()
+        {
+            if (_cancelling) return;
+            _cancelling = true;
+            try
+            {
+                await RegistrationFlow.CancelAsync();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[OnboardingProfileController] _safeCancelRegistration: {ex.Message}");
+                AuthManager.Logout();
+            }
+            _cancelling = false;
+            AppStateMachine.Instance.TransitionTo(AppState.Login);
         }
 
         private bool _validateCurrentStep()

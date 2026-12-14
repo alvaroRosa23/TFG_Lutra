@@ -426,8 +426,8 @@ namespace Lutra.Core.Systems
         // ── Centro de notificaciones ───────────────────────────────────
 
         /// <summary>
-        /// Unión por RemoteId. Si existe en ambos lados, leída y resuelta ganan: lo que se marcó en
-        /// un dispositivo (p. ej. el WHO-5 enviado) se aplica también en el otro.
+        /// Unión por RemoteId. Si existe en ambos lados, leída, resuelta y borrada ganan: lo que se
+        /// marcó en un dispositivo (p. ej. el WHO-5 enviado) se aplica también en el otro.
         /// </summary>
         private static async Task _syncNotifications(FirestoreManager fs, string uid, DataRepository repo)
         {
@@ -464,9 +464,11 @@ namespace Lutra.Core.Systems
                     local.IsPinned   = false;
                     localChanged     = true;
                 }
+                if (r.IsDismissed && !local.IsDismissed) { local.IsDismissed = true; localChanged = true; }
                 if (localChanged) await repo.UpdateNotification(local, sync: false);
 
-                bool remoteBehind = (local.IsRead && !r.IsRead) || (local.ResolvedAt.HasValue && !r.ResolvedAt.HasValue);
+                bool remoteBehind = (local.IsRead && !r.IsRead) || (local.ResolvedAt.HasValue && !r.ResolvedAt.HasValue)
+                                 || (local.IsDismissed && !r.IsDismissed);
                 if (remoteBehind)
                 {
                     PushNotification(local);

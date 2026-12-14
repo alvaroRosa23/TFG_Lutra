@@ -48,7 +48,7 @@ Guía para Claude Code en este repositorio.
 | `FirestoreManager` | Persistencia remota; SQLite es la fuente local |
 | `CloudSync` | Sincronización SQLite ↔ Firestore: subidas automáticas desde `DataRepository` y `SyncAllAsync` al iniciar sesión/abrir la app |
 | `ThemeManager` | `ApplyTheme(emotion, animate=true)`; `SetActiveCulture(CultureType)`; publica los colores con `EventBus.OnThemeColorsChanged` — los fondos que cambian de color llevan `ThemedGraphic` |
-| `MascotController` | Búho animado con `Animator`; hashes pre-cacheados en `Awake()` |
+| `MascotController` | Búho animado con `Animator` (no está en la escena). La nutria del menú es `OtterIdle` con `SpriteFrameAnimator` (41 fotogramas) |
 | `MinigameLoader` | Carga y descarga minijuegos con Additive Scene Loading |
 | `StreakManager` | `RegisterCheckIn`, `GetCurrentStreak`, `HasCheckedInToday`; hitos 7/14/30 días |
 | `RewardSystem` | Evalúa y otorga recompensas tras cada check-in emocional |
@@ -235,6 +235,9 @@ Ver `docs/SYSTEMS.md` y `docs/FEATURES.md` para detalles de cada archivo.
 - Compartir archivos siempre con `FileSharer.Share` (NativeShare en el móvil, carpeta en el editor)
 - Navegar a MainMenu / EmotionCheck tras login, arranque u onboarding con `ConsentGate.ContinueTo`, nunca con `TransitionTo` directo
 - Descartado hasta nuevo aviso: Affect Grid y sueño en el check-in. Pendiente: comprobación de edad ≥ 18
+- Vibrar siempre con `Haptics.Vibrate()` (respeta el ajuste "Vibración"), nunca con `Handheld.Vibrate`
+- Registro: la cuenta de Firebase se crea en Registro pero el registro termina al aceptar el consentimiento; abandonarlo pasa por `RegistrationFlow.CancelAsync()` (borra la cuenta recién creada)
+- Sin modo oscuro, sin filtro de minijuegos; fotos del check-in y accesorios de la mascota = "Próximamente"
 
 **Firestore**: todo lo que consigue el usuario debe sincronizarse para restaurarse en otro dispositivo. Las features **no** suben nada a mano: cada escritura de `DataRepository` llama a `CloudSync.Push*` y `CloudSync.SyncAllAsync` reconcilia al iniciar sesión y al abrir la app. Al añadir datos nuevos: id estable (`RemoteId` GUID), `Save`/`Get` en `FirestoreManager`, `Push*` en la escritura de `DataRepository` y un paso en `CloudSync._syncAll`. Las escrituras que vienen de Firestore usan `sync: false`. Las subcolecciones nuevas de `users/{uid}` ya están cubiertas por las reglas (`firestore.rules`); una colección fuera de `users` necesitaría una regla nueva (en la consola y en ese archivo).
 
@@ -296,7 +299,7 @@ enum PlacementType   { None, ... }
 
 ### Filtro de tienda
 
-`_activeShopFilter: bool?` — `null` = mostrar todos (defecto al abrir), `false` = solo Decoración, `true` = solo Accesorios. Solo se filtra al pulsar explícitamente un tab de categoría.
+`_activeShopFilter: bool?` — `null` = mostrar todos (defecto al abrir), `false` = solo Decoración, `true` = pestaña Accesorios, que solo muestra "PRÓXIMAMENTE" (`_shopComingSoonLabel`): los accesorios de la mascota no se venden aún y no aparecen en ninguna pestaña. Solo se filtra al pulsar explícitamente un tab de categoría.
 
 ### Pitfalls importantes (bugs ya resueltos)
 

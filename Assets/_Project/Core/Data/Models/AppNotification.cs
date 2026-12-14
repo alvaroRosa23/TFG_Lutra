@@ -6,7 +6,9 @@ namespace Lutra.Core.Data.Models
     /// <summary>
     /// Notificación del centro de notificaciones (bandeja dentro de la app, ver
     /// docs/NOTIFICATION_CENTER.md). No confundir con las push del sistema (NotificationManager).
-    /// Se guardan para siempre; las ancladas dejan de mostrarse al resolverse (ResolvedAt).
+    /// Se guardan para siempre; las ancladas dejan de mostrarse al resolverse (ResolvedAt) y las
+    /// demás cuando el usuario las borra con la papelera (IsDismissed, borrado suave: el informe
+    /// sigue contando los avisos de apoyo).
     /// </summary>
     [Table("Notifications")]
     public class AppNotification
@@ -50,6 +52,13 @@ namespace Lutra.Core.Data.Models
 
         /// <summary>Cuándo se completó la acción de una anclada (p. ej. enviar el WHO-5). null = pendiente.</summary>
         public DateTime? ResolvedAt { get; set; }
+
+        /// <summary>true = borrada por el usuario con la papelera; ya no se muestra en la bandeja.</summary>
+        public bool IsDismissed { get; set; }
+
+        /// <summary>Las ancladas pendientes (p. ej. el WHO-5) no se pueden borrar.</summary>
+        [Ignore]
+        public bool CanBeDismissed => !(IsPinned && ResolvedAt == null) && Type != NotificationType.Who5Available;
 
         public AppNotification() { }
     }

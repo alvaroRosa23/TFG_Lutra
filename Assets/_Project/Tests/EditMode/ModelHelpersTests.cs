@@ -22,12 +22,32 @@ namespace Lutra.Tests
         public void Motivos_Agrupacion()
         {
             Assert.AreEqual("Trabajo",  MotiveTags.GroupKey("Trabajo"));
-            Assert.AreEqual("Football", MotiveTags.GroupKey("Football"));
+            Assert.AreEqual("Cinema",   MotiveTags.GroupKey("Cinema"));
             Assert.AreEqual(MotiveTags.OtherKey, MotiveTags.GroupKey("mi perro"));
             Assert.AreEqual(MotiveTags.OtherKey, MotiveTags.GroupKey("2"));
             Assert.AreEqual(MotiveTags.OtherKey, MotiveTags.GroupKey("Football, Tennis"));
-            Assert.AreEqual("Fútbol", MotiveTags.DisplayName("Football"));
+            Assert.AreEqual("Cine",    MotiveTags.DisplayName("Cinema"));
             Assert.AreEqual("Trabajo", MotiveTags.DisplayName("Trabajo"));
+        }
+
+        [Test]
+        public void Motivos_DeportesAntiguosSeAgrupanEnDeporte()
+        {
+            Assert.AreEqual("Deporte", MotiveTags.GroupKey("Football"));
+            Assert.AreEqual("Deporte", MotiveTags.GroupKey("Fitness"));
+            Assert.AreEqual("Deporte", MotiveTags.DisplayName("Tennis"));
+        }
+
+        [Test]
+        public void Motivos_DelPerfilSinRepetir()
+        {
+            var motives = MotiveTags.ForProfile(new[] { HobbyType.Fitness, HobbyType.Football, HobbyType.Cinema, HobbyType.Languages });
+            var keys    = motives.ConvertAll(m => m.key);
+
+            CollectionAssert.AllItemsAreUnique(keys);
+            Assert.AreEqual(MotiveTags.Fixed.Length + 2, keys.Count);   // + Cine e Idiomas; Deporte ya es fijo
+            CollectionAssert.Contains(keys, "Cinema");
+            Assert.AreEqual("Idiomas", motives[keys.IndexOf("Languages")].display);
         }
 
         [Test]

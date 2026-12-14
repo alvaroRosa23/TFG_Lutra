@@ -301,9 +301,7 @@ namespace Lutra.Minigames
             _view.SetBiteTimeLeft(_isStreakCatch ? -1f : 1f);
             _view.SetHint("¡Ha picado! Toca la pantalla");
 
-#if UNITY_ANDROID || UNITY_IOS
-            if (_tuning.vibrateOnBite) Handheld.Vibrate();
-#endif
+            if (_tuning.vibrateOnBite) Haptics.Vibrate();
         }
 
         private void _tickBite(float deltaTime)

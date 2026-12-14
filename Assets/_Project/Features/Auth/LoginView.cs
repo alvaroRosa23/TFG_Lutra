@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.UI.Components;
 
 namespace Lutra.Features.Auth
 {
@@ -17,6 +18,8 @@ namespace Lutra.Features.Auth
         [Header("Campos de entrada")]
         [SerializeField] private TMP_InputField _emailInput;
         [SerializeField] private TMP_InputField _passwordInput;
+        [Tooltip("Botón para ver u ocultar la contraseña. Opcional.")]
+        [SerializeField] private PasswordVisibilityToggle _passwordToggle;
 
         [Header("Feedback")]
         [SerializeField] private TextMeshProUGUI _errorLabel;
@@ -62,6 +65,19 @@ namespace Lutra.Features.Auth
         }
 
         // ── API pública ────────────────────────────────────────────────
+
+        /// <summary>
+        /// Vacía email, contraseña y error, y vuelve a ocultar la contraseña: la pantalla nunca
+        /// muestra los datos del último usuario que la usó.
+        /// </summary>
+        public void ClearAll()
+        {
+            if (_emailInput    != null) _emailInput.text    = string.Empty;
+            if (_passwordInput != null) _passwordInput.text = string.Empty;
+            if (_passwordToggle != null) _passwordToggle.SetVisible(false);
+            else _setPasswordField(_passwordInput);
+            ClearError();
+        }
 
         /// <summary>Devuelve el email introducido, sin espacios.</summary>
         public string GetEmail() => _emailInput != null ? _emailInput.text.Trim() : string.Empty;

@@ -82,9 +82,8 @@ namespace Lutra.Core.Systems
         /// <summary>
         /// Actualiza la configuración de apariencia y aplica los cambios en la sesión actual.
         /// </summary>
-        public void UpdateAppearance(bool darkMode, bool reduceAnimations, int fontSize, bool highContrast)
+        public void UpdateAppearance(bool reduceAnimations, int fontSize, bool highContrast)
         {
-            _currentSettings.DarkMode          = darkMode;
             _currentSettings.ReduceAnimations  = reduceAnimations;
             _currentSettings.FontSize          = fontSize;
             _currentSettings.HighContrast      = highContrast;

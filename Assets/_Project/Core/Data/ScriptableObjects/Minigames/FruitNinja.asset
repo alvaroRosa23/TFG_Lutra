@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: Frutas Frutosas
   description: Corta la mayor cantidad de frutas posible antes de que se acabe el
     tiempo.
-  logo: {fileID: 0}
-  previewImage: {fileID: 0}
+  logo: {fileID: 2205459669090717740, guid: 9ca3ae9a3f672194aaf39f6e7efb818d, type: 3}
+  previewImage: {fileID: 95539205438398134, guid: d12a2c7f341c6334f9268c8f7479df1e, type: 3}
   tags: 0000000001000000
   estimatedTimeSeconds: 120
   isAvailable: 1

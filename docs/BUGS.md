@@ -14,6 +14,19 @@
 - **Colores del diario duplicados.** `DiaryView._getEmotionColor` repite los `primaryColor` de los `EmotionTheme`. Si cambia la paleta (`ROADMAP.md`), el diario no la sigue; mejor leerlos de los `EmotionTheme`.
 - **`MascotCustomizer.Start` es `async void` sin `try/catch`.** Lo permite la excepción de lifecycle de Unity, pero una excepción ahí no se registra con el formato del proyecto. Envolver en `try/catch` como el resto.
 
+## Resuelto — Pruebas de uso (2026-12-14)
+
+Fallos encontrados al probar la app tras los cambios de interfaz de diseño:
+
+- **"Elige al menos una afición" no frenaba**: en `Main.unity` los 18 toggles de `Step3/HobbiesGrid` estaban a `isOn = 1`, y además `_hobbyTypes` seguía el orden del enum antiguo ("Ejercicio" se guardaba como `Football`, "Cine" como `Basketball`…). Por eso en el check-in salían Fútbol, Baloncesto, Tenis… Corregido: toggles a `isOn = 0`, `_hobbyTypes` en el orden de los toggles, `OnboardingProfileView.ResetAll()` al abrir y deportes antiguos agrupados en "Deporte" (`HobbyType.Canonical`, `MotiveTags.KeyForHobby`). Los perfiles de prueba creados antes conservan aficiones erróneas: volver a crearlos.
+- **Cuenta "fantasma" al abandonar el registro**: la cuenta de Firebase se creaba y se quedaba aunque no se terminara el onboarding o no se aceptara el consentimiento (el email aparecía "en uso"). Ahora `RegistrationFlow.CancelAsync()` la borra (ver `SYSTEMS.md`).
+- **Datos del usuario anterior en Login/Onboarding**: `LoginView.ClearAll()` y `OnboardingProfileView.ResetAll()` al entrar.
+- **Scroll de minijuegos desplazado a la derecha al abrir la pantalla**: `MinigamesView.HideFilterDropdown` ponía `_scrollViewRect.offsetMax = (0, -160)` y borraba el margen derecho del diseño. Se quitó el filtro entero.
+- **BreathJump: el fondo tapaba el juego**: `World` (RawImage) tenía alfa 0 y la cámara pintaba el cielo opaco. Ahora el cielo es transparente y la RawImage siempre opaca (`BreathJumpCameraRig`).
+- **Texto y botón del WHO-5 solapados**: `PinnedNotificationPrefab` no controlaba la altura de sus hijos (`HorizontalLayoutGroup` → *Control Child Size Height* activado).
+- **Papelera de notificaciones sin función**: `DeleteButton` del prefab no estaba conectado. Ahora borra sin confirmación (salvo el WHO-5).
+- **El toggle "Vibración" no guardaba nada**: `SettingsView._onHapticsChanged` lanzaba el evento de apariencia. Ahora `OnHapticsSettingsChanged` → `UpdateHaptics`, y `Haptics.Vibrate()` lo respeta.
+
 ## Pendiente — Hitos de racha no entregan la decoración
 
 `StreakManager._checkMilestoneRewards` emite `EventBus.EmitRewardEarned("streak_reward_{7|14|30}d", RoomDecoration)`, pero **ningún sistema se suscribe a `OnRewardEarned`** y no existen ítems con esos ids. El usuario recibe las monedas del hito (20/50/100) pero nunca la decoración. Opciones: crear los `SafeZoneItem` y desbloquearlos con `DataRepository.UnlockItem` en el propio `StreakManager` (y añadir el ítem a su `RewardGrant`), o quitar la emisión. Mientras tanto, la notificación del hito solo menciona las monedas.

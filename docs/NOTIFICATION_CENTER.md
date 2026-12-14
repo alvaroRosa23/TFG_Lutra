@@ -45,7 +45,11 @@ string           SourceRef    // nullable: MinigameType, rewardId, días de rach
 bool             IsRead
 bool             IsPinned     // true = sección "Importante"
 DateTime?        ResolvedAt   // anclada completada → deja de mostrarse (se conserva en BD)
+bool             IsDismissed  // borrada con la papelera → deja de mostrarse (se conserva en BD)
+bool             CanBeDismissed  // [Ignore] false en las ancladas pendientes y en el WHO-5
 ```
+
+**Papelera** (dic. 2026): cada tarjeta de la lista tiene una papelera que la borra **sin confirmación** (las notificaciones no son importantes). Es un borrado suave (`IsDismissed`), así que el informe profesional sigue contando los avisos de apoyo. El WHO-5 pendiente no se puede borrar (va anclado y su prefab no tiene papelera; además `CanBeDismissed` lo impide).
 
 ```csharp
 enum NotificationType { Reward = 0, Who5Available = 1, Support = 2, WeeklySummary = 3 }
@@ -55,7 +59,7 @@ enum RewardSource     { None = 0, CheckIn = 1, StreakMilestone = 2, RewardDefini
 
 Se guardan como int: **no reordenar** los enums.
 
-Campos en Firestore: `createdAt` (ISO 8601), `type`, `title`, `body`, `coins`, `itemId` (o null), `source`, `sourceRef` (o null), `isRead`, `isPinned`, `resolvedAt` (ISO 8601 o null).
+Campos en Firestore: `createdAt` (ISO 8601), `type`, `title`, `body`, `coins`, `itemId` (o null), `source`, `sourceRef` (o null), `isRead`, `isPinned`, `resolvedAt` (ISO 8601 o null), `dismissed`.
 
 ### `DataRepository` (sección NOTIFICACIONES)
 
@@ -64,8 +68,9 @@ Campos en Firestore: `createdAt` (ISO 8601), `type`, `title`, `body`, `coins`, `
 | `SaveNotification(n, sync)` / `UpdateNotification(n, sync)` | Escritura + `CloudSync.PushNotification` |
 | `GetNotificationByRemoteId(id)` | Evitar duplicados de las deterministas |
 | `GetPinnedNotifications()` | Ancladas sin resolver |
-| `GetNotificationsPage(offset, count)` | No ancladas y no resueltas, más recientes primero |
-| `HasNotificationsNeedingAttention()` | Regla de la "!" (§4) |
+| `GetNotificationsPage(offset, count)` | No ancladas, no resueltas y no borradas, más recientes primero |
+| `HasNotificationsNeedingAttention()` | Regla de la "!" (§4); ignora las borradas |
+| `DismissNotification(n)` | Papelera: `IsDismissed` + leída, y la sube (`NotificationCenter.Dismiss`) |
 | `MarkAllNotificationsRead()` | Marca leídas las no ancladas y las sube |
 | `GetAllNotifications()` | Para la sincronización |
 
@@ -74,7 +79,7 @@ Campos en Firestore: `createdAt` (ISO 8601), `type`, `title`, `body`, `coins`, `
 ### Sincronización (`CloudSync._syncNotifications`)
 
 - Unión por `RemoteId`: lo que falta en local se descarga (`sync: false`) y lo que falta en remoto se sube.
-- Si existe en los dos lados, **leída y resuelta ganan**: `IsRead = local || remoto`; si uno tiene `ResolvedAt`, el otro lo adopta (y deja de estar anclada). Si el remoto va por detrás, se vuelve a subir.
+- Si existe en los dos lados, **leída, resuelta y borrada ganan**: `IsRead = local || remoto`; si uno tiene `ResolvedAt`, el otro lo adopta (y deja de estar anclada). Si el remoto va por detrás, se vuelve a subir.
 - Al terminar llama a `NotificationCenter.RefreshAttention()` para actualizar la "!".
 - Reglas de Firestore: cubiertas por `match /users/{userId}/{document=**}` (`firestore.rules`); comprobado que se sincronizan.
 
@@ -126,7 +131,7 @@ MostrarExclamación = existe anclada sin resolver  ||  existe no anclada sin lee
 | Momento | Qué pasa |
 |---|---|
 | El WHO-5 pasa a estar disponible | `Who5Scheduler.CheckAvailability()` → `NotificationCenter.CreatePinned("who5-{fecha}", Who5Available, …)`; si ese id ya existe, no se duplica. El push del sistema se programó al enviar el anterior |
-| El usuario abre el centro | Aparece en **Importante**, arriba del todo, con el botón **Hacer ahora** |
+| El usuario abre el centro | Aparece en **Importante**, arriba del todo, con el botón **Completar** |
 | Empieza y sale sin enviar / cierra la app | Nada cambia: sigue anclada y la "!" sigue visible |
 | Envía el cuestionario completo | `NotificationCenter.ResolvePinned("who5-{fecha}")` → `ResolvedAt`, deja de estar anclada y desaparece; recompensa → notificación nueva |
 | Lo completa en otro dispositivo | Al sincronizar llega `ResolvedAt` y desaparece también aquí |
@@ -146,7 +151,7 @@ MostrarExclamación = existe anclada sin resolver  ||  existe no anclada sin lee
 | Clase | Rol |
 |---|---|
 | `NotificationsScreen` | `UIScreen`; en `OnScreenFocused` llama a `NotificationsController.OpenNotifications()` |
-| `NotificationsController` | Carga ancladas + primera página, marca leídas, pagina; "atrás" → MainMenu; acciones: "Hacer ahora" (`Who5Available` → `AppState.Who5`) y "Ver recursos" (`Support` → `SupportDialog.ShowResources`) |
+| `NotificationsController` | Carga ancladas + primera página, marca leídas, pagina; "atrás" → MainMenu; acciones: "Completar" (`Who5Available` → `AppState.Who5`) y "Ver recursos" (`Support` → `SupportDialog.ShowResources`) |
 | `NotificationsView` | Pinta la sección "Importante", la lista agrupada y el estado vacío; eventos `OnBackRequested`, `OnLoadMoreRequested`, `OnActionRequested(AppNotification)` |
 | `NotificationCard` | Tarjeta: icono, título, cuerpo, hora, punto de no leída, botón de acción opcional |
 | `NotificationTimeFormatter` | Clase pura: cabeceras ("Hoy", "Ayer", "Esta semana", "3 de octubre") y hora ("18:42", "lunes, 18:42") |
@@ -158,7 +163,7 @@ MostrarExclamación = existe anclada sin resolver  ||  existe no anclada sin lee
 │ IMPORTANTE                   │  ← _pinnedSection (oculta si no hay ancladas)
 │ ┌──────────────────────────┐ │
 │ │ Cuestionario de bienestar│ │  ← _pinnedCardPrefab
-│ │ ~1 minuto  [Hacer ahora] │ │
+│ │ ~1 minuto  [Completar] │ │
 │ └──────────────────────────┘ │
 │ Hoy                          │  ← _groupHeaderPrefab
 │ ● Breath Jump completado     │  ← _cardPrefab (● = _unreadDot)

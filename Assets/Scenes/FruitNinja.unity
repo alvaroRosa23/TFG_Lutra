@@ -1760,7 +1760,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: LutraCore::Lutra.Minigames.FruitNinjaField
   _root: {fileID: 1386985731}
   _prefab: {fileID: 0}
-  _definitions: []
+  _definitions:
+  - {fileID: 11400000, guid: 49712e00288f4543bfd56e63ac45bf4c, type: 2}
+  - {fileID: 11400000, guid: 9d17344a717043a6b7d88ef8de8cf951, type: 2}
+  - {fileID: 11400000, guid: 8ca48165d2b04449b3f267a208efdce7, type: 2}
+  - {fileID: 11400000, guid: ce8872bb6fc747da9b8c5e7b6148c0f5, type: 2}
+  - {fileID: 11400000, guid: dba5ebda1dc54a9f878b9dbf4a360c5d, type: 2}
   _fallbackColors:
   - {r: 0.95, g: 0.45, b: 0.45, a: 1}
   - {r: 0.98, g: 0.75, b: 0.35, a: 1}

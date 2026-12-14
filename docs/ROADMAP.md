@@ -55,7 +55,7 @@ Contexto: sin ejes no se entendía qué es arriba/abajo ni qué día es cada pun
 - [x] `Who5Scheduler`: disponibilidad (línea base desde el alta, después cada 14 días) → `NotificationCenter.CreatePinned("who5-{fecha}", …)`; lo llama `MainMenuScreen.OnScreenFocused`
 - [x] `NotificationManager.ScheduleWho5Reminder`: push del sistema el día en que vuelve a estar disponible
 - [x] `AppState.Who5` + `Who5Screen` / `Who5Controller` / `Who5View` (introducción, 5 ítems, progreso, anterior/siguiente, enviar, agradecimiento); `BottomNavBar` se oculta
-- [x] `NotificationsController`: "Hacer ahora" en la anclada → `AppState.Who5`
+- [x] `NotificationsController`: "Completar" en la anclada → `AppState.Who5`
 - [x] Al enviar: guardar, `ResolvePinned`, +20 monedas con `RewardGrant`, programar el siguiente aviso
 - [x] Tests de `Who5Questionnaire`
 - [ ] Verificar el texto oficial en español de los ítems (antes de publicar)
@@ -108,7 +108,7 @@ Se hacen todos juntos al terminar las fases de código. Al completarlos, probar 
 ### Fase 2 — centro de notificaciones
 
 - [x] **Prefab `NotificationCardPrefab`**: raíz con `NotificationCard` (+ `LayoutElement`), hijos `Image` (icono), 3 `TextMeshProUGUI` (título, cuerpo, hora) y un punto de "no leída" (`GameObject`). Asignar `_icon`, `_titleLabel`, `_bodyLabel`, `_timeLabel`, `_unreadDot`. Sin botón de acción.
-- [x] **Prefab `PinnedNotificationCardPrefab`**: igual pero destacado (color de acento) y con un `Button` "Hacer ahora" → `_actionButton` y su texto → `_actionLabel`. Puede dejar `_unreadDot` vacío.
+- [x] **Prefab `PinnedNotificationCardPrefab`**: igual pero destacado (color de acento) y con un `Button` "Completar" → `_actionButton` y su texto → `_actionLabel`. Puede dejar `_unreadDot` vacío.
 - [x] **Prefab `NotificationGroupHeaderPrefab`**: un `TextMeshProUGUI` ("Hoy", "Ayer"…).
 - [x] **Pantalla `NotificationsScreen`** en `Main.unity`, hermana de las demás pantallas:
   - Raíz: `CanvasGroup` + `NotificationsScreen` (asignar `_controller`) + `NotificationsController` (asignar `_view`) + `NotificationsView`.
@@ -251,8 +251,21 @@ Se hacen todos juntos al terminar las fases de código. Al completarlos, probar 
 | 2026-10-09 | Colores de tema por pantalla con `ThemedGraphic` (capa teñible del arte o velo de color) en vez de un único `_backgroundImage` | Cada pantalla tendrá su fondo diseñado; el equipo de diseño decide cómo se integra el color en cada una |
 | 2026-10-09 | **Ajustes por usuario sincronizados** en `Preferences["appSettings"]`; en Login, Registro y Onboarding, ajustes por defecto sin filtro | Al iniciar sesión en cualquier dispositivo se recupera la configuración completa; sin usuario identificado no se aplican ajustes personales |
 | 2026-10-06 | Fuera de alcance: PHQ-8, GAD-7, ERQ, registro de actividades, pasos (Health Connect/HealthKit), FruitNinja como indicador de impulsividad | Alcance del TFG |
+| 2026-12-14 | Check-in: las 8 emociones siempre visibles (sin "Ver más"), botones de 265×100 | En móvil los botones de 44 px de alto eran demasiado finos |
+| 2026-12-14 | Motivos = fijos + aficiones del perfil, con todos los deportes como "Deporte" | Muchas opciones casi iguales; el onboarding ya ofrecía "Ejercicio" (ahora "Deporte") |
+| 2026-12-14 | Fotos del check-in y accesorios de la mascota: **"Próximamente"** | No se van a implementar por ahora |
+| 2026-12-14 | Sin modo oscuro y sin filtro de minijuegos | No se iban a usar; el filtro además desplazaba el Scroll View |
+| 2026-12-14 | Papelera de notificaciones sin confirmación (borrado suave); el WHO-5 pendiente no se puede borrar | Las notificaciones no son importantes; el informe necesita conservar los avisos de apoyo |
+| 2026-12-14 | Abandonar el registro (atrás en el primer paso o no aceptar el consentimiento) borra la cuenta recién creada | No deben quedar cuentas a medias que ocupan el email |
+| 2026-12-14 | Diario: la lista muestra la carita del ánimo del día en vez del color de la emoción | Petición del autor |
+| 2026-12-14 | Vibración solo en la picada de StarFisher y en pompas especiales / combo grande de FruitNinja, siempre con `Haptics` | El toggle de Ajustes debe tener efecto; vibrar en momentos puntuales y no a cada toque |
 | 2026-10-10 | "Qué influye en ti": mínimo de apariciones de un motivo según el periodo (Semana 1, Mes 3, Todo 10); el informe exportado mantiene 3 | Con 3 fijo, en una semana casi nunca salía ningún motivo |
 
 ## Pendiente de confirmar
+
+- **Zona Segura · cómo se ven los puntos de colocación** (2026-12-14): el equipo de diseño aún está decidiendo cómo mostrar los cuadros blancos y que se vea el objeto colocado. No tocar `PlacementPoint` hasta que lo decidan.
+- **Más usos de la vibración** (2026-12-14): propuesta abierta — aterrizaje perfecto en BreathJump, estrella legendaria en StarFisher, hito de racha. Ahora mismo solo vibran la picada de StarFisher y FruitNinja.
+- **Nombre de FruitNinja**: el arte dice "Bubble Ninja" y la tarjeta sigue diciendo "Frutas Frutosas" (`FruitNinja.asset → displayName`).
+- **Animación de la nutria**: orden comprobado (3–21 levanta las patas, 22–39 respira; los dos `0041` cierran el ciclo), a 24 fps. Los PNG están recortados al contenido (595–722 × 1387–1433): se alinean abajo en el centro. Si la nutria "baila" de lado, pedir a diseño los fotogramas exportados con el mismo lienzo.
 
 - **Zona Segura · puntos vacíos en blanco** (anotado 2026-10-17): `PlacementPoint` pinta los puntos vacíos como un cuadrado blanco opaco (regla "Vacío = Blanco" de CLAUDE.md) y sobre el arte nuevo del refugio tapan mucho. Propuesta: que los puntos vacíos sean invisibles (alfa 0, sin desactivar `_highlightImage`) y solo se vean en verde/rojo durante la colocación. Si se acepta, cambiar `ColorEmpty` en `PlacementPoint.cs` y la tabla de colores de CLAUDE.md.

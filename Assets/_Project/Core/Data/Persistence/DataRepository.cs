@@ -939,7 +939,7 @@ namespace Lutra.Core.Data.Persistence
             try
             {
                 return await _db.Table<AppNotification>()
-                    .Where(n => !n.IsPinned && n.ResolvedAt == null)
+                    .Where(n => !n.IsPinned && n.ResolvedAt == null && !n.IsDismissed)
                     .OrderByDescending(n => n.CreatedAt)
                     .Skip(offset)
                     .Take(count)
@@ -958,7 +958,7 @@ namespace Lutra.Core.Data.Persistence
             try
             {
                 int count = await _db.Table<AppNotification>()
-                    .Where(n => n.ResolvedAt == null && (n.IsPinned || !n.IsRead))
+                    .Where(n => n.ResolvedAt == null && !n.IsDismissed && (n.IsPinned || !n.IsRead))
                     .CountAsync();
                 return count > 0;
             }
@@ -967,6 +967,15 @@ namespace Lutra.Core.Data.Persistence
                 Debug.LogError($"[DataRepository] HasNotificationsNeedingAttention: {ex.Message}");
                 return false;
             }
+        }
+
+        /// <summary>Borra de la bandeja una notificación (borrado suave, se sincroniza). Las que no se pueden borrar se ignoran.</summary>
+        public async Task DismissNotification(AppNotification notification)
+        {
+            if (notification == null || !notification.CanBeDismissed) return;
+            notification.IsDismissed = true;
+            notification.IsRead      = true;
+            await UpdateNotification(notification);
         }
 
         /// <summary>Marca como leídas todas las no ancladas. Las ancladas siguen pendientes hasta resolverse.</summary>

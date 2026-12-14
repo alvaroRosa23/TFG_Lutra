@@ -50,6 +50,8 @@ namespace Lutra.Features.SafeZone
         [SerializeField] private GameObject _shopItemPrefab;
         [SerializeField] private Button     _shopTabDecorationButton;
         [SerializeField] private Button     _shopTabAccessoryButton;
+        [Tooltip("Texto \"PRÓXIMAMENTE\" de la pestaña Accesorios (los accesorios de la mascota no se venden aún)")]
+        [SerializeField] private GameObject _shopComingSoonLabel;
 
         // ── Diálogo de confirmación de compra ──────────────────────────
 
@@ -561,17 +563,19 @@ namespace Lutra.Features.SafeZone
             _filterShopItems();
         }
 
+        /// <summary>
+        /// Los accesorios de la mascota aún no se venden: no aparecen en ninguna pestaña y la de
+        /// Accesorios solo muestra "PRÓXIMAMENTE".
+        /// </summary>
         private void _filterShopItems()
         {
+            bool accessoriesTab = _activeShopFilter == true;
             foreach (var (go, category) in _shopItems)
             {
                 if (go == null) continue;
-                bool show = _activeShopFilter == null
-                    || (_activeShopFilter.Value
-                        ? category == ItemCategory.MascotAccessory
-                        : category != ItemCategory.MascotAccessory);
-                go.SetActive(show);
+                go.SetActive(!accessoriesTab && category != ItemCategory.MascotAccessory);
             }
+            _shopComingSoonLabel?.SetActive(accessoriesTab);
 
             if (_shopContainer is RectTransform rt)
                 LayoutRebuilder.ForceRebuildLayoutImmediate(rt);

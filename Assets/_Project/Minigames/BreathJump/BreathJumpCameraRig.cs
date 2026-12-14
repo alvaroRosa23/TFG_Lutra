@@ -95,18 +95,23 @@ namespace Lutra.Minigames
         {
             if (_output == null) return;
 
-            _renderTexture = new RenderTexture(Screen.width, Screen.height, 16)
+            _renderTexture = new RenderTexture(Screen.width, Screen.height, 16, RenderTextureFormat.ARGB32)
             {
                 name = "BreathJumpView"
             };
+            // Sin HDR: el búfer HDR de URP (R11G11B10) no tiene alfa y el cielo saldría opaco
+            _camera.allowHDR = false;
             _camera.targetTexture = _renderTexture;
             _output.texture = _renderTexture;
+            // La RawImage siempre opaca: con alfa 0 no se vería el juego, solo el fondo
+            _output.color = Color.white;
 
-            // El fondo debe ser opaco: la cámara por defecto tiene alfa 0 y la RawImage
-            // dejaría ver la interfaz de Main a través del cielo.
+            // Cielo transparente: detrás de la RawImage está la imagen "Background" del Canvas
+            // (arte de diseño), que debe verse entre las plataformas. Sin ella se vería la
+            // interfaz de Main, así que esa imagen tiene que ser opaca y cubrir toda la pantalla.
             _camera.clearFlags = CameraClearFlags.SolidColor;
             var background = _camera.backgroundColor;
-            background.a = 1f;
+            background.a = 0f;
             _camera.backgroundColor = background;
         }
     }

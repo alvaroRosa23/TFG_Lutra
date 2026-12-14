@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: Dj Session!
   description: "Crea tu propio ritmo en un secuenciador de 4 pistas y d\xE9jate llevar
     por la m\xFAsica."
-  logo: {fileID: 0}
-  previewImage: {fileID: 0}
+  logo: {fileID: -4789535403958604933, guid: 4ea956fb7b578264ab1091d965d9c1e4, type: 3}
+  previewImage: {fileID: 4465449324993329664, guid: 02aa3f039f6f74a41a058c9026bfd8e4, type: 3}
   tags: 0400000005000000
   estimatedTimeSeconds: 180
   isAvailable: 1

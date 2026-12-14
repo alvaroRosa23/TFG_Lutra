@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,17 +9,14 @@ using Lutra.Core.Data.ScriptableObjects;
 namespace Lutra.Features.Minigames
 {
     /// <summary>
-    /// Vista del selector de minijuegos. Gestiona la lista, el panel de detalle
-    /// y el dropdown de filtros. El controlador es responsable de proporcionar
-    /// los datos y reaccionar a los eventos.
+    /// Vista del selector de minijuegos. Gestiona la búsqueda, la lista y el panel de detalle.
+    /// El controlador es responsable de proporcionar los datos y reaccionar a los eventos.
+    /// (El filtro por etiquetas se quitó en dic. 2026: era poco útil y movía el Scroll View.)
     /// </summary>
     public class MinigamesView : MonoBehaviour
     {
         [Header("Header")]
         [SerializeField] private TMP_InputField _searchInput;
-        [SerializeField] private Button         _filterButton;
-        [SerializeField] private GameObject     _filterDropdown;
-        [SerializeField] private Transform      _filterTagsContainer;
 
         [Header("Recomendados")]
         [SerializeField] private GameObject _recommendedSection;
@@ -40,10 +36,6 @@ namespace Lutra.Features.Minigames
         [SerializeField] private Button          _detailPlayButton;
         [SerializeField] private Button          _detailCloseButton;
 
-        [Header("Layout")]
-        [SerializeField] private RectTransform _scrollViewRect;
-        [SerializeField] private RectTransform _filterDropdownRect;
-
         [Header("Prefabs")]
         [SerializeField] private GameObject _minigameCardPrefab;
         [SerializeField] private GameObject _tagPrefab;
@@ -51,41 +43,33 @@ namespace Lutra.Features.Minigames
         // ── Eventos públicos ───────────────────────────────────────────
 
         public Action<string>             OnSearchChanged;
-        public Action<MinigameTag?>       OnFilterChanged;
         public Action<MinigameDefinition> OnCardSelected;
         public Action<MinigameType>       OnPlayRequested;
-        public Action                     OnFilterDropdownRequested;
 
         // ── Estado interno ─────────────────────────────────────────────
 
         private MinigameDefinition _currentDetailDef;
-        private MinigameTag?       _activeFilterTag;
 
         // ── Unity lifecycle ────────────────────────────────────────────
 
         private void Awake()
         {
             _searchInput?.onValueChanged.AddListener(_onSearchInputChanged);
-            _filterButton?.onClick.AddListener(_onFilterButtonClicked);
             _detailCloseButton?.onClick.AddListener(HideDetailPanel);
             _detailPlayButton?.onClick.AddListener(_onDetailPlayClicked);
 
             _detailPanel?.SetActive(false);
-            _filterDropdown?.SetActive(false);
         }
 
         private void OnDestroy()
         {
             _searchInput?.onValueChanged.RemoveAllListeners();
-            _filterButton?.onClick.RemoveAllListeners();
             _detailCloseButton?.onClick.RemoveAllListeners();
             _detailPlayButton?.onClick.RemoveAllListeners();
 
-            OnSearchChanged           = null;
-            OnFilterChanged           = null;
-            OnCardSelected            = null;
-            OnPlayRequested           = null;
-            OnFilterDropdownRequested = null;
+            OnSearchChanged = null;
+            OnCardSelected  = null;
+            OnPlayRequested = null;
         }
 
         // ── API pública ────────────────────────────────────────────────
@@ -131,39 +115,6 @@ namespace Lutra.Features.Minigames
         {
             _detailPanel?.SetActive(false);
             _currentDetailDef = null;
-        }
-
-        public void ShowFilterDropdown(List<MinigameTag> availableTags)
-        {
-            _clearContainer(_filterTagsContainer);
-
-            if (availableTags != null && _tagPrefab != null && _filterTagsContainer != null)
-            {
-                foreach (var tag in availableTags)
-                {
-                    var tagObj = Instantiate(_tagPrefab, _filterTagsContainer, false);
-                    var label  = tagObj.GetComponentInChildren<TextMeshProUGUI>();
-                    if (label != null)
-                        label.text = tag.ToString();
-
-                    var btn = tagObj.GetComponent<Button>() ?? tagObj.AddComponent<Button>();
-                    MinigameTag captured = tag;
-                    btn.onClick.AddListener(() => _onFilterTagClicked(captured));
-
-                    _updateTagVisual(tagObj, _activeFilterTag.HasValue && _activeFilterTag.Value == tag);
-                }
-            }
-
-            _filterDropdown?.SetActive(true);
-            StartCoroutine(_adjustScrollViewAfterDropdown());
-        }
-
-        public void HideFilterDropdown()
-        {
-            _filterDropdown?.SetActive(false);
-
-            if (_scrollViewRect != null)
-                _scrollViewRect.offsetMax = new Vector2(0f, -160f);
         }
 
         public void UpdateRecommendedSection(List<MinigameDefinition> recommended)
@@ -219,16 +170,6 @@ namespace Lutra.Features.Minigames
             }
         }
 
-        private IEnumerator _adjustScrollViewAfterDropdown()
-        {
-            yield return null;
-            if (_filterDropdownRect != null && _scrollViewRect != null)
-            {
-                float height = _filterDropdownRect.rect.height;
-                _scrollViewRect.offsetMax = new Vector2(0f, -(160f + height));
-            }
-        }
-
         private void _clearContainer(Transform container)
         {
             if (container == null) return;
@@ -240,30 +181,6 @@ namespace Lutra.Features.Minigames
             }
         }
 
-        private void _onFilterTagClicked(MinigameTag tag)
-        {
-            if (_activeFilterTag.HasValue && _activeFilterTag.Value == tag)
-            {
-                _activeFilterTag = null;
-                OnFilterChanged?.Invoke(null);
-            }
-            else
-            {
-                _activeFilterTag = tag;
-                OnFilterChanged?.Invoke(tag);
-            }
-
-            HideFilterDropdown();
-        }
-
-        private void _onFilterButtonClicked()
-        {
-            if (_filterDropdown != null && _filterDropdown.activeSelf)
-                HideFilterDropdown();
-            else
-                OnFilterDropdownRequested?.Invoke();
-        }
-
         private void _onSearchInputChanged(string value)
         {
             OnSearchChanged?.Invoke(value);
@@ -273,13 +190,6 @@ namespace Lutra.Features.Minigames
         {
             if (_currentDetailDef != null)
                 OnPlayRequested?.Invoke(_currentDetailDef.minigameType);
-        }
-
-        private static void _updateTagVisual(GameObject tagObj, bool isActive)
-        {
-            var img = tagObj.GetComponent<Image>();
-            if (img != null)
-                img.color = isActive ? new Color(0.3f, 0.7f, 1f, 1f) : Color.white;
         }
 
         private static string _formatTime(int seconds)

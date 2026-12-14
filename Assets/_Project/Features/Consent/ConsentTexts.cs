@@ -35,5 +35,6 @@ namespace Lutra.Features.Consent
             "(número de palabras y tipo de palabras); el texto no se comparte salvo que tú lo incluyas.";
 
         public const string DeclinedToast = "Necesitamos tu consentimiento para que puedas usar Lutra";
+        public const string RegistrationCancelledToast = "Sin tu consentimiento no podemos crear la cuenta. Se ha cancelado el registro";
     }
 }

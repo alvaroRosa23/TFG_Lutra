@@ -51,6 +51,7 @@ namespace Lutra.Features.Notifications
         public event Action                  OnBackRequested;
         public event Action                  OnLoadMoreRequested;
         public event Action<AppNotification> OnActionRequested;
+        public event Action<AppNotification> OnDeleteRequested;
 
         // ── Estado ─────────────────────────────────────────────────────
 
@@ -131,6 +132,7 @@ namespace Lutra.Features.Notifications
                                    NotificationTimeFormatter.TimeText(notification.CreatedAt, today),
                                    actionTextFor?.Invoke(notification));
                         card.OnActionClicked = n => OnActionRequested?.Invoke(n);
+                        card.OnDeleteClicked = _onCardDeleteClicked;
                     }
                     _listHasItems = true;
                 }
@@ -156,6 +158,57 @@ namespace Lutra.Features.Notifications
         }
 
         // ── Métodos privados ───────────────────────────────────────────
+
+        /// <summary>Quita la tarjeta al momento (y su cabecera si se queda vacía) y avisa al controlador.</summary>
+        private void _onCardDeleteClicked(NotificationCard card, AppNotification notification)
+        {
+            if (card != null)
+            {
+                card.gameObject.SetActive(false);   // síncrono; LayoutGroup ignora inactivos inmediatamente
+                Destroy(card.gameObject);
+            }
+            _removeEmptyGroupHeaders();
+            _rebuildLayout(_listContainer);
+            OnDeleteRequested?.Invoke(notification);
+        }
+
+        /// <summary>Borra las cabeceras de grupo ("Hoy", "Ayer"…) que ya no tienen ninguna tarjeta debajo.</summary>
+        private void _removeEmptyGroupHeaders()
+        {
+            if (_listContainer == null) return;
+
+            GameObject pendingHeader = null;
+            bool anyCard = false;
+            for (int i = 0; i < _listContainer.childCount; i++)
+            {
+                var child = _listContainer.GetChild(i).gameObject;
+                if (!child.activeSelf) continue;
+                if (_loadMoreButton != null && child == _loadMoreButton.gameObject) continue;
+
+                if (child.GetComponent<NotificationCard>() != null)
+                {
+                    pendingHeader = null;
+                    anyCard       = true;
+                    continue;
+                }
+
+                if (pendingHeader != null) _destroyNow(pendingHeader);
+                pendingHeader = child;
+            }
+            if (pendingHeader != null) _destroyNow(pendingHeader);
+
+            if (!anyCard)
+            {
+                _listHasItems   = false;
+                _lastGroupLabel = null;
+            }
+        }
+
+        private static void _destroyNow(GameObject go)
+        {
+            go.SetActive(false);
+            Destroy(go);
+        }
 
         private void _addGroupHeader(string label)
         {

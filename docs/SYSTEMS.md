@@ -184,6 +184,12 @@ Convierte cada `OnRewardGranted` en una `AppNotification`, gestiona las ancladas
 ### ConsentGate (estático)
 Consentimiento de datos de salud (`docs/PROFESSIONAL_REPORT.md` §6.2). `ContinueTo(destino)` sustituye a la navegación a MainMenu / EmotionCheck tras el arranque, el login y el onboarding: si el perfil no tiene la versión actual (`CurrentVersion`), pasa antes por `AppState.Consent`. `SaveConsent(diaryAnalysis)`, `SetDiaryAnalysis(bool)`, `HasConsent(profile)`, `IsDiaryAnalysisEnabled(profile)`. Guarda en `UserProfile.Preferences` (`consentVersion`, `consentDate`, `diaryLanguageAnalysis`).
 
+### RegistrationFlow (estático)
+Registro a medias: la cuenta de Firebase se crea en Registro y el registro termina al aceptar el consentimiento. `IsPending` (la cuenta se creó en esta ejecución: `AuthManager.HasRegistrationCredentials`), `Complete()` (tras aceptar; olvida las credenciales) y `CancelAsync()` (atrás en el primer paso del onboarding o "No acepto"): con cuenta recién creada borra datos locales, `FirestoreManager.DeleteUserData` y el usuario de Auth (`AuthManager.DeleteAccount` se reautentica con las credenciales en memoria para que Firebase no pida un inicio de sesión reciente); si no, solo `Logout`. Así no quedan cuentas "fantasma" que ocupan el email.
+
+### Haptics (estático)
+Único punto para vibrar: `Haptics.Vibrate()` respeta `AppSettings.HapticsEnabled` (toggle "Vibración" de Ajustes) y solo vibra en Android/iOS (`Handheld.Vibrate`). Usos: picada de StarFisher (`StarFisherTuning.vibrateOnBite`), pompa especial y combo grande en FruitNinja. No llamar a `Handheld.Vibrate` directamente.
+
 ### SupportProtocol / SupportRules (estáticos)
 Protocolo de apoyo (`docs/PROFESSIONAL_REPORT.md` §6.3). `SupportRules`: reglas puras (3 días seguidos con ánimo ≤ 2, WHO-5 ≤ 28, espera de 7 días). `SupportProtocol.CheckLowMoodStreak()` (tras un check-in de Día) y `CheckWho5Score(score)` (tras el WHO-5): si toca y no está en espera, `NotificationCenter.AddSupport(disparador)` + `SupportDialog.ShowAlert()`.
 
@@ -304,7 +310,9 @@ Delega en `ChartsController.OpenCharts()`.
 | `ToggleColorChanger` | Cambia color de fondo de un Toggle según su estado |
 | `GreetingAnimator` | Fade in del texto de saludo sobre el color del label |
 | `StreakIconController` | Icono de día con estados: completado/hoy-pendiente (pulso naranja)/inactivo |
-| `StreakIconPrefabSetup` | `SetState(bool completed, bool todayPending)` y `SetMissed()` |
+| `StreakIconPrefabSetup` | `SetState(bool completed, bool todayPending)` y `SetMissed()`. Hecho y fallado usan los sprites `_completedSprite` (`YES_ICON`) y `_missedSprite` (`NO_ICON`); hoy pendiente = círculo naranja y vacío = círculo gris. Sin texto (antes "OK", "o", "X") |
+| `PasswordVisibilityToggle` | En un `Button`: muestra u oculta la contraseña de `_inputs` (texto "Ver"/"Ocultar" o icono con dos sprites). `SetVisible(bool)`; empieza oculta |
+| `SpriteFrameAnimator` | Animación por fotogramas en bucle sobre una `Image` (`_frames`, `_framesPerSecond`, `_pauseBetweenLoops`; tiempo sin escalar). Con `_keepPixelScale` (por defecto) los fotogramas recortados de distinto tamaño se pintan a la misma escala y alineados abajo en el centro (en una caja fija los anchos se veían más pequeños). La usa la nutria del menú |
 
 ---
 
@@ -313,6 +321,6 @@ Delega en `ChartsController.OpenCharts()`.
 | Prefab | Componentes clave | Uso |
 |---|---|---|
 | `EmotionTagPrefab` | `Button` + `EmotionTagButton` + `LayoutElement` | Tags de emoción y motivo en `EmotionCheckView` |
-| `StreakIconPrefab` | `Image` + `TextMeshProUGUI` + `StreakIconPrefabSetup` | Iconos de días en la barra de racha de `MainMenuScreen` |
-| `DiaryEntryCardPrefab` | `Button` + `DiaryEntryCard` + TMP labels + `Image` (punto de color) | Tarjetas de entrada en `DiaryView` |
+| `StreakIconPrefab` | `Image` + `TextMeshProUGUI` (vacío) + `StreakIconPrefabSetup` | Iconos de días en la barra de racha de `MainMenuScreen` |
+| `DiaryEntryCardPrefab` | `Button` + `DiaryEntryCard` + TMP labels + `Image` (carita del ánimo) | Tarjetas de entrada en `DiaryView` |
 | `MinigameCardPrefab` | `Button` + `MinigameCard` + `Image` (logo) + TMP labels + tags container | Cards en `MinigamesView` (sección todos y recomendados) |

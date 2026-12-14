@@ -24,6 +24,11 @@ namespace Lutra.Core.Systems
         private FirebaseAuth _auth;
         private FirebaseUser _currentUser;
 
+        // Credenciales del registro en curso, solo en memoria: permiten borrar la cuenta si el
+        // registro se cancela (Firebase pide un inicio de sesión reciente). Ver RegistrationFlow.
+        private string _registrationEmail;
+        private string _registrationPassword;
+
         // ── Propiedades públicas ───────────────────────────────────────
 
         /// <summary>Devuelve true si hay un usuario autenticado en esta sesión.</summary>
@@ -34,6 +39,9 @@ namespace Lutra.Core.Systems
 
         /// <summary>Email del usuario activo, o null si no hay sesión.</summary>
         public string CurrentEmail => _currentUser?.Email;
+
+        /// <summary>true si la cuenta activa se creó en esta ejecución y aún no ha terminado el registro.</summary>
+        public bool HasRegistrationCredentials => _currentUser != null && !string.IsNullOrEmpty(_registrationPassword);
 
         // ── Inicialización ─────────────────────────────────────────────
 
@@ -94,6 +102,8 @@ namespace Lutra.Core.Systems
             {
                 var result   = await _auth.CreateUserWithEmailAndPasswordAsync(email, password);
                 _currentUser = result.User;
+                _registrationEmail    = email;
+                _registrationPassword = password;
 
                 Debug.Log($"[AuthManager] Cuenta creada: {_currentUser.Email}");
                 return (true, null);
@@ -127,6 +137,7 @@ namespace Lutra.Core.Systems
                     _auth.SignOut();
                     _currentUser = null;
                 }
+                ForgetRegistrationCredentials();
 
                 var result   = await _auth.SignInWithEmailAndPasswordAsync(email, password);
                 _currentUser = result.User;
@@ -188,7 +199,15 @@ namespace Lutra.Core.Systems
         {
             _auth?.SignOut();
             _currentUser = null;
+            ForgetRegistrationCredentials();
             Debug.Log("[AuthManager] Sesión cerrada.");
+        }
+
+        /// <summary>Olvida las credenciales del registro (al terminarlo o cancelarlo).</summary>
+        public void ForgetRegistrationCredentials()
+        {
+            _registrationEmail    = null;
+            _registrationPassword = null;
         }
 
         // ── Cambio de contraseña ───────────────────────────────────────
@@ -236,8 +255,17 @@ namespace Lutra.Core.Systems
 
             try
             {
+                // Registro cancelado: se vuelve a autenticar con sus credenciales para que Firebase
+                // no rechace el borrado si han pasado unos minutos desde que se creó la cuenta
+                if (!string.IsNullOrEmpty(_registrationPassword) && _registrationEmail == _currentUser.Email)
+                {
+                    var credential = EmailAuthProvider.GetCredential(_registrationEmail, _registrationPassword);
+                    await _currentUser.ReauthenticateAndRetrieveDataAsync(credential);
+                }
+
                 await _currentUser.DeleteAsync();
                 _currentUser = null;
+                ForgetRegistrationCredentials();
                 _auth?.SignOut();
                 Debug.Log("[AuthManager] Cuenta eliminada correctamente.");
             }

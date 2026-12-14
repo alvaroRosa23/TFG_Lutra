@@ -12,6 +12,7 @@ namespace Lutra.Features.Notifications
     /// Controlador del centro de notificaciones. Carga ancladas y la primera página, marca como
     /// leídas las no ancladas (los puntos de no leída se ven durante esta visita) y pagina con
     /// "Cargar más". Las ancladas no se marcan: siguen pendientes hasta que se resuelven.
+    /// La papelera de cada tarjeta la borra sin confirmación (el WHO-5 pendiente no se puede borrar).
     /// </summary>
     public class NotificationsController : MonoBehaviour
     {
@@ -26,6 +27,7 @@ namespace Lutra.Features.Notifications
 
         private int  _loadedCount;
         private bool _loading;
+        private bool _hasPinned;
 
         // ── Unity lifecycle ────────────────────────────────────────────
 
@@ -41,6 +43,7 @@ namespace Lutra.Features.Notifications
             _view.OnBackRequested         += _onBackRequested;
             _view.OnLoadMoreRequested     += _onLoadMoreRequested;
             _view.OnActionRequested += _onActionRequested;
+            _view.OnDeleteRequested       += _onDeleteRequested;
         }
 
         private void OnDisable()
@@ -49,6 +52,7 @@ namespace Lutra.Features.Notifications
             _view.OnBackRequested         -= _onBackRequested;
             _view.OnLoadMoreRequested     -= _onLoadMoreRequested;
             _view.OnActionRequested -= _onActionRequested;
+            _view.OnDeleteRequested       -= _onDeleteRequested;
         }
 
         // ── API pública ────────────────────────────────────────────────
@@ -60,6 +64,24 @@ namespace Lutra.Features.Notifications
         private void _onBackRequested() => AppStateMachine.Instance.TransitionTo(AppState.MainMenu);
 
         private void _onLoadMoreRequested() => _ = _safeLoadPage();
+
+        private void _onDeleteRequested(AppNotification notification) => _ = _safeDelete(notification);
+
+        private async Task _safeDelete(AppNotification notification)
+        {
+            try
+            {
+                await Center.Dismiss(notification);
+                // La tarjeta ya no está: la siguiente página empieza una posición antes
+                _loadedCount = Mathf.Max(0, _loadedCount - 1);
+                _view.RefreshEmptyState(_hasPinned);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[NotificationsController] _safeDelete: {ex.Message}");
+                ToastNotification.ShowError("No se pudo borrar la notificación");
+            }
+        }
 
         private void _onActionRequested(AppNotification notification)
         {
@@ -90,6 +112,7 @@ namespace Lutra.Features.Notifications
             try
             {
                 var pinned = await Center.GetPinned();
+                _hasPinned = pinned.Count > 0;
                 _view.ShowPinned(pinned, _actionTextFor);
 
                 _view.ClearList();
@@ -143,7 +166,7 @@ namespace Lutra.Features.Notifications
         {
             switch (notification.Type)
             {
-                case NotificationType.Who5Available: return "Hacer ahora";
+                case NotificationType.Who5Available: return "Completar";
                 case NotificationType.Support:       return "Ver recursos";
                 default:                             return null;
             }

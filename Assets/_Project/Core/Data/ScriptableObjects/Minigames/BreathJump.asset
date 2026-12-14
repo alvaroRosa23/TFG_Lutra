@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: Respira y vuela
   description: "Mant\xE9n para inspirar y suelta para saltar. Sigue el ritmo
     4-6 hasta llegar a la meta."
-  logo: {fileID: 0}
-  previewImage: {fileID: 0}
+  logo: {fileID: 2482263178283194791, guid: 7e9c4fcc73679214cb106225c369320d, type: 3}
+  previewImage: {fileID: 1687567085998275179, guid: 77d1869b79f16474cb883a7d1d08fa42, type: 3}
   tags: 0200000003000000
   estimatedTimeSeconds: 210
   isAvailable: 1

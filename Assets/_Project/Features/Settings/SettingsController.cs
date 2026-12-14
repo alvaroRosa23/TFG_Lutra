@@ -64,11 +64,10 @@ namespace Lutra.Features.Settings
             Settings.UpdateNotifications(enabled, hour, minute);
         }
 
-        /// <summary>Aplica los ajustes de apariencia recibidos desde la vista.</summary>
-        public void ApplyAppearanceSettings(bool darkMode, bool reduceAnimations,
-            int fontSize, bool highContrast)
+        /// <summary>Activa o desactiva la vibración (Haptics).</summary>
+        public void ApplyHapticsSettings(bool enabled)
         {
-            Settings.UpdateAppearance(darkMode, reduceAnimations, fontSize, highContrast);
+            Settings.UpdateHaptics(enabled);
         }
 
         /// <summary>Aplica los volúmenes de música y efectos de sonido.</summary>
@@ -175,7 +174,7 @@ namespace Lutra.Features.Settings
             if (_view == null) return;
 
             _view.OnNotificationSettingsChanged += ApplyNotificationSettings;
-            _view.OnAppearanceSettingsChanged   += ApplyAppearanceSettings;
+            _view.OnHapticsSettingsChanged      += ApplyHapticsSettings;
             _view.OnAudioSettingsChanged        += ApplyAudioSettings;
             _view.OnColorblindModeChanged       += ApplyColorblindMode;
             _view.OnLanguageChanged             += ApplyLanguage;
@@ -195,7 +194,7 @@ namespace Lutra.Features.Settings
             if (_view == null) return;
 
             _view.OnNotificationSettingsChanged -= ApplyNotificationSettings;
-            _view.OnAppearanceSettingsChanged   -= ApplyAppearanceSettings;
+            _view.OnHapticsSettingsChanged      -= ApplyHapticsSettings;
             _view.OnAudioSettingsChanged        -= ApplyAudioSettings;
             _view.OnColorblindModeChanged       -= ApplyColorblindMode;
             _view.OnLanguageChanged             -= ApplyLanguage;

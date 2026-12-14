@@ -451,8 +451,11 @@ Añadir `BreathJumpView` al Canvas y asignar: `_inputArea`, `_vignette`, `_guide
   (ya existe y ya está en `_allMinigames` de `MinigamesController`).
 
 **Problemas típicos**
-- *Se ve la interfaz de Main a través del juego*: fondo de la cámara con alfa 0 (valor por
-  defecto de Unity). `BreathJumpCameraRig` ya fuerza alfa 1 al usar RenderTexture.
+- *Se ve la interfaz de Main a través del juego*: falta la imagen `Background` (opaca, a pantalla
+  completa) debajo de `World`. Desde dic. 2026 la cámara pinta el cielo **transparente** (alfa 0,
+  sin HDR) para que se vea ese fondo de diseño entre las plataformas.
+- *Solo se ve el fondo, sin nutria ni plataformas*: el `RawImage` `World` tenía alfa 0 (pasó en el
+  commit 65b1041). `BreathJumpCameraRig` ahora fuerza su color a blanco opaco.
 - *Se ve el cielo pero ni nutria ni plataformas*: los objetos del mundo no están en la layer que
   ve la cámara (Culling Mask). Poner `Otter` (con hijos) y el prefab `Platform` en `BreathJump`.
 - *Nutria enorme*: sprites de 1080×1920 a 100 PPU = 19 unidades; escalar `Visual` (ver paso 4).
@@ -467,9 +470,12 @@ PostMinigameScreen. Para probar rápido el final, bajar `breathsToComplete` a 3 
 
 ## FruitNinja (implementado, arte provisional)
 
-Nombre en clave: **la temática de lo que se corta está por decidir** (no son frutas). Los
-elementos son genéricos (`SliceableView` + `SliceableDefinition`); sin assets asignados se
-usan círculos de colores generados en tiempo de ejecución, así que se puede probar ya.
+Temática: **la nutria explota pompas** (arte de diseño: `Sprites/Minigames/Bubble_ninja/bubble.png`).
+Los elementos son genéricos (`SliceableView` + `SliceableDefinition`). `FruitNinjaField._definitions`
+usa los 5 assets de `Core/Data/ScriptableObjects/FruitNinja/` (`Bubble` normal y una pompa por
+especial, con un tinte suave; el aro de color sigue distinguiendo los especiales). Con
+`popsOnSlice` la pompa no gira ni se parte: al tocarla se hincha y desaparece (`_popSeconds`,
+`_popScale` en `SliceableView`). Sin definiciones se usan círculos de colores generados.
 Objetivo: frustración / ira. Pasar de descargar tensión a recuperar el control: el ritmo baja
 durante la partida. Montaje **solo UI** (sin cámara ni RenderTexture, como Beatmaker).
 
@@ -533,7 +539,7 @@ Monedas = puntos / 10. Los combos y especiales no suman puntos: son feedback.
 | `FruitNinjaSpawnPlanner.cs` | Lógica pura: oleadas por fase, especiales y sus efectos (ráfaga, lluvia, laterales) |
 | `FruitNinjaMetricsTracker.cs` | Puntuación, racha, combos, monedas y métricas |
 | `FruitNinjaField.cs` | Lanza (trayectorias), mueve, corta (segmento vs círculo), detecta caídas; pool de elementos |
-| `SliceableView.cs` | Elemento: movimiento, aro de especial, corte en dos mitades (Image Filled) que se separan y desvanecen |
+| `SliceableView.cs` | Elemento: movimiento, aro de especial, corte en dos mitades (Image Filled) que se separan y desvanecen, o explosión de pompa (`popsOnSlice`) |
 | `FruitNinjaSwipeInput.cs` | Zona táctil: trazos (segmento + velocidad) en coordenadas del campo |
 | `FruitNinjaSwipeTrail.cs` | Estela del dedo (`MaskableGraphic` con malla propia) |
 | `FruitNinjaView.cs` | HUD: tiempo, puntuación, racha, combo, mensajes, destello de caída, zoom, diálogo de salida |
@@ -541,7 +547,7 @@ Monedas = puntos / 10. Los combos y especiales no suman puntos: son feedback.
 
 También: `SliceableKind` (enum, `Core/Data/Models/`) y `SliceableDefinition` (ScriptableObject,
 `Core/Data/ScriptableObjects/`, menú *Lutra/Sliceable Definition*: `kind`, `sprite`, `color`,
-`sizeMultiplier`). Los `Normal` se eligen al azar; para cada especial se usa el primero de su `kind`.
+`popsOnSlice`, `sizeMultiplier`). Los `Normal` se eligen al azar; para cada especial se usa el primero de su `kind`.
 
 ### Montaje en Unity (paso a paso)
 

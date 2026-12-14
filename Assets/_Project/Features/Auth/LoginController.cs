@@ -38,10 +38,10 @@ namespace Lutra.Features.Auth
 
         // ── API pública ────────────────────────────────────────────────
 
-        /// <summary>Inicializa la vista al entrar en la pantalla de login.</summary>
+        /// <summary>Inicializa la vista al entrar en la pantalla de login (campos vacíos).</summary>
         public async Task OpenLogin()
         {
-            _view.ClearError();
+            _view.ClearAll();
             _view.SetLoading(false);
             await Task.CompletedTask;
         }

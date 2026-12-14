@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Systems;
 
 namespace Lutra.Minigames
 {
@@ -268,6 +269,7 @@ namespace Lutra.Minigames
             if (_comboCount == _tuning.bigComboThreshold && _bigComboCooldown <= 0f)
             {
                 _view.PunchZoom(_comboPositionSum / _comboCount);
+                Haptics.Vibrate();
                 _hitStopLeft      = _tuning.hitStopSeconds;
                 _bigComboCooldown = _tuning.bigComboCooldown;
             }
@@ -275,6 +277,7 @@ namespace Lutra.Minigames
             if (item.Kind == SliceableKind.Normal) return;
 
             _view.ShowSpecial(item.Kind);
+            Haptics.Vibrate();
             if (item.Kind == SliceableKind.SlowMotion)
                 _slowMotionLeft = _tuning.slowMotionSeconds;
             else

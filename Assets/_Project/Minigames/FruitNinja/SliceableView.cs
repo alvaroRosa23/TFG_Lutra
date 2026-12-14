@@ -10,7 +10,8 @@ namespace Lutra.Minigames
     ///
     /// Al cortarlo, el elemento gira para que su eje X quede alineado con el trazo y se muestran
     /// dos mitades (Image Filled vertical al 50 %: mitad inferior y superior) que se separan en
-    /// perpendicular al corte mientras se desvanecen.
+    /// perpendicular al corte mientras se desvanecen. Las pompas (SliceableDefinition.popsOnSlice)
+    /// no giran ni se parten: al tocarlas se hinchan y desaparecen.
     ///
     /// Puede ser un prefab vacío (solo este componente): Body, HalfA, HalfB y Marker se crean
     /// solos si no están asignados. Marker es el aro que distingue a los especiales.
@@ -28,6 +29,10 @@ namespace Lutra.Minigames
         [SerializeField] private float _halfSeparationSpeed = 280f;
         [SerializeField] private float _halfSpinDegrees     = 60f;
 
+        [Header("Pompa")]
+        [SerializeField] private float _popSeconds = 0.22f;
+        [SerializeField] private float _popScale   = 1.5f;
+
         [Header("Especial")]
         [SerializeField] private float _markerScale = 1.35f;
         [SerializeField] private float _markerPulse = 0.08f;
@@ -41,13 +46,14 @@ namespace Lutra.Minigames
         private float   _age;
         private float   _sliceTime;
         private bool    _built;
+        private bool    _pops;
 
         public SliceableKind Kind     { get; private set; }
         public float         Radius   { get; private set; }
         public bool          IsSliced { get; private set; }
         public Vector2       Position => _rect.anchoredPosition;
         public Vector2       Velocity => _velocity;
-        public bool          IsFinished => IsSliced && _sliceTime >= _sliceFadeSeconds;
+        public bool          IsFinished => IsSliced && _sliceTime >= (_pops ? _popSeconds : _sliceFadeSeconds);
 
         /// <summary>Crea las partes que falten. Lo llama FruitNinjaField una vez por instancia.</summary>
         public void Build(Sprite fallbackSprite, Sprite ringSprite)
@@ -73,9 +79,11 @@ namespace Lutra.Minigames
         }
 
         /// <summary>Aspecto y tamaño (diámetro en unidades del Canvas).</summary>
-        public void Setup(Sprite sprite, Color color, float diameter, SliceableKind kind, Color markerColor)
+        /// <param name="pops">true = pompa: explota en vez de partirse.</param>
+        public void Setup(Sprite sprite, Color color, float diameter, SliceableKind kind, Color markerColor, bool pops = false)
         {
             Kind     = kind;
+            _pops    = pops;
             Radius   = diameter * 0.5f;
             IsSliced = false;
             _age = _sliceTime = _angle = 0f;
@@ -103,7 +111,7 @@ namespace Lutra.Minigames
             _rect.anchoredPosition = position;
             _velocity = velocity;
             _gravity  = gravity;
-            _spin     = spin;
+            _spin     = _pops ? 0f : spin;
         }
 
         public void Tick(float deltaTime)
@@ -120,6 +128,14 @@ namespace Lutra.Minigames
             if (!IsSliced) return;
 
             _sliceTime += deltaTime;
+            if (_pops)
+            {
+                float t = Mathf.Clamp01(_sliceTime / _popSeconds);
+                _rect.localScale = Vector3.one * Mathf.Lerp(1f, _popScale, t);
+                _group.alpha     = 1f - t;
+                return;
+            }
+
             float offset = _halfSeparationSpeed * _sliceTime;
             float tilt   = _halfSpinDegrees * _sliceTime;
             _halfA.rectTransform.localPosition = new Vector3(0f, -offset, 0f);
@@ -136,6 +152,13 @@ namespace Lutra.Minigames
 
             IsSliced   = true;
             _sliceTime = 0f;
+            _marker.enabled = false;
+            if (_pops)
+            {
+                _velocity *= 0.2f;   // la pompa se queda casi donde explota
+                return;
+            }
+
             if (direction.sqrMagnitude > 0.0001f)
                 _angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             _spin *= 0.3f;

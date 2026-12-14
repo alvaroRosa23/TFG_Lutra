@@ -9,6 +9,7 @@ using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
 using Lutra.Core.Systems;
+using Lutra.Features.Charts;
 using Lutra.UI.Components;
 
 namespace Lutra.Features.Diary
@@ -33,6 +34,8 @@ namespace Lutra.Features.Diary
 
         // Todas las entradas, de la más reciente a la más antigua
         private List<DiaryEntry> _entries = new();
+        // Ánimo (1-5) del check-in de Día de cada fecha: la carita de cada entrada de la lista
+        private IDictionary<DateTime, int> _dailyMood = new Dictionary<DateTime, int>();
         private DiaryEntry       _editingEntry;
         private DiaryEntry       _pendingDelete;
 
@@ -286,7 +289,7 @@ namespace Lutra.Features.Diary
                     .ToList();
 
                 _view.SetMonthNavigation("Resultados", false, false);
-                _view.RefreshEntries(filtered, "No se encontraron entradas");
+                _view.RefreshEntries(filtered, "No se encontraron entradas", _moodFor);
                 return;
             }
 
@@ -298,7 +301,7 @@ namespace Lutra.Features.Diary
                 .ToList();
 
             _view.SetMonthNavigation(_formatMonth(_shownMonth), _shownMonth > _firstMonth, _shownMonth < _currentMonth);
-            _view.RefreshEntries(monthEntries, "No hubo entradas este mes");
+            _view.RefreshEntries(monthEntries, "No hubo entradas este mes", _moodFor);
         }
 
         /// <summary>
@@ -328,6 +331,9 @@ namespace Lutra.Features.Diary
             var entries = await Repo.GetAllDiaryEntries();
             entries.Reverse(); // GetAllDiaryEntries viene de la más antigua a la más reciente
             _entries = entries;
+
+            // Misma serie diaria que Estadísticas (solo registros del usuario)
+            _dailyMood = ReportCalculator.DailySeries(await Repo.GetAllEmotions());
         }
 
         private void _showMainView()
@@ -342,6 +348,10 @@ namespace Lutra.Features.Diary
             _view?.ShowEditorView(entry);
             EventBus.EmitNavBarVisibilityRequested(false);
         }
+
+        /// <summary>Ánimo del día (1-5) o 0 si ese día no hubo check-in.</summary>
+        private int _moodFor(DateTime date)
+            => _dailyMood.TryGetValue(date.Date, out int mood) ? mood : 0;
 
         private static DateTime _monthOf(DateTime date) => new DateTime(date.Year, date.Month, 1);
 

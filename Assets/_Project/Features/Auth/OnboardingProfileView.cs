@@ -113,6 +113,26 @@ namespace Lutra.Features.Auth
             ClearError();
         }
 
+        /// <summary>
+        /// Vacía todos los pasos: sin datos de un registro anterior (aunque se creen dos cuentas
+        /// seguidas) y sin aficiones marcadas, para que "elige al menos una" tenga efecto.
+        /// </summary>
+        public void ResetAll()
+        {
+            foreach (var input in new[] { _nameInput, _surnameInput, _dayInput, _monthInput, _yearInput })
+                if (input != null) input.text = string.Empty;
+
+            if (_cultureToggles != null)
+                for (int i = 0; i < _cultureToggles.Length; i++)
+                    if (_cultureToggles[i] != null) _cultureToggles[i].isOn = i == 0;
+
+            if (_hobbyToggles != null)
+                foreach (var toggle in _hobbyToggles)
+                    if (toggle != null) toggle.isOn = false;
+
+            ClearError();
+        }
+
         public string GetName()    => _nameInput    != null ? _nameInput.text.Trim()    : "";
         public string GetSurname() => _surnameInput != null ? _surnameInput.text.Trim() : "";
 

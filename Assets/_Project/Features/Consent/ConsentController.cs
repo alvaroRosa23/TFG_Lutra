@@ -9,8 +9,9 @@ namespace Lutra.Features.Consent
 {
     /// <summary>
     /// Controlador del consentimiento. Aceptar → guarda versión, fecha y preferencia del análisis
-    /// del diario (ConsentGate) y continúa al destino pendiente. No aceptar → cierra sesión: sin
-    /// consentimiento no se pueden registrar datos de bienestar.
+    /// del diario (ConsentGate), termina el registro si era una cuenta nueva y continúa al destino
+    /// pendiente. No aceptar → cierra sesión (sin consentimiento no se pueden registrar datos de
+    /// bienestar); si la cuenta se acaba de crear, se borra (RegistrationFlow).
     /// </summary>
     public class ConsentController : MonoBehaviour
     {
@@ -56,6 +57,7 @@ namespace Lutra.Features.Consent
             try
             {
                 await ConsentGate.SaveConsent(diaryAnalysis);
+                RegistrationFlow.Complete();
                 AppStateMachine.Instance.TransitionTo(ConsentGate.PendingTarget);
             }
             catch (Exception ex)
@@ -73,8 +75,36 @@ namespace Lutra.Features.Consent
         private void _onDeclineRequested()
         {
             if (_saving) return;
-            ServiceLocator.Get<AuthManager>().Logout();
-            ToastNotification.ShowInfo(ConsentTexts.DeclinedToast);
+            _ = _safeDecline();
+        }
+
+        private async Task _safeDecline()
+        {
+            _saving = true;
+            _view?.SetBusy(true);
+            try
+            {
+                if (RegistrationFlow.IsPending)
+                {
+                    await RegistrationFlow.CancelAsync();
+                    ToastNotification.ShowInfo(ConsentTexts.RegistrationCancelledToast);
+                }
+                else
+                {
+                    ServiceLocator.Get<AuthManager>().Logout();
+                    ToastNotification.ShowInfo(ConsentTexts.DeclinedToast);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[ConsentController] _safeDecline: {ex.Message}");
+                ServiceLocator.Get<AuthManager>().Logout();
+            }
+            finally
+            {
+                _saving = false;
+                _view?.SetBusy(false);
+            }
             AppStateMachine.Instance.TransitionTo(AppState.Login);
         }
     }

@@ -108,7 +108,6 @@ namespace Lutra.Features.EmotionCheck
                 _currentRecord.IntensityLevel      = _currentRecord.MoodLevel;
                 _currentRecord.SelectedEmotionTags = JsonConvert.SerializeObject(_view.GetSelectedEmotionTags());
                 _currentRecord.SelectedMotiveTags  = JsonConvert.SerializeObject(_view.GetSelectedMotiveTags());
-                _currentRecord.PhotoPath           = _view.GetPhotoPath();
 
                 if (_currentRecord.IsMorningCheck)
                 {
