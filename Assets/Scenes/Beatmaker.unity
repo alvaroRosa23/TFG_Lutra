@@ -291,8 +291,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -49.058533}
-  m_SizeDelta: {x: 6, y: -98.1169}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 6, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &189682242
 MonoBehaviour:
@@ -1682,7 +1682,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.0000000045256, y: 44.06}
-  m_SizeDelta: {x: 1080, y: 1488.2}
+  m_SizeDelta: {x: 1080, y: 1300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1283909771
 GameObject:
@@ -3033,7 +3033,20 @@ MonoBehaviour:
   _packDropdown: {fileID: 472655853}
   _bpmLabel: {fileID: 1569669854}
   _scoreLabel: {fileID: 965734800}
-  _padActiveColor: {r: 1, g: 0.85, b: 0.4, a: 1}
+  _stepEmptySprite: {fileID: 21300000, guid: 2762516c2c213f94d96372f18f4770a7, type: 3}
+  _stepActiveSprites:
+  - {fileID: 21300000, guid: babbd9efc931adf4a96c672aef943263, type: 3}
+  - {fileID: 21300000, guid: a20d25e1f22c1bd49a8d332db2af7ca4, type: 3}
+  - {fileID: 21300000, guid: 6900fee92e0018c4e87b924640cec328, type: 3}
+  - {fileID: 21300000, guid: 3a477137b15a5be4b8f07aa22bb1d3bd, type: 3}
+  _instrumentIcons:
+  - {fileID: 1059590265677912961, guid: 0c07724c7d8f34b49aca18be212c353b, type: 3}
+  - {fileID: 7686491253594634340, guid: c4ef14bb3bae7324395ff7600fb950b3, type: 3}
+  - {fileID: -3042615534302828171, guid: cb18c296d9f9b8d40a13f69d8ffdf410, type: 3}
+  - {fileID: -4469266076660456053, guid: fbd47f527ba119c4d9e7cb9e873ab69c, type: 3}
+  _iconInactiveColor: {r: 1, g: 1, b: 1, a: 0.35}
+  _iconActiveColor: {r: 0.08, g: 0.2, b: 0.22, a: 1}
+  _padActiveColor: {r: 0.47, g: 0.855, b: 0.76, a: 1}
   _padInactiveColor: {r: 1, g: 1, b: 1, a: 1}
   _exitButton: {fileID: 863692475}
 --- !u!224 &1866069547
@@ -3159,8 +3172,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
   m_Padding:
-    m_Left: 0
-    m_Right: 0
+    m_Left: 48
+    m_Right: 48
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
@@ -3373,7 +3386,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6b779738bd7887e4cbcc2d07a346dfbf, type: 3}
+  m_Sprite: {fileID: -3028640145868975749, guid: 7e64124bb7cb26945a5709b63901bfe8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

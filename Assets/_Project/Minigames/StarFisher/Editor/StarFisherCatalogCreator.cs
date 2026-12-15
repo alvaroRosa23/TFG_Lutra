@@ -100,7 +100,7 @@ namespace Lutra.Minigames.EditorTools
             telescope.coinCost          = 0;
             telescope.unlockDescription = "Completa la colección de estrellas";
             telescope.category          = ItemCategory.Furniture;
-            telescope.placementType     = PlacementType.Furniture;
+            telescope.size              = ItemSize.Large;
             telescope.isRewardOnly      = true;
             telescope.interaction       = SafeZoneItemInteraction.StarSky;
             telescope.interactionLabel  = "Mirar las estrellas";

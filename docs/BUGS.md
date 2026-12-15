@@ -27,6 +27,21 @@ Fallos encontrados al probar la app tras los cambios de interfaz de diseño:
 - **Papelera de notificaciones sin función**: `DeleteButton` del prefab no estaba conectado. Ahora borra sin confirmación (salvo el WHO-5).
 - **El toggle "Vibración" no guardaba nada**: `SettingsView._onHapticsChanged` lanzaba el evento de apariencia. Ahora `OnHapticsSettingsChanged` → `UpdateHaptics`, y `Haptics.Vibrate()` lo respeta.
 
+## Resuelto — Pruebas de uso (2026-12-15)
+
+Todo editado sin abrir Unity (escenas y prefabs como YAML): **pendiente de comprobar en Unity**.
+
+- **Beatmaker: la línea de reproducción no empezaba arriba**: `Sequencer/Playhead` tenía un margen de 98 px arriba (de cuando la primera fila llevaba la etiqueta "KICK 1"). Ahora ocupa todo el alto del `Sequencer`.
+- **Post partida: al tocar una emoción se marcaba la de abajo**: `EmotionGrid` tenía celdas de 216 px de alto con espaciado vertical **negativo** (−111), así que la zona pulsable de cada botón tapaba la de la fila de abajo. Ahora celdas de 93 px (lo que mide la píldora), espaciado 11,7 y margen superior 62: mismo aspecto, cada botón solo responde donde se ve. **No usar espaciado negativo en rejillas de botones.**
+- **StarFisher: el anzuelo y el sedal no salían de la punta de la caña**: el rect de `Rod` no tenía la proporción del sprite (con `preserveAspect` quedaba margen) y `RodTip` estaba arriba en el centro, no en la punta dibujada (arriba a la izquierda). Ahora el rect tiene la proporción del sprite, `RodTip` va anclado a la punta (0.012, 0.997) y el pivote de `Hook` está en la anilla (0.66, 0.82).
+- **StarFisher: el HUD no se adaptaba a la resolución**: `HUD` era un `Transform` normal, no un `RectTransform`, y sus hijos se colocaban respecto al centro de la pantalla. Ahora es un `RectTransform` a pantalla completa y cada hijo va anclado a su borde (lanzamientos arriba, botón atrás arriba a la izquierda, aviso abajo).
+- **StarFisher: el cuadro del aviso no crecía con el texto**: el `ContentSizeFitter` no tenía layout que medir. Ahora `StarFisherView.SetHint` dimensiona `_hintBubble` con el texto (salta de línea a partir de `_hintMaxWidth`) y lo oculta sin texto.
+- **StarFisher: recuadro vacío en la rareza de la ficha**: la fuente no tiene el carácter `\u00A0` (espacio que no se corta) y lo pintaba como un recuadro. Los márgenes van ahora con `padding` de `<mark>` y `<space>`. **No usar `\u00A0` ni el signo "−" (U+2212) en textos con esta fuente.**
+- **Zona Segura: objetos colocados invisibles**: solo se pintaba el `prefab` del objeto y ninguno lo tenía. Ahora se pinta su `previewSprite` (rediseño por tamaños, ver `FEATURES.md`). También había 12 objetos con el mismo `itemId` (`7`) y casi todos con la acción del telescopio: corregido.
+- **Zona Segura: tienda desplazada a la izquierda y nombres largos encima del precio**: el `Content` tenía ancho fijo por `ContentSizeFitter`. Ahora ocupa todo el ancho con 2 columnas centradas; el nombre va en una línea con *auto size*.
+- **Zona Segura: las pestañas perdían el color al tocar otra cosa**: solo usaban el color *Selected* del `Button`, que se pierde al cambiar la selección del EventSystem. `SafeZoneView._refreshTabs` pinta la elegida en *Normal* y *Selected*.
+- **Zona Segura: fotos achatadas en la ventana de compra** (y en tienda e inventario): faltaba `preserveAspect`.
+
 ## Pendiente — Hitos de racha no entregan la decoración
 
 `StreakManager._checkMilestoneRewards` emite `EventBus.EmitRewardEarned("streak_reward_{7|14|30}d", RoomDecoration)`, pero **ningún sistema se suscribe a `OnRewardEarned`** y no existen ítems con esos ids. El usuario recibe las monedas del hito (20/50/100) pero nunca la decoración. Opciones: crear los `SafeZoneItem` y desbloquearlos con `DataRepository.UnlockItem` en el propio `StreakManager` (y añadir el ítem a su `RewardGrant`), o quitar la emisión. Mientras tanto, la notificación del hito solo menciona las monedas.

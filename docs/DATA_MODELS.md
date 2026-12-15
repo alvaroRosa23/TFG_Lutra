@@ -144,7 +144,7 @@ RestoredFirestoreHistory = 2  // placeholder de un día anterior restaurado desd
 ```
 Usado en `EmotionRecord.Source`. `DataRepository.GetLastEmotion()` filtra `Source == User` primero para no devolver placeholders como emoción activa.
 
-### EmotionType (ordenadas por valencia)
+### EmotionType (las 8 primeras ordenadas por valencia; las nuevas, al final)
 | Enum | Valor | Emoción |
 |---|---|---|
 | `Anxiety` | 0 | Ansiedad |
@@ -155,6 +155,7 @@ Usado en `EmotionRecord.Source`. `DataRepository.GetLastEmotion()` filtra `Sourc
 | `Calm` | 5 | Calma |
 | `Energy` | 6 | Energía |
 | `Joy` | 7 | Alegría |
+| `Tiredness` | 8 | Cansancio (añadida el 2026-12-15) |
 
 Nombres en español: usar siempre las extensiones `ToDisplayName()` de `EmotionType`, `MinigameType` y `HobbyType` (en el mismo archivo que cada enum, como `StarRarity`). No reimplementar `switch` de nombres.
 
@@ -190,11 +191,11 @@ Furniture, Plant, Decoration, WallItem, MascotAccessory
 ```
 `MascotAccessory` se excluye de la barra de inventario y de los PlacementPoints de habitación.
 
-### PlacementType
+### ItemSize
 ```
-None, Furniture, Plant, WallArt, Decoration
+None = 0, Small = 1, Medium = 2, Large = 3, Wall = 4
 ```
-Cada `SafeZoneItem` declara su `placementType`; cada `PlacementPoint` declara su `acceptedTypes[]` (vacío = acepta todos).
+Cada `SafeZoneItem` declara su `size` y cada `PlacementPoint` su `slotSize`. `ItemSizeRules.Fits(objeto, hueco)`: pared solo con pared; si no, el objeto cabe si su tamaño ≤ el del hueco. (Sustituye a `PlacementType` desde el 2026-12-15.)
 
 ### MoodLevel
 `VeryBad=1 … VeryGood=5` (5 caritas del check-in).
@@ -256,11 +257,12 @@ Asignado al campo `_emotionMap` del `MinigamesController` en el Inspector.
 string        itemId               // identificador único; coincide con InventoryItem.ItemId
 string        displayName
 Sprite        previewSprite        // icono en barra de inventario y diálogo de compra
-GameObject    prefab               // instanciado en PlacementPoint.ItemAnchor al colocar
+GameObject    prefab               // opcional: se instancia en el hueco en vez del sprite
 int           coinCost             // 0 = gratis; se vende al 50% (coinCost / 2)
 int           requiredStreakDays   // 0 = compra con monedas; >0 = desbloqueo por racha
 ItemCategory  category             // Furniture, Plant, Decoration, WallItem, MascotAccessory
-PlacementType placementType        // debe coincidir con acceptedTypes del PlacementPoint destino
+ItemSize      size                 // Pared/Grande/Mediano/Pequeño: en qué huecos cabe (ItemSizeRules)
+float         roomScale            // escala del sprite en la habitación (1 = píxeles del fondo)
 bool          isUnlockedByDefault  // true = se desbloquea automáticamente al abrir SafeZone
 bool          isRewardOnly         // true = solo como recompensa (telescopio): no sale en la tienda ni se vende
 SafeZoneItemInteraction interaction // None | StarSky: botón "Usar" en el menú del ítem colocado

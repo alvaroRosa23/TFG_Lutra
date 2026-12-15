@@ -187,6 +187,9 @@ Consentimiento de datos de salud (`docs/PROFESSIONAL_REPORT.md` §6.2). `Continu
 ### RegistrationFlow (estático)
 Registro a medias: la cuenta de Firebase se crea en Registro y el registro termina al aceptar el consentimiento. `IsPending` (la cuenta se creó en esta ejecución: `AuthManager.HasRegistrationCredentials`), `Complete()` (tras aceptar; olvida las credenciales) y `CancelAsync()` (atrás en el primer paso del onboarding o "No acepto"): con cuenta recién creada borra datos locales, `FirestoreManager.DeleteUserData` y el usuario de Auth (`AuthManager.DeleteAccount` se reautentica con las credenciales en memoria para que Firebase no pida un inicio de sesión reciente); si no, solo `Logout`. Así no quedan cuentas "fantasma" que ocupan el email.
 
+### AudioManager (`Core/Audio/`)
+Efectos y música de minijuegos; detalle y lista completa en `docs/AUDIO.md`. Se crea por código (`AudioManager.EnsureInstance()` en `GameManager`, o al primer sonido). Clips cargados por nombre de `Resources/Audio/SFX` y `Resources/Audio/Music`; un archivo que falta no suena y no da error. Aplica `AppSettings.MusicVolume` / `SfxVolume`; `AmbientScale` baja el ambiental de `ThemeManager` mientras suena la música de un minijuego. Toque de UI automático al soltar sobre cualquier `IPointerClickHandler` (excepto con `NoClickSound`).
+
 ### Haptics (estático)
 Único punto para vibrar: `Haptics.Vibrate()` respeta `AppSettings.HapticsEnabled` (toggle "Vibración" de Ajustes) y solo vibra en Android/iOS (`Handheld.Vibrate`). Usos: picada de StarFisher (`StarFisherTuning.vibrateOnBite`), pompa especial y combo grande en FruitNinja. No llamar a `Handheld.Vibrate` directamente.
 

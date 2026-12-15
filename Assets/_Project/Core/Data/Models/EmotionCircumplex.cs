@@ -28,7 +28,8 @@ namespace Lutra.Core.Data.Models
                 case EmotionType.Anxiety:
                 case EmotionType.Overwhelm:
                 case EmotionType.Frustration:
-                case EmotionType.Sadness:    return Valence.Unpleasant;
+                case EmotionType.Sadness:
+                case EmotionType.Tiredness:  return Valence.Unpleasant;
                 case EmotionType.Nostalgia:  return Valence.Mixed;
                 default:                     return Valence.Pleasant;   // Calm, Energy, Joy
             }
@@ -43,7 +44,7 @@ namespace Lutra.Core.Data.Models
                 case EmotionType.Frustration:
                 case EmotionType.Energy:
                 case EmotionType.Joy:        return Arousal.High;
-                default:                     return Arousal.Low;        // Sadness, Nostalgia, Calm
+                default:                     return Arousal.Low;        // Sadness, Nostalgia, Calm, Tiredness
             }
         }
 

@@ -51,8 +51,12 @@ namespace Lutra.Features.SafeZone
         public string unlockDescription;
 
         [Header("Clasificación")]
-        public ItemCategory  category;
-        public PlacementType placementType;
+        public ItemCategory category;
+        [Tooltip("Pared, Grande, Mediano o Pequeño: decide en qué huecos de la habitación cabe " +
+                 "(ver ItemSizeRules). None = no se coloca")]
+        public ItemSize     size;
+        [Tooltip("Escala del sprite en la habitación: 1 = tamaño del PNG en píxeles del fondo (3240×1920)")]
+        public float        roomScale = 1f;
 
         [Tooltip("Si es true el item está disponible desde el inicio sin coste.")]
         public bool isUnlockedByDefault;

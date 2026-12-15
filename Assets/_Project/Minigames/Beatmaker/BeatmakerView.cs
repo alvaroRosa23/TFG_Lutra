@@ -15,6 +15,12 @@ namespace Lutra.Minigames
     /// de _tracksContainer. La línea de reproducción (_playhead) debe estar FUERA de ese
     /// contenedor (se limpia al generar las filas) y cubrir verticalmente la rejilla; solo
     /// se modifica su X. Cada botón de loop puede tener su propia línea hija (_loopPlayheads).
+    ///
+    /// Arte de la rejilla (Sprites/Minigames/Beat_maker): cada step muestra el icono de su
+    /// instrumento; apagado = cuadrado vacío (SQUARE_EMPTY) con el icono tenue, encendido =
+    /// cuadrado del color del instrumento (SQUARE_KICK/HAT/CLAP/SNARE) con el icono oscuro.
+    /// Los arrays por instrumento siguen el orden de BeatmakerInstrument: Kick, Hat, Clap, Snare.
+    /// Sin sprites asignados se usan los colores _padActiveColor / _padInactiveColor.
     /// </summary>
     public class BeatmakerView : MonoBehaviour
     {
@@ -37,7 +43,14 @@ namespace Lutra.Minigames
         [SerializeField] private TextMeshProUGUI _bpmLabel;
         [SerializeField] private TextMeshProUGUI _scoreLabel;
 
-        [Header("Colores de estado")]
+        [Header("Arte de la rejilla (orden: Kick, Hat, Clap, Snare)")]
+        [SerializeField] private Sprite   _stepEmptySprite;
+        [SerializeField] private Sprite[] _stepActiveSprites = new Sprite[4];
+        [SerializeField] private Sprite[] _instrumentIcons   = new Sprite[4];
+        [SerializeField] private Color    _iconInactiveColor = new Color(1f, 1f, 1f, 0.35f);
+        [SerializeField] private Color    _iconActiveColor   = new Color(0.08f, 0.2f, 0.22f, 1f);
+
+        [Header("Colores de estado (loops, metrónomo y rejilla sin arte)")]
         [SerializeField] private Color _padActiveColor   = new Color(1f, 0.85f, 0.4f, 1f);
         [SerializeField] private Color _padInactiveColor = Color.white;
 
@@ -108,8 +121,22 @@ namespace Lutra.Minigames
         public void SetStepState(int track, int step, bool active)
         {
             if (track < 0 || track >= _rows.Count || _rows[track] == null) return;
-            _rows[track].SetStepColor(step, active ? _padActiveColor : _padInactiveColor);
+
+            int instrument = (int)BeatmakerPatternState.InstrumentOf(track);
+            var background = active ? _spriteAt(_stepActiveSprites, instrument) : _stepEmptySprite;
+
+            if (background == null)
+            {
+                _rows[track].SetStepColor(step, active ? _padActiveColor : _padInactiveColor);
+                return;
+            }
+
+            _rows[track].SetStepVisual(step, background, _spriteAt(_instrumentIcons, instrument),
+                                       active ? _iconActiveColor : _iconInactiveColor);
         }
+
+        private static Sprite _spriteAt(Sprite[] sprites, int index)
+            => sprites != null && index >= 0 && index < sprites.Length ? sprites[index] : null;
 
         public void SetLoopState(int loopIndex, bool active)
         {

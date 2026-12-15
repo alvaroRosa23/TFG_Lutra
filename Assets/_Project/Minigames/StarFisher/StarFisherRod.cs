@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Lutra.Features.StarCollection;
 
 namespace Lutra.Minigames
 {
@@ -13,6 +14,9 @@ namespace Lutra.Minigames
     /// - El lanzamiento cae entre _castNear (fuerza mínima) y _castFar (máxima), siempre en la
     ///   misma dirección, con un arco.
     /// - Durante la espera el anzuelo sigue al dedo despacio, sin salir de _safeZone.
+    /// - _rodTip va anclado a la punta dibujada en el sprite (el rect de la caña tiene la misma
+    ///   proporción que el sprite) y el pivote del anzuelo está en su anilla: así el anzuelo
+    ///   cuelga de la punta y el sedal sale de ella.
     /// </summary>
     public class StarFisherRod : MonoBehaviour
     {
@@ -34,6 +38,11 @@ namespace Lutra.Minigames
         [SerializeField] private StarFisherLine _line;
         [SerializeField] private Image          _hookedStar;
         [SerializeField] private Image          _hookedGlow;
+        [Tooltip("Estrella enganchada mientras se recoge (sprite star). No revela qué estrella es")]
+        [SerializeField] private Sprite         _hookedStarSprite;
+        [Tooltip("Opcional: un diseño por calidad alcanzada en la recogida (orden de StarRarity: " +
+                 "Común, Poco común...). Si falta el de una calidad, se usa _hookedStarSprite")]
+        [SerializeField] private Sprite[]       _hookedStarByTier;
         [SerializeField] private float          _biteShakeAmount = 10f;
 
         [Header("Lanzamiento y zona segura")]
@@ -59,7 +68,11 @@ namespace Lutra.Minigames
         private void Awake()
         {
             if (_space == null) _space = (RectTransform)transform;
-            if (_hookedStar != null) _hookedStar.raycastTarget = false;
+            if (_hookedStar != null)
+            {
+                _hookedStar.raycastTarget = false;
+                if (_hookedStarSprite == null) _hookedStarSprite = _hookedStar.sprite;
+            }
             if (_hookedGlow != null) _hookedGlow.raycastTarget = false;
         }
 
@@ -119,29 +132,25 @@ namespace Lutra.Minigames
         /// <summary>Toque de recogida: la caña se dobla y recupera.</summary>
         public void PunchReel() => _bend = _reelBendAngle;
 
-        public void ShowHookedStar(bool show, Sprite sprite = null, Color color = default, Color glowColor = default)
+        /// <summary>Muestra u oculta la estrella enganchada con el diseño de la calidad tier.</summary>
+        public void ShowHookedStar(bool show, int tier = 0, Color glowColor = default)
+        {
+            if (_hookedStar != null) _hookedStar.enabled = show;
+            if (_hookedGlow != null) _hookedGlow.enabled = show;
+            if (show) SetHookedTier(tier, glowColor);
+        }
+
+        /// <summary>La recogida ha revelado una calidad más: cambia el brillo y, si hay, el diseño.</summary>
+        public void SetHookedTier(int tier, Color glowColor)
         {
             if (_hookedStar != null)
             {
-                _hookedStar.enabled = show;
-                if (show)
-                {
-                    _hookedStar.sprite = sprite;
-                    _hookedStar.color  = color;
-                    _hookedStar.preserveAspect = true;
-                }
+                _hookedStar.sprite = _hookedSpriteFor(tier);
+                _hookedStar.color  = Color.white;
+                _hookedStar.preserveAspect = true;
             }
 
-            if (_hookedGlow != null)
-            {
-                _hookedGlow.enabled = show;
-                if (show) _hookedGlow.color = glowColor;
-            }
-        }
-
-        public void SetHookedGlowColor(Color color)
-        {
-            if (_hookedGlow != null) _hookedGlow.color = color;
+            if (_hookedGlow != null) _hookedGlow.color = glowColor;
         }
 
         /// <summary>Avanza las animaciones. Devuelve true el frame en que el anzuelo aterriza.</summary>
@@ -209,6 +218,14 @@ namespace Lutra.Minigames
         }
 
         // ── Helpers privados ───────────────────────────────────────────
+
+        private Sprite _hookedSpriteFor(int tier)
+        {
+            if (_hookedStarByTier != null && tier >= 0 && tier < _hookedStarByTier.Length
+                && _hookedStarByTier[tier] != null)
+                return _hookedStarByTier[tier];
+            return _hookedStarSprite != null ? _hookedStarSprite : StarSpriteFactory.Star;
+        }
 
         private Vector2 _tipPosition() => _rodTip != null ? _toSpace(_rodTip) : Vector2.zero;
 

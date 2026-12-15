@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Architecture;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Data.ScriptableObjects;
@@ -107,6 +108,7 @@ namespace Lutra.Features.SafeZone
             if (_pendingBuy == null) return;
             var item = _pendingBuy;
             _pendingBuy = null;
+            AudioManager.SuppressClickSound(); // suena la compra (o el error)
 
             try
             {
@@ -129,6 +131,7 @@ namespace Lutra.Features.SafeZone
                     bool ok = await Repo.SpendCoins(item.coinCost);
                     if (!ok)
                     {
+                        AudioManager.Play(SoundId.UiError);
                         _view?.ShowNotEnoughCoins();
                         return;
                     }
@@ -138,6 +141,7 @@ namespace Lutra.Features.SafeZone
                     EventBus.EmitCoinsChanged(_cachedProfile?.Coins ?? 0);
                 }
 
+                AudioManager.Play(SoundId.ShopBuy);
                 await _loadInventory();
                 _refreshView();
             }
@@ -156,8 +160,17 @@ namespace Lutra.Features.SafeZone
 
         private void _onPlaceRequested(SafeZoneItem item)
         {
+            if (_view != null && !_view.HasFreeSlotFor(item.size))
+            {
+                _view.HideInventoryItemPopup();
+                ToastNotification.ShowError(item.size == ItemSize.Wall
+                    ? "No queda pared libre: guarda un cuadro para hacer sitio"
+                    : $"No queda ningún hueco libre donde quepa ({item.size.ToDisplayName().ToLowerInvariant()})");
+                return;
+            }
+
             _pendingPlace = item;
-            _view?.EnterPlacementMode(item.placementType, revealValidPoint: true);
+            _view?.EnterPlacementMode(item, revealValidPoint: true);
         }
 
         private void _onPlacementConfirmed(int pointIndex)
@@ -168,6 +181,7 @@ namespace Lutra.Features.SafeZone
             if (_pendingPlace == null || _cachedProfile == null) return;
             var item = _pendingPlace;
             _pendingPlace = null;
+            AudioManager.SuppressClickSound(); // suena la colocación
 
             try
             {
@@ -181,6 +195,7 @@ namespace Lutra.Features.SafeZone
                     await _setPlacement(existing.ItemId, false, -1);
 
                 await _setPlacement(item.itemId, true, pointIndex);
+                AudioManager.Play(SoundId.ItemPlace);
 
                 await _loadInventory();
                 _refreshView();
@@ -237,11 +252,13 @@ namespace Lutra.Features.SafeZone
             var item = _pendingRemove;
             _pendingRemove = null;
             _pendingSell   = null;
+            AudioManager.SuppressClickSound(); // suena el guardado
 
             try
             {
                 _view?.HideAllDialogs();
                 await _setPlacement(item.itemId, false, -1);
+                AudioManager.Play(SoundId.ItemStore);
                 await _loadInventory();
                 _refreshView();
             }
@@ -263,6 +280,7 @@ namespace Lutra.Features.SafeZone
             _pendingRemove = null;
 
             if (item.isRewardOnly) return; // las recompensas no se venden
+            AudioManager.SuppressClickSound(); // suena la venta
 
             try
             {
@@ -277,6 +295,7 @@ namespace Lutra.Features.SafeZone
                 await Repo.RemoveItem(_cachedProfile.Id, item.itemId);
                 if (refund > 0)
                     await Repo.AddCoins(refund);
+                AudioManager.Play(SoundId.ItemSell);
 
                 _cachedProfile = await Repo.GetUserProfile();
                 EventBus.EmitCoinsChanged(_cachedProfile?.Coins ?? 0);
@@ -316,6 +335,7 @@ namespace Lutra.Features.SafeZone
                     await _setPlacement(existing.ItemId, false, -1);
 
                 await _setPlacement(itemId, true, pointIndex);
+                AudioManager.Play(SoundId.ItemPlace);
 
                 await _loadInventory();
                 _refreshView();

@@ -13,6 +13,7 @@ namespace Lutra.Tests
         [TestCase(EmotionType.Calm,        AffectQuadrant.Calm)]
         [TestCase(EmotionType.Energy,      AffectQuadrant.Enthusiasm)]
         [TestCase(EmotionType.Joy,         AffectQuadrant.Enthusiasm)]
+        [TestCase(EmotionType.Tiredness,   AffectQuadrant.LowMood)]
         public void Circumplejo(EmotionType emotion, AffectQuadrant expected)
         {
             Assert.AreEqual(expected, emotion.QuadrantOf());

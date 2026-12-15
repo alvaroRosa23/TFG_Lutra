@@ -13,7 +13,7 @@ namespace Lutra.Features.SafeZone
     public class DraggableItem : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         public string        ItemId        { get; private set; }
-        public PlacementType PlacementType { get; private set; }
+        public ItemSize      Size          { get; private set; }
 
         /// <summary>Se dispara al iniciar el drag (para que la vista entre en modo colocación).</summary>
         public event Action<DraggableItem> OnDragStarted;
@@ -30,10 +30,10 @@ namespace Lutra.Features.SafeZone
 
         // ── Setup ──────────────────────────────────────────────────────
 
-        public void Setup(string itemId, PlacementType type, Canvas rootCanvas)
+        public void Setup(string itemId, ItemSize size, Canvas rootCanvas)
         {
-            ItemId        = itemId;
-            PlacementType = type;
+            ItemId = itemId;
+            Size   = size;
 
             _rootCanvas = rootCanvas;
             if (_rootCanvas == null)

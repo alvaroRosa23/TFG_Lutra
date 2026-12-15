@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 
 namespace Lutra.Minigames
@@ -26,6 +27,7 @@ namespace Lutra.Minigames
         private const float FinishDelaySeconds = 1.5f; // para que se vea la última valoración
 
         public override MinigameType Type => MinigameType.BreathJump;
+        protected override MusicId GameplayMusic => MusicId.BreathJump;
 
         private BreathJumpMetricsTracker _metrics;
         private Transform _playerTransform;
@@ -51,6 +53,11 @@ namespace Lutra.Minigames
 
         private bool  _finishing;
         private float _finishDelay;
+
+        private SoundHandle _inhaleSound;
+        private SoundHandle _exhaleSound;
+
+        private const float BreathSoundFade = 0.2f; // fundido al cortar la inspiración/espiración
 
         private float _charge => Mathf.Clamp01(_inhaleElapsed / _tuning.inhaleSeconds);
 
@@ -151,13 +158,14 @@ namespace Lutra.Minigames
         {
             if (!_hasDependencies) return;
 
-            _cancelInhale();
+            _cancelInhale();   // la inspiración se anula (hay que volver a pulsar); la espiración se congela y sigue al reanudar
             _player.SetSteering(false);
         }
 
         protected override void OnGameEnded(bool completedNaturally)
         {
             if (_hasDependencies) _cancelInhale();
+            AudioManager.Stop(_exhaleSound, BreathSoundFade);
 
             // Un abandono no se guarda (MinigameLoader lo descarta): puntuación y monedas a 0
             float score = completedNaturally && _metrics != null ? _metrics.CalculateRelaxationScore() : 0f;
@@ -192,6 +200,8 @@ namespace Lutra.Minigames
             _exhaling      = false;
             _inhaling      = true;
             _inhaleElapsed = 0f;
+            AudioManager.Stop(_exhaleSound, BreathSoundFade); // si aún quedaba espiración
+            _inhaleSound   = AudioManager.PlayStoppable(SoundId.BreathInhale);
         }
 
         private void _onHoldEnded()
@@ -205,6 +215,7 @@ namespace Lutra.Minigames
             }
 
             _inhaling = false;
+            AudioManager.Stop(_inhaleSound, BreathSoundFade);
 
             // Toque accidental: no hay salto
             if (_inhaleElapsed < _tuning.minInhaleToJump)
@@ -217,6 +228,8 @@ namespace Lutra.Minigames
             _jumpCorrected   = false;
             _breathAtRelease = _charge;
             _player.Jump(_level.GetPlatform(_currentIndex + 1), _charge);
+            AudioManager.Play(SoundId.BreathJump);
+            _exhaleSound = AudioManager.PlayStoppable(SoundId.BreathExhale);
 
             _exhaling      = true;
             _exhaleElapsed = 0f;
@@ -226,6 +239,8 @@ namespace Lutra.Minigames
 
         private void _onPlayerLanded(BreathJumpPlatform platform)
         {
+            AudioManager.Play(SoundId.BreathLand);
+
             // Salto demasiado corto: ha vuelto a caer en la plataforma de origen
             if (platform.Index <= _currentIndex)
             {
@@ -240,11 +255,16 @@ namespace Lutra.Minigames
             _hasPendingBreath = true;
             _pendingCorrected = _jumpCorrected;
 
-            if (platform.IsGoal) _finishing = true;
+            if (platform.IsGoal)
+            {
+                _finishing = true;
+                AudioManager.Play(SoundId.BreathGoal);
+            }
         }
 
         private void _onPlayerFell()
         {
+            AudioManager.Play(SoundId.BreathFall);
             _registerMiss();
 
             _currentIndex = Mathf.Max(0, _currentIndex - _tuning.respawnPlatformsBack);
@@ -304,6 +324,13 @@ namespace Lutra.Minigames
         private void _showBreathResult(BreathQuality quality)
         {
             _view.ShowFeedback(quality);
+            switch (quality)
+            {
+                case BreathQuality.Perfect:   AudioManager.Play(SoundId.BreathPerfect);   break;
+                case BreathQuality.Good:      AudioManager.Play(SoundId.BreathGood);      break;
+                case BreathQuality.OffRhythm: AudioManager.Play(SoundId.BreathOffRhythm); break;
+                // Missed: ya suena la caída
+            }
             _view.SetScore(MinigameOutcome.ToDisplayScore(_metrics.CalculateRelaxationScore()));
         }
 
@@ -312,6 +339,7 @@ namespace Lutra.Minigames
             if (!_inhaling) return;
 
             _inhaling = false;
+            AudioManager.Stop(_inhaleSound, BreathSoundFade);
             _player.SetCharge(0f);
         }
 

@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Audio;
 
 namespace Lutra.Features.Auth
 {
@@ -54,6 +55,7 @@ namespace Lutra.Features.Auth
 
         public void ShowError(string message)
         {
+            AudioManager.Play(SoundId.UiError);
             if (_errorLabel == null) return;
             _errorLabel.gameObject.SetActive(true);
             _errorLabel.text  = message;

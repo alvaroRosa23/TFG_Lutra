@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Audio;
 using Lutra.UI.Components;
 
 namespace Lutra.Features.Auth
@@ -92,6 +93,7 @@ namespace Lutra.Features.Auth
         /// <param name="isSuccess">Si true muestra en verde (confirmación); si false en rojo (error).</param>
         public void ShowError(string message, bool isSuccess = false)
         {
+            AudioManager.Play(isSuccess ? SoundId.UiSuccess : SoundId.UiError);
             if (_errorLabel == null) return;
 
             _errorLabel.text    = message;

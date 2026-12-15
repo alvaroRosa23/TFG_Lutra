@@ -1325,7 +1325,7 @@ MonoBehaviour:
     goodInhaleTolerance: 1.5
     goodExhaleTolerance: 2
     minInhaleToJump: 1
-    breathsToComplete: 20
+    breathsToComplete: 10
     respawnPlatformsBack: 0
     airTimeSeconds: 4.5
     arcHeight: 2.5

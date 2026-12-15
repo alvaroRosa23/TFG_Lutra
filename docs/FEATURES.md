@@ -39,7 +39,7 @@ DTO temporal entre pasos del onboarding.
 ### EmotionCheckView
 Tags de emoción como radio buttons (seleccionar uno deselecciona los demás de ambos contenedores).
 Por eso `SelectedEmotionTags` contiene solo la emoción elegida (repite `EmotionType`).
-- Las 8 emociones se ven siempre en la misma cuadrícula (sin "Ver más"). Cuadrículas de emociones y motivos: 3 columnas, celdas 265×100, espaciado 16 (`GridLayoutGroup` en la escena); texto del `EmotionTagPrefab` a 40.
+- Las 9 emociones se ven siempre en la misma cuadrícula (3×3) (sin "Ver más"). Cuadrículas de emociones y motivos: 3 columnas, celdas 265×100, espaciado 16 (`GridLayoutGroup` en la escena); texto del `EmotionTagPrefab` a 40.
 - Motivos: `MotiveTags.ForProfile(hobbies)` → primero los fijos (`MotiveTags.Fixed`) y después las aficiones del perfil sin repetir (Deporte es fijo, así que la afición Deporte no se duplica) + "Otro" con texto libre.
 - Foto: el botón queda desactivado con el texto "Próximamente" debajo (`PhotoSection/ComingSoonLabel`); las fotos no se implementan.
 
@@ -92,6 +92,25 @@ Habitación 2D decorable con tienda, inventario y sistema de colocación.
 - Se monta y repara con el menú **Lutra > Zona Segura > Montar habitación panorámica** (`Features/SafeZone/Editor/SafeZoneRoomBuilder.cs`, reejecutable): jerarquía, sprites, barra de inventario sobre la BottomNavBar, botón de inventario, cabecera por encima de `Panel_Shop`
 - Para editar los puntos en la Scene view: desactivar temporalmente el `RectMask2D` del `Viewport`. Nuevos puntos al final de `_placementPoints` con `placementIndex` = su posición en la lista
 
+**Huecos y objetos** (2026-12-15, mapa P/B/M/S de diseño; normas en `ItemSizeRules`)
+- 18 huecos `PlacementPoint0..17` en `RoomContent`, pivote abajo-centro sobre la superficie (balda, mueble, alféizar, taburete) y rect = caja del mapa: 0 pared izq. (P) · 1 encima del mueble del tocadiscos (M) · 2 mueble izq., hueco grande (M) · 3 y 4 mueble izq., baldas (S) · 5 balda izq. (S) · 6 pared de la lámpara (P) · 7 ventana izq. (B) · 8 ventana der. (M) · 9 taburete (M) · 10 y 11 balda der. (B) · 12 pared der. (P) · 13 encima del mueble der., izq. (M) · 14 ídem der. (B) · 15 mueble der., balda de arriba (M) · 16 mueble der., hueco grande (B) · 17 mueble der., balda de abajo (M)
+- Objetos (`SafeZoneItem_<Nombre>`; id · tamaño · cómo se consigue):
+
+| Objeto | itemId | Tamaño | Desbloqueo |
+|---|---|---|---|
+| Bonsái | `bonsai` | Grande | Gratis desde el inicio |
+| Lámpara de sal | `lampara_sal` | Mediano | Gratis desde el inicio |
+| Buda | `buda` | Grande | Racha de 7 días |
+| Lámpara de lava | `lampara_lava` | Grande | Racha de 14 días |
+| Jarrón | `jarron` | Grande | 90 monedas |
+| Altavoz, Tamagochi, Tarro | `altavoz`, `tamagochi`, `tarro` | Mediano | 60 monedas |
+| Antifaz, Café, Cámara, Cuarzo, Cuenco tibetano, Libros, Velas | `antifaz`, `cafe`, `camara`, `cuarzo`, `cuenco_tibetano`, `libros`, `velas` | Pequeño | 40 monedas |
+| Marco 1, Marco 2 | `marco_1`, `marco_2` | Pared | 50 monedas |
+
+- Los gratis y los de racha tienen `coinCost` 0: no se venden. El sprite se pinta a su tamaño en píxeles del fondo (`roomScale` = 1), como en el diseño; si uno queda grande o pequeño, se ajusta su `roomScale`
+
+- Tienda: `Content` del scroll a todo el ancho (sin ajuste horizontal), `GridLayoutGroup` de 2 columnas centradas (celdas 410×430, espaciado 24); en `ShopItemPrefab` el nombre va en una línea con *auto size* 26–42 para que los nombres largos no pisen el precio
+
 **SafeZoneController** — gestiona inventario (`List<InventoryItem>`), compra con confirmación, colocación tap-to-place y drag-and-drop, y venta al 50%.
 - Inspector: `_view` (SafeZoneView), `_allItems` (SafeZoneItem[])
 - `OpenSafeZone()` — carga inventario, desbloquea ítems por defecto y por racha, refresca vista
@@ -105,7 +124,7 @@ Habitación 2D decorable con tienda, inventario y sistema de colocación.
 **SafeZoneView** — gestiona tabs Habitación/Tienda, barra de inventario, popups y diálogos. No contiene lógica de negocio.
 
 Campos serializados principales:
-- Tabs: `_roomTabButton`, `_shopTabButton`, `_roomPanel`, `_shopPanel`
+- Tabs: `_roomTabButton`, `_shopTabButton`, `_roomPanel`, `_shopPanel`; `_tabSelectedColor` / `_tabUnselectedColor`: la pestaña elegida de cada par (Tienda/Habitación y Decoración/Accesorios) se queda resaltada aunque se toque otra cosa (`_refreshTabs`)
 - Habitación: `_room` (SafeZoneRoom), `_placementPoints` (PlacementPoint[]), `_coinsLabel`
 - Inventario: `_rootCanvasOverride` (Canvas), `_inventoryBar`, `_inventoryToggleButton`, `_inventoryToggleLabel`, `_inventoryContainer`, `_inventoryItemPrefab`
 - Tienda: `_shopContainer`, `_shopItemPrefab`, `_shopTabDecorationButton`, `_shopTabAccessoryButton`
@@ -117,13 +136,13 @@ Campos serializados principales:
 
 Métodos públicos clave:
 - `ResetRoom()` — al abrir: centra la habitación y pliega el inventario
-- `ShowConfirmBuyDialog(SafeZoneItem, int currentCoins, int coinsAfter)` — rellena nombre, precio, monedas actuales y monedas restantes
-- `RefreshRoom(inventory, allItems)` — limpia PlacementPoints y coloca prefabs en los ocupados
+- `ShowConfirmBuyDialog(SafeZoneItem, int currentCoins, int coinsAfter)` — tarjeta opaca con la foto (sin deformar) y las cuentas como una resta: "Tienes" / "Precio  - N" (rojo suave) / barra / "Te quedan" (verde, rojo si no llega); etiqueta a la izquierda y cifra a la derecha en el mismo texto (`_moneyRow`, margen izquierdo 480 para no pisar la foto). Por racha: precio "Gratis"
+- `RefreshRoom(inventory, allItems)` — vacía los huecos y pinta en los ocupados el sprite (o el prefab) del objeto
 - `RefreshInventoryBar(inventory, allItems)` — muestra ítems no colocados; añade `DraggableItem` en runtime
 - Inventario plegable: `_inventoryToggleButton` ("Objetos N" / "Cerrar") abre y cierra la barra; plegada al abrir la pantalla; botón y barra ocultos si no hay nada que colocar o en la tienda
 - `_popupBackdrop` (botón invisible a pantalla completa) se apaga en `Awake` y solo se enciende, bajo el popup, mientras el popup está abierto
 - `RefreshShop(items, ownedIds, coins)` — instancia ShopItemPrefabs y aplica filtro activo
-- `EnterPlacementMode(PlacementType, bool revealValidPoint = false)` — bloquea raycasts del inventario, esconde barra y botón de inventario (CanvasGroup alfa 0; la barra no se desactiva porque el objeto arrastrado vuelve a ella), colorea PlacementPoints; con `revealValidPoint` (botón "Colocar") desliza hasta el primer punto válido si no se ve ninguno
+- `EnterPlacementMode(SafeZoneItem, bool revealValidPoint = false)` — bloquea raycasts del inventario, esconde barra y botón de inventario (CanvasGroup alfa 0; la barra no se desactiva porque el objeto arrastrado vuelve a ella), muestra la vista previa semitransparente del objeto en los huecos donde cabe; con `revealValidPoint` (botón "Colocar") desliza hasta el primer punto válido si no se ve ninguno
 - `ExitPlacementMode()` — restaura raycasts e inventario, quita colores de modo colocación
 
 Filtro de tienda: `bool? _activeShopFilter` — `null` = mostrar todos (defecto al abrir), `false` = solo Decoración, `true` = pestaña Accesorios. Los accesorios de la mascota **aún no se venden**: no aparecen en ninguna pestaña y la de Accesorios solo muestra "PRÓXIMAMENTE" (`_shopComingSoonLabel`, `Scroll View_Shop/ComingSoonLabel`).
@@ -202,6 +221,7 @@ Pantalla post-minijuego; `AppState.MinigameActive`.
 - Campos: `_titleLabel`, `_scoreLabel` ("Puntuación: N", 0-100), `_recordLabel`, `_newRecordBadge` (GameObject), `_durationLabel` (`ChartsCalculator.FormatDuration`), `_coinsLabel`, `_messageLabel` (mensaje según `EmotionBefore`)
 - Botones de emoción (`_emotionButtons` + `_emotionTypes`, mismo índice) → guarda `EmotionAfter` con `DataRepository.UpdateMinigameSession` y resalta el seleccionado
 - `_playAgainButton` → `TransitionTo(Minigames)` + `MinigameLoader.LoadMinigame` (con la emoción elegida o la previa); `_backButton` → `TransitionTo(Minigames)`
+- `_ensureButtonForEveryEmotion`: si una emoción del enum no tiene botón en la escena (Cansancio), lo crea copiando el último botón; `EmotionGrid` (3 columnas) tiene celdas del tamaño exacto de la píldora (322×93): nunca espaciado negativo, o la zona pulsable invade la fila de abajo
 - Caritas (`_moodButtons` + `_moodButtonImages`, índice 0 = muy mal … 4 = muy bien) → guarda `MoodAfter` (1-5) con `UpdateMinigameSession`. Los botones de emoción se mantienen. `MoodBefore` no se pregunta: lo rellena `MinigameLoader` con `GetLatestMood` (`docs/METRICS.md` §2.2 y §4.6)
 
 ---
@@ -213,7 +233,7 @@ Pantalla de Estadísticas (`AppState.Charts`) y exportación del informe profesi
 ### ChartsScreen / ChartsController / ChartsView
 - `ChartsScreen.OnScreenFocused` → `ChartsController.OpenCharts()`.
 - `ChartsController.LoadDataForPeriod(period)`: rango con `ChartPeriod.GetRange` → `ReportDataLoader.LoadAsync` → `ChartsView.Render(data, period, chartFrom, heatmapFrom, today)`. Descarta resultados de cargas anteriores si se cambia de periodo rápido. En "Semana", el calendario muestra la semana natural en curso (una fila; el lunes siempre cae dentro de los últimos 7 días). En "Todo", el gráfico abarca todo el historial y el calendario las últimas 12 semanas (tope fijo). Expone `CurrentPeriod` y el evento `OnExportRequested`.
-- `ChartsView`: bloques periodo · resumen (carita + tendencia) · gráfico de ánimo (`UILineChart`: puntos del color de la emoción, línea diaria y media de 7 días encima; ambas líneas se cortan en los huecos: la diaria a partir de 2 días, la media a partir de `ReportCalculator.MovingAverageWindowDays`; eje X con `_moodChartStartLabel` ("9 sep", `StatsTextBuilder.AxisDate`) y `_moodChartEndLabel` ("Hoy"); el eje Y de caritas se monta solo en Unity; texto explicativo `_moodChartCaptionLabel`; leyenda propia `_moodChartLegendContainer` sin "Sin registro") · calendario (celdas alineadas lunes-domingo, color de la emoción del día, última fila completada con celdas invisibles, celdas reducidas con más de `_heatmapCompactAfterWeeks` filas, también la fila de letras `_heatmapWeekdays`; celdas con `HeatmapCell`: marca X en los días sin registro) · leyenda del calendario (`_legendContainers` + `_legendItemPrefab` con `HeatmapCell`: 8 emociones en orden de valencia + "Sin registro", se pinta una vez) · emociones (`StatsBarRow`) · estabilidad (oculta sin 14 pares) · qué influye en ti · qué te ayuda + respiración · WHO-5 (`UILineChart`) · hábitos · botón exportar. Todos los campos son opcionales.
+- `ChartsView`: bloques periodo · resumen (carita + tendencia) · gráfico de ánimo (`UILineChart`: puntos del color de la emoción, línea diaria y media de 7 días encima; ambas líneas se cortan en los huecos: la diaria a partir de 2 días, la media a partir de `ReportCalculator.MovingAverageWindowDays`; eje X con `_moodChartStartLabel` ("9 sep", `StatsTextBuilder.AxisDate`) y `_moodChartEndLabel` ("Hoy"); el eje Y de caritas se monta solo en Unity; texto explicativo `_moodChartCaptionLabel`; leyenda propia `_moodChartLegendContainer` sin "Sin registro") · calendario (celdas alineadas lunes-domingo, color de la emoción del día, última fila completada con celdas invisibles, celdas reducidas con más de `_heatmapCompactAfterWeeks` filas, también la fila de letras `_heatmapWeekdays`; celdas con `HeatmapCell`: marca X en los días sin registro) · leyenda del calendario (`_legendContainers` + `_legendItemPrefab` con `HeatmapCell`: 9 emociones en orden del enum + "Sin registro", se pinta una vez) · emociones (`StatsBarRow`) · estabilidad (oculta sin 14 pares) · qué influye en ti · qué te ayuda + respiración · WHO-5 (`UILineChart`) · hábitos · botón exportar. Todos los campos son opcionales.
 
 ### ChartPeriod / ChartPeriodExtensions
 `Week` = últimos 7 días, `Month` = últimos 30 días (ventanas móviles: el periodo anterior tiene la misma duración), `AllTime` = desde el alta. `GetRange(now)`, `CurrentText()`, `PreviousText()`.

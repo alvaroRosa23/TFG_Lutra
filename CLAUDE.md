@@ -12,6 +12,7 @@ Guía para Claude Code en este repositorio.
 > - `docs/METRICS.md` — catálogo de datos y métricas: qué se registra, fórmulas, base científica, bibliografía
 > - `docs/PROFESSIONAL_REPORT.md` — pantalla de Estadísticas, WHO-5, informe exportable para profesionales, seguridad (edad, consentimiento, protocolo de apoyo)
 > - `docs/NOTIFICATION_CENTER.md` — centro de notificaciones (recompensas, WHO-5 anclado)
+> - `docs/AUDIO.md` — efectos de sonido y música de minijuegos: lista de archivos, cuándo suena cada uno
 > - `docs/ROADMAP.md` — fases de implementación pendientes y registro de decisiones
 
 ---
@@ -63,6 +64,7 @@ Guía para Claude Code en este repositorio.
 | `StreakWarningChecker` | Programa aviso si racha ≥ 3 días sin check-in |
 | `RegistrationFlow` | Registro a medias: `IsPending`, `Complete()` al aceptar el consentimiento, `CancelAsync()` al abandonarlo (borra la cuenta recién creada) |
 | `Haptics` | `Vibrate()`: única forma de vibrar; respeta el ajuste "Vibración" |
+| `AudioManager` | `Play(SoundId)`, `PlayStoppable`/`Stop`, `PlayMusic(MusicId)`: única forma de sonar algo; respeta "Música"/"Efectos". Clips por nombre en `Resources/Audio/SFX` y `Music` (`SoundCatalog`); toque de UI automático (`NoClickSound` para quitarlo). Se crea solo |
 | `ScreenManager` | `NavigateTo` / `NavigateBack`, historial de pantallas |
 
 ### Estados de la aplicación (AppState)
@@ -91,9 +93,11 @@ Tras el arranque, el login y el onboarding se navega con ConsentGate.ContinueTo(
 si el perfil no tiene el consentimiento de datos de salud vigente, pasa antes por Consent.
 ```
 
-### Emociones (8, ordenadas por valencia)
+### Emociones (9)
 
-`Anxiety=0, Overwhelm=1, Frustration=2, Sadness=3, Nostalgia=4, Calm=5, Energy=6, Joy=7`
+`Anxiety=0, Overwhelm=1, Frustration=2, Sadness=3, Nostalgia=4, Calm=5, Energy=6, Joy=7, Tiredness=8`
+
+Las 8 primeras van por valencia; `Tiredness` (Cansancio) se añadió al final porque los valores se guardan como número. Emoción nueva = valor al final + `ToDisplayName` + `EmotionCircumplex` + `EmotionTheme` (en las listas de `ThemeManager` y `ChartsView`) + entrada en las 5 `CultureOverride_*` + `EmotionMinigameMap` + mensajes de `PostMinigameScreen` + color en `DiaryView._getEmotionColor`. Las listas de botones se generan solas.
 
 Cada emoción tiene un `EmotionTheme` ScriptableObject en `Core/Data/ScriptableObjects/`.
 
@@ -109,6 +113,7 @@ Assets/
 │   │   │   ├── Persistence/ (DatabaseManager, DataRepository)
 │   │   │   └── ScriptableObjects/ (EmotionTheme, CultureColorOverride, MinigameDefinition, EmotionMinigameMap,
 │   │   │                          SliceableDefinition; FruitNinja/ = pompas, Minigames/ = definiciones)
+│   │   ├── Audio/         (AudioManager, SoundId, SoundCatalog, NoClickSound)
 │   │   ├── Events/        (EventBus)
 │   │   ├── Systems/       (AuthManager, FirestoreManager, CloudSync, RewardSystem, StreakManager,
 │   │   │                   NotificationManager, NotificationCenter, SettingsManager, StreakWarningChecker,
@@ -243,6 +248,7 @@ Ver `docs/SYSTEMS.md` y `docs/FEATURES.md` para detalles de cada archivo.
 - Navegar a MainMenu / EmotionCheck tras login, arranque u onboarding con `ConsentGate.ContinueTo`, nunca con `TransitionTo` directo
 - Descartado hasta nuevo aviso: Affect Grid y sueño en el check-in. Pendiente: comprobación de edad ≥ 18
 - Vibrar siempre con `Haptics.Vibrate()` (respeta el ajuste "Vibración"), nunca con `Handheld.Vibrate`
+- Sonar siempre con `AudioManager` (nunca `AudioSource` sueltos fuera de Beatmaker); sonido nuevo = valor al final de `SoundId` + línea en `SoundCatalog` + fila en `docs/AUDIO.md`. Música de un minijuego: override de `MinigameBase.GameplayMusic`. Una acción con sonido propio llama a `AudioManager.SuppressClickSound()` en el clic (antes del primer `await`) para que no se solape con el toque
 - Registro: la cuenta de Firebase se crea en Registro pero el registro termina al aceptar el consentimiento; abandonarlo pasa por `RegistrationFlow.CancelAsync()` (borra la cuenta recién creada)
 - Sin modo oscuro, sin filtro de minijuegos; fotos del check-in y accesorios de la mascota = "Próximamente"
 
@@ -258,19 +264,23 @@ Ver `docs/SYSTEMS.md` y `docs/FEATURES.md` para detalles de cada archivo.
 |---|---|
 | `SafeZoneView.cs` | Vista MVC; todos los campos UI son `[SerializeField]`; no contiene lógica de negocio |
 | `SafeZoneController.cs` | Controlador; se suscribe a eventos de la vista en `OnEnable`/`OnDisable` |
-| `PlacementPoint.cs` | Punto de colocación en la habitación; `IDropHandler` + `IPointerClickHandler` |
+| `PlacementPoint.cs` | Hueco de la habitación (`slotSize`), con el pivote abajo en el centro: ahí se apoya la base del objeto, que se pinta con su `previewSprite` (o su `prefab` si tiene). `IDropHandler` + `IPointerClickHandler` |
 | `DraggableItem.cs` | Drag & drop de ítems del inventario; `IBeginDragHandler`, `IDragHandler`, `IEndDragHandler` |
 | `InventoryItemView.cs` | Icono en la barra de inventario; implementa `IPointerClickHandler` directamente (sin Button serializado) |
 | `ShopItemView.cs` | Ítem en la tienda; contiene el botón de compra |
 | `SafeZoneRoom.cs` | Habitación panorámica en `Panel_Room`: `ScrollRect` horizontal → `Viewport` → `RoomContent` (tamaño del arte, 3240×1920, escalado al alto de pantalla) con `Background_1..3` y los `PlacementPoint`. Fondo día/noche por hora local (20:00–7:00), auto-scroll al arrastrar cerca de los bordes, `Reveal` del primer punto válido al pulsar "Colocar". Scroll *Clamped* (sin rebote: fuera del arte no hay nada). Inventario plegable: `_inventoryToggleButton` ("Objetos N" / "Cerrar") abre la barra, que se oculta (CanvasGroup, sin desactivarla) durante la colocación. Se monta con **Lutra > Zona Segura > Montar habitación panorámica** (`Editor/SafeZoneRoomBuilder.cs`) |
-| `SafeZoneItem.cs` | ScriptableObject con: `itemId`, `displayName`, `previewSprite`, `prefab`, `coinCost`, `requiredStreakDays`, `category` (ItemCategory), `placementType`, `isUnlockedByDefault` |
+| `SafeZoneItem.cs` | ScriptableObject con: `itemId`, `displayName`, `previewSprite`, `prefab`, `coinCost`, `requiredStreakDays`, `category` (ItemCategory), `size` (ItemSize), `roomScale` (1 = tamaño del PNG en píxeles del fondo), `isUnlockedByDefault`. Assets `SafeZoneItem_<Nombre>` en `Core/Data/ScriptableObjects/SafeZoneItems/`, todos en `_allItems` de `SafeZoneController` |
 
 ### Enumeraciones relevantes
 
 ```csharp
 enum ItemCategory    { Furniture, Plant, Decoration, WallItem, MascotAccessory }
-enum PlacementType   { None, ... }
+enum ItemSize        { None, Small, Medium, Large, Wall }  // ItemSizeRules.Fits(objeto, hueco)
 ```
+
+### Tamaños y huecos (mapa de diseño)
+
+Normas (`ItemSizeRules.Fits`): **Pared** = solo cuadros/marcos · **Grande** = grandes, medianos y pequeños · **Mediano** = medianos y pequeños · **Pequeño** = solo pequeños. Los 18 huecos (`PlacementPoint0..17`, nombre con tamaño y sitio) salen del mapa P/B/M/S de diseño, pasado a píxeles del fondo (×1,294): 3 de pared, 5 grandes, 7 medianos y 3 pequeños. Los objetos: ver la tabla de `docs/FEATURES.md`.
 
 ### Flujo de compra
 
@@ -281,8 +291,8 @@ enum PlacementType   { None, ... }
 ### Flujo de colocación (inventario → habitación)
 
 1. Tap en ítem del inventario → popup flotante (Colocar / Vender) en posición fija del editor
-2. "Colocar" → `OnPlaceRequested` → `EnterPlacementMode(placementType)`
-3. Los `PlacementPoint` se colorean: verde = válido, rojo = inválido
+2. "Colocar" → `OnPlaceRequested` → `EnterPlacementMode(item)`
+3. Los huecos donde cabe muestran una **vista previa del objeto semitransparente** (opacidad ~0,45 que late); los demás no muestran nada
 4. Tap en punto válido → `OnPlacementConfirmed(index)` → `Repo.SetItemPlacement`
 5. Drag & drop alternativo: `DraggableItem` suelta sobre `PlacementPoint` → `OnDropReceived`
 
@@ -293,18 +303,20 @@ enum PlacementType   { None, ... }
 - No existe botón "Mover" — para mover: guardar en inventario y volver a colocar
 - "Vender" → `OnSellPreviewRequested` → `ShowSellConfirmDialog(item, coinCost/2)`
 
-### Colores de PlacementPoint
+### Aspecto de PlacementPoint (sin cuadrados)
 
-| Estado | Color |
-|---|---|
-| Vacío | Blanco |
-| Ocupado | Azul (0.3, 0.6, 1.0, 0.55) |
-| Válido durante drag | Verde (0.0, 0.8, 0.0, 0.55) |
-| Inválido durante drag | Rojo (1.0, 0.0, 0.0, 0.45) |
+| Estado | Qué se ve | Recibe toques |
+|---|---|---|
+| Vacío | Nada | No |
+| Ocupado | El sprite del objeto, con la base en el pivote | Sí (Guardar / Vender) |
+| Colocando, cabe | El objeto que se coloca, semitransparente (`_previewAlpha`), donde quedaría | Sí |
+| Colocando, no cabe u ocupado | Nada (el objeto colocado sigue visible) | No |
 
-`_highlightImage` **nunca** se desactiva (`enabled` siempre `true`); solo cambia su color.
+`_highlightImage` (hijo `HitArea`) es la zona táctil transparente que cubre el hueco: **nunca** se desactiva (`enabled` siempre `true`); solo cambia su `raycastTarget`.
 
 ### Filtro de tienda
+
+Las pestañas (Tienda/Habitación y Decoración/Accesorios) mantienen su color de elegidas con `SafeZoneView._refreshTabs` (no con el color *Selected* del Button, que se pierde al tocar otra cosa).
 
 `_activeShopFilter: bool?` — `null` = mostrar todos (defecto al abrir), `false` = solo Decoración, `true` = pestaña Accesorios, que solo muestra "PRÓXIMAMENTE" (`_shopComingSoonLabel`): los accesorios de la mascota no se venden aún y no aparecen en ninguna pestaña. Solo se filtra al pulsar explícitamente un tab de categoría.
 

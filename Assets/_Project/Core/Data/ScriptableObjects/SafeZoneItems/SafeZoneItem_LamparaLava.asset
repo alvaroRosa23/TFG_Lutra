@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574910fe4bf4ab0418c0f933ee2934ec, type: 3}
+  m_Name: SafeZoneItem_LamparaLava
+  m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.SafeZoneItem
+  itemId: lampara_lava
+  displayName: "L\xE1mpara de lava"
+  previewSprite: {fileID: 2152699998648770249, guid: 7f01ba15b1e663f46a746f7f5c6e1b2c, type: 3}
+  prefab: {fileID: 0}
+  coinCost: 0
+  requiredStreakDays: 14
+  unlockDescription: "Consigue una racha de 14 d\xEDas"
+  category: 2
+  size: 3
+  roomScale: 1
+  isUnlockedByDefault: 0
+  isRewardOnly: 0
+  interaction: 0
+  interactionLabel: Mirar las estrellas

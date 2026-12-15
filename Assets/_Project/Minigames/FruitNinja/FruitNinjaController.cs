@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Systems;
 
@@ -31,6 +32,7 @@ namespace Lutra.Minigames
         private const float FinishDelaySeconds = 1.5f;
 
         public override MinigameType Type => MinigameType.FruitNinja;
+        protected override MusicId GameplayMusic => MusicId.FruitNinja;
 
         private readonly List<SpawnRequest>  _spawnBuffer = new List<SpawnRequest>();
         private readonly List<SliceableView> _sliceBuffer = new List<SliceableView>();
@@ -203,6 +205,7 @@ namespace Lutra.Minigames
 
             _metrics.RegisterMiss();
             _view.FlashMiss();
+            AudioManager.Play(SoundId.FruitMiss);
             _refreshScore();
         }
 
@@ -247,6 +250,7 @@ namespace Lutra.Minigames
             {
                 _field.Spawn(request);
                 _metrics.RegisterSpawn();
+                AudioManager.Play(SoundId.FruitLaunch);
             }
 
             if (_planner.Phase != _shownPhase)
@@ -260,15 +264,22 @@ namespace Lutra.Minigames
         {
             _metrics.RegisterCut(item.Kind);
             _refreshScore();
+            AudioManager.Play(SoundId.FruitSlice);
 
             _comboCount++;
             _comboIdle = 0f;
             _comboPositionSum += item.Position;
-            if (_comboCount >= 3) _view.ShowCombo(_comboCount);
+            if (_comboCount >= 3)
+            {
+                _view.ShowCombo(_comboCount);
+                // Solo una vez por combo (al llegar a 3); el grande tiene el suyo
+                if (_comboCount == 3) AudioManager.Play(SoundId.FruitCombo);
+            }
 
             if (_comboCount == _tuning.bigComboThreshold && _bigComboCooldown <= 0f)
             {
                 _view.PunchZoom(_comboPositionSum / _comboCount);
+                AudioManager.Play(SoundId.FruitBigCombo);
                 Haptics.Vibrate();
                 _hitStopLeft      = _tuning.hitStopSeconds;
                 _bigComboCooldown = _tuning.bigComboCooldown;
@@ -277,6 +288,7 @@ namespace Lutra.Minigames
             if (item.Kind == SliceableKind.Normal) return;
 
             _view.ShowSpecial(item.Kind);
+            AudioManager.Play(SoundId.FruitSpecial);
             Haptics.Vibrate();
             if (item.Kind == SliceableKind.SlowMotion)
                 _slowMotionLeft = _tuning.slowMotionSeconds;
@@ -306,6 +318,7 @@ namespace Lutra.Minigames
             {
                 _timeUp = true;
                 _view.ShowMessage("¡Tiempo!");
+                AudioManager.Play(SoundId.FruitTimeUp);
             }
 
             if (!_timeUp) return;

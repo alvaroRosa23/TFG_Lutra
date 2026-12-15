@@ -42,7 +42,7 @@ Es la referencia para la pantalla de Estadísticas, el informe profesional (`doc
 | `Timestamp` | Fecha y hora local | Automático | Series temporales, día de la semana, hora | — |
 | `IsMorningCheck` | `true` = check-in de Día (1 por día, se sobrescribe), `false` = registro de Momento | Modo elegido en MainMenu | Serie diaria (Día) vs variación intradía (Momento) | — |
 | `MoodLevel` | Ánimo 1–5 (5 caritas, `MoodLevel` enum) | Usuario | **Variable principal** de todas las métricas de ánimo | B |
-| `EmotionType` | Una de las 8 emociones (selección única) | Usuario | Distribución, emodiversidad, valencia/activación derivadas | B |
+| `EmotionType` | Una de las 9 emociones (selección única) | Usuario | Distribución, emodiversidad, valencia/activación derivadas | B |
 | `SelectedEmotionTags` | JSON con la emoción elegida (selección única: repite `EmotionType`) | Usuario | Ninguno adicional | — |
 | `SelectedMotiveTags` | JSON con los motivos: fijos (*Trabajo, Familia, Salud, Ocio, Relaciones, Estudio, Deporte*) + aficiones del perfil sin repetir (`MotiveTags.ForProfile`; los deportes antiguos como "Football" cuentan como *Deporte*) + texto libre "Otro" | Usuario | Análisis de contexto | B |
 | `Notes` | Nota libre | Usuario | Solo en el informe si el usuario lo autoriza | — |
@@ -124,6 +124,7 @@ Lutra no mide la activación (arousal) directamente (la Affect Grid se descartó
 | Calm (Calma) | Agradable | Baja | Calma |
 | Energy (Energía) | Agradable | Alta | Entusiasmo |
 | Joy (Alegría) | Agradable | Alta | Entusiasmo |
+| Tiredness (Cansancio) | Desagradable | Baja | Decaimiento |
 
 Implementado en `EmotionCircumplex` (`ValenceOf`, `ArousalOf`, `QuadrantOf`; enums `Valence`, `Arousal`, `AffectQuadrant`), no se guarda en BD.
 

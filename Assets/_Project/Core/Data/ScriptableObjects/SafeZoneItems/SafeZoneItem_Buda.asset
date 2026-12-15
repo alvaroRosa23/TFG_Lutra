@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574910fe4bf4ab0418c0f933ee2934ec, type: 3}
+  m_Name: SafeZoneItem_Buda
+  m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.SafeZoneItem
+  itemId: buda
+  displayName: Buda
+  previewSprite: {fileID: -7363937026425916258, guid: 6e0b1f06ad58840438c529ee664150bf, type: 3}
+  prefab: {fileID: 0}
+  coinCost: 0
+  requiredStreakDays: 7
+  unlockDescription: "Consigue una racha de 7 d\xEDas"
+  category: 2
+  size: 3
+  roomScale: 1
+  isUnlockedByDefault: 0
+  isRewardOnly: 0
+  interaction: 0
+  interactionLabel: Mirar las estrellas

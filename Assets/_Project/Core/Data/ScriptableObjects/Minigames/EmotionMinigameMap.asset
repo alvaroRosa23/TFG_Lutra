@@ -29,3 +29,5 @@ MonoBehaviour:
     recommendedTags: 0400000001000000
   - emotion: 7
     recommendedTags: 0800000005000000
+  - emotion: 8
+    recommendedTags: 0200000009000000

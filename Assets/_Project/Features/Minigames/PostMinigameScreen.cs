@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Architecture;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Features.Charts;
@@ -74,6 +75,7 @@ namespace Lutra.Features.Minigames
             { EmotionType.Calm,        new[] { "La calma es tu superpoder.", "Llevas ese equilibrio contigo." } },
             { EmotionType.Nostalgia,   new[] { "Honrar el pasado también es cuidarse.", "Tu historia te hace único/a." } },
             { EmotionType.Energy,      new[] { "¡Imparable! Muy bien.", "Esa energía lo mueve todo." } },
+            { EmotionType.Tiredness,   new[] { "Descansar también es avanzar.", "Aun con pocas fuerzas, has sacado un rato para ti." } },
         };
 
         private static readonly string[] _genericMessages =
@@ -97,6 +99,7 @@ namespace Lutra.Features.Minigames
         {
             base.Awake();
             _registerMoodButtons();
+            _ensureButtonForEveryEmotion();
             _registerEmotionButtons();
 
             _playAgainButton?.onClick.AddListener(_onPlayAgainClicked);
@@ -135,6 +138,8 @@ namespace Lutra.Features.Minigames
 
         // ── API pública ────────────────────────────────────────────────
 
+        private MinigameOutcome _soundedOutcome;  // resultado cuyo sonido ya ha sonado
+
         /// <summary>Muestra el resultado de la última partida.</summary>
         public void ShowOutcome(MinigameOutcome outcome)
         {
@@ -158,6 +163,14 @@ namespace Lutra.Features.Minigames
 
             if (_newRecordBadge != null)
                 _newRecordBadge.SetActive(outcome.IsNewRecord);
+
+            // Suena una vez por partida (no al volver a esta pantalla con el mismo resultado)
+            if (!ReferenceEquals(outcome, _soundedOutcome))
+            {
+                _soundedOutcome = outcome;
+                AudioManager.Play(outcome.IsNewRecord ? SoundId.NewRecord : SoundId.MinigameCompleted);
+                if (outcome.CoinsEarned > 0) AudioManager.Play(SoundId.CoinsEarned);
+            }
         }
 
         // ── Handlers ───────────────────────────────────────────────────
@@ -286,6 +299,45 @@ namespace Lutra.Features.Minigames
                 bool selected = _selectedMood.HasValue && _selectedMood.Value == i + 1;
                 _moodButtonImages[i].color = selected ? _moodSelectedColor : _moodNormalColor;
             }
+        }
+
+        /// <summary>
+        /// Si alguna emoción del enum no tiene botón en la escena (p. ej. Cansancio, añadida
+        /// después), se crea copiando el último botón en el mismo contenedor: la rejilla lo coloca.
+        /// </summary>
+        private void _ensureButtonForEveryEmotion()
+        {
+            if (_emotionButtons == null || _emotionTypes == null) return;
+
+            var buttons = new List<Button>(_emotionButtons);
+            var types   = new List<EmotionType>(_emotionTypes);
+            int count   = Mathf.Min(buttons.Count, types.Count);
+            buttons.RemoveRange(count, buttons.Count - count);
+            types.RemoveRange(count, types.Count - count);
+
+            Button template = null;
+            for (int i = buttons.Count - 1; i >= 0 && template == null; i--) template = buttons[i];
+            if (template == null) return;
+
+            bool added = false;
+            foreach (EmotionType emotion in Enum.GetValues(typeof(EmotionType)))
+            {
+                if (types.Contains(emotion)) continue;
+
+                var copy = Instantiate(template, template.transform.parent, false);
+                copy.name = $"Button{emotion}";
+                copy.onClick.RemoveAllListeners();
+                var label = copy.GetComponentInChildren<TextMeshProUGUI>(true);
+                if (label != null) label.text = emotion.ToDisplayName();
+
+                buttons.Add(copy);
+                types.Add(emotion);
+                added = true;
+            }
+
+            if (!added) return;
+            _emotionButtons = buttons.ToArray();
+            _emotionTypes   = types.ToArray();
         }
 
         private void _registerEmotionButtons()

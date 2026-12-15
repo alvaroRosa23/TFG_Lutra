@@ -11,6 +11,10 @@ namespace Lutra.Minigames
     /// Reenvía la entrada de BreathJumpInputArea como eventos para el controlador.
     ///
     /// Si _vignette no tiene sprite, se genera uno radial en tiempo de ejecución.
+    ///
+    /// Toda la pantalla es zona de pulsar: en Awake se quita el Raycast Target a lo decorativo
+    /// (círculo guía, textos, marcador...) para que pulsar encima también inspire. Solo reciben
+    /// toques la InputArea, los botones y el panel de salida.
     /// </summary>
     public class BreathJumpView : MonoBehaviour
     {
@@ -83,6 +87,26 @@ namespace Lutra.Minigames
             if (_guideRing != null) _guideRingImage = _guideRing.GetComponent<Image>();
 
             _setupVignette();
+            _letTouchesThrough();
+        }
+
+        /// <summary>
+        /// Quita el Raycast Target a todo lo que no es la zona de pulsar, un botón o el diálogo de
+        /// salida: si no, al pulsar sobre el círculo guía (o un texto) no se podía mantener pulsado.
+        /// </summary>
+        private void _letTouchesThrough()
+        {
+            var exitPanel = _exitConfirmPanel != null ? _exitConfirmPanel.transform : null;
+
+            foreach (var graphic in GetComponentsInChildren<Graphic>(true))
+            {
+                if (!graphic.raycastTarget) continue;
+                if (_inputArea != null && graphic.transform == _inputArea.transform) continue;
+                if (exitPanel != null && graphic.transform.IsChildOf(exitPanel)) continue;
+                if (graphic.GetComponentInParent<Selectable>(true) != null) continue;
+
+                graphic.raycastTarget = false;
+            }
         }
 
         private void OnDestroy()

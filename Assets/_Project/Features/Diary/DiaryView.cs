@@ -4,6 +4,7 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 
 namespace Lutra.Features.Diary
@@ -209,6 +210,7 @@ namespace Lutra.Features.Diary
 
         public void ShowError(string msg)
         {
+            AudioManager.Play(SoundId.UiError);
             if (_errorLabel == null) return;
             _errorLabel.gameObject.SetActive(true);
             _errorLabel.text = msg;
@@ -244,6 +246,7 @@ namespace Lutra.Features.Diary
                 EmotionType.Overwhelm   => _hex("#D45E7A"),
                 EmotionType.Nostalgia   => _hex("#B08FC4"),
                 EmotionType.Energy      => _hex("#FF6B6B"),
+                EmotionType.Tiredness   => _hex("#8E9AAF"),
                 _                       => _hex("#CCCCCC")
             };
         }

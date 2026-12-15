@@ -42,6 +42,12 @@ namespace Lutra.Minigames
         [SerializeField] private CanvasGroup     _hud;
         [SerializeField] private TextMeshProUGUI _castsLabel;
         [SerializeField] private TextMeshProUGUI _hintLabel;
+        [Tooltip("Cuadro de fondo del aviso: se ajusta al texto (ancho y alto) y se oculta sin texto")]
+        [SerializeField] private RectTransform   _hintBubble;
+        [Tooltip("Margen entre el texto y el borde del cuadro (horizontal, vertical)")]
+        [SerializeField] private Vector2         _hintPadding  = new Vector2(44f, 20f);
+        [Tooltip("Ancho máximo del texto; si es más largo, salta de línea")]
+        [SerializeField] private float           _hintMaxWidth = 860f;
         [SerializeField] private TextMeshProUGUI _messageLabel;
         [SerializeField] private float           _messageSeconds = 2f;
 
@@ -145,6 +151,7 @@ namespace Lutra.Minigames
             }
             if (_whiteFlash != null) _whiteFlash.raycastTarget = false;
             if (_zoomRoot != null)   _zoomBasePosition = _zoomRoot.anchoredPosition;
+            _setupHintBubble();
         }
 
         private void OnDestroy()
@@ -201,8 +208,19 @@ namespace Lutra.Minigames
         public void SetHint(string text)
         {
             if (_hintLabel == null) return;
+            bool visible = !string.IsNullOrEmpty(text);
             _hintLabel.text = text ?? string.Empty;
-            _hintLabel.gameObject.SetActive(!string.IsNullOrEmpty(text));
+            _hintLabel.gameObject.SetActive(visible);
+            if (_hintBubble == null) return;
+
+            _hintBubble.gameObject.SetActive(visible);
+            if (!visible) return;
+
+            // Tamaño del texto con el ancho máximo (salta de línea si no cabe) + margen
+            Vector2 size = _hintLabel.GetPreferredValues(_hintLabel.text, _hintMaxWidth, 0f);
+            _hintBubble.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+                Mathf.Min(size.x, _hintMaxWidth) + _hintPadding.x * 2f);
+            _hintBubble.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y + _hintPadding.y * 2f);
         }
 
         public void ShowMessage(string text)
@@ -335,17 +353,29 @@ namespace Lutra.Minigames
 
             var star = data.Star;
             _setStarImage(_revealImage, star);
-            _setText(_revealName, star.displayName);
+
+            // Estilo con texto enriquecido de TMP, en el color de la rareza (oscurecido para que
+            // se lea sobre el fondo claro de la ficha). Sin \u00A0: la fuente no lo tiene y sale
+            // como un recuadro; los márgenes van con padding de <mark> y <space>.
+            string accent = ColorUtility.ToHtmlStringRGB(_readableOnLight(data.RarityColor));
+            string soft   = ColorUtility.ToHtmlStringRGB(data.RarityColor) + "40";
+
+            _setText(_revealName, $"<cspace=0.03em>{star.displayName}</cspace>");
             if (_revealRarity != null)
             {
-                _revealRarity.text  = star.isStreakSpecial ? $"{star.rarity.ToDisplayName()} · Estrella de racha" : star.rarity.ToDisplayName();
-                _revealRarity.color = data.RarityColor;
+                string rarity = star.rarity.ToDisplayName().ToUpperInvariant();
+                if (star.isStreakSpecial) rarity += " · ESTRELLA DE RACHA";
+                _revealRarity.text  = $"<mark=#{soft} padding=\"24,24,6,6\"><b><cspace=0.12em>{rarity}</cspace></b></mark>";
+                _revealRarity.color = _readableOnLight(data.RarityColor);
             }
-            _setText(_revealWeight,      string.IsNullOrEmpty(star.weight) ? string.Empty : $"Peso: {star.weight}");
-            _setText(_revealAge,         string.IsNullOrEmpty(star.age) ? string.Empty : $"Edad: {star.age}");
+            _setText(_revealWeight, string.IsNullOrEmpty(star.weight) ? string.Empty : _statLine("PESO", star.weight, accent));
+            _setText(_revealAge,    string.IsNullOrEmpty(star.age)    ? string.Empty : _statLine("EDAD", star.age, accent));
             _setText(_revealDescription, star.description);
-            _setText(_revealPhrase,      string.IsNullOrEmpty(star.phrase) ? string.Empty : $"“{star.phrase}”");
-            _setText(_revealTimesCaught, data.TimesCaught <= 1 ? "Pescada 1 vez" : $"Pescada {data.TimesCaught} veces");
+            _setText(_revealPhrase, string.IsNullOrEmpty(star.phrase)
+                ? string.Empty
+                : $"<color=#{accent}><size=115%>“{star.phrase}”</size></color>");
+            string times = data.TimesCaught <= 1 ? "<b>1</b> vez" : $"<b>{data.TimesCaught}</b> veces";
+            _setText(_revealTimesCaught, $"<size=85%><color=#5A6066>Pescada </color><color=#{accent}>{times}</color></size>");
             if (_revealNewBadge != null) _revealNewBadge.SetActive(data.IsNew);
 
             _revealPanel.SetActive(true);
@@ -450,6 +480,39 @@ namespace Lutra.Minigames
             image.sprite = StarSpriteFactory.Or(star.sprite);
             image.color  = star.sprite != null ? Color.white : star.tint;
             image.preserveAspect = true;
+        }
+
+        /// <summary>"PESO  1,2 masas solares": etiqueta pequeña en el color de la rareza + valor.</summary>
+        private static string _statLine(string label, string value, string accentHex)
+            => $"<color=#{accentHex}><size=75%><b><cspace=0.1em>{label}</cspace></b></size></color><space=0.6em>{value}";
+
+        /// <summary>Mismo tono, más oscuro y saturado, para leerse sobre la ficha clara.</summary>
+        private static Color _readableOnLight(Color color)
+        {
+            Color.RGBToHSV(color, out float h, out float s, out float v);
+            if (s < 0.15f) return new Color(0.25f, 0.27f, 0.3f); // colores grises/blancos
+            return Color.HSVToRGB(h, Mathf.Max(s, 0.6f), Mathf.Min(v, 0.55f));
+        }
+
+        /// <summary>El cuadro del aviso deja de usar ContentSizeFitter: lo dimensiona SetHint.</summary>
+        private void _setupHintBubble()
+        {
+            if (_hintBubble == null || _hintLabel == null) return;
+
+            var fitter = _hintBubble.GetComponent<ContentSizeFitter>();
+            if (fitter != null) fitter.enabled = false;
+
+            // El texto ocupa el cuadro menos el margen
+            var label = _hintLabel.rectTransform;
+            if (label.parent == _hintBubble)
+            {
+                label.anchorMin = Vector2.zero;
+                label.anchorMax = Vector2.one;
+                label.pivot     = new Vector2(0.5f, 0.5f);
+                label.offsetMin = _hintPadding;
+                label.offsetMax = -_hintPadding;
+            }
+            _hintLabel.alignment = TextAlignmentOptions.Center;
         }
 
         private static void _setText(TextMeshProUGUI label, string text)

@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using Lutra.Core.Architecture;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
 using Lutra.Core.Events;
@@ -19,6 +20,8 @@ namespace Lutra.UI.Theme
     ///
     /// Setup: asignar los 8 EmotionTheme assets en el array _themes desde el Inspector.
     /// Audio: dos AudioSource para el crossfade; si falta el segundo (o es el mismo) se crea en Awake.
+    /// Su volumen es ambientVolume × AudioManager.AmbientScale (ajuste "Música", y 0 mientras suena
+    /// la música de un minijuego).
     /// </summary>
     public class ThemeManager : BaseService
     {
@@ -45,6 +48,9 @@ namespace Lutra.UI.Theme
         private GameObject           _currentParticlesInstance;
         private Camera               _mainCamera;
         private CultureColorOverride _activeCultureOverride;
+        private bool                 _audioFading;
+        private Coroutine            _audioFadeCoroutine;
+        private EmotionTheme         _ambientTheme;   // tema cuyo audio ambiental suena
 
         // ── Colores efectivos ──────────────────────────────────────────
 
@@ -71,6 +77,16 @@ namespace Lutra.UI.Theme
         {
             _mainCamera = Camera.main;
             _ensureTwoAudioSources();
+        }
+
+        /// <summary>Fuera de los crossfades, el ambiental sigue el ajuste de música y la música de minijuegos.</summary>
+        private void Update()
+        {
+            if (_audioFading) return;
+
+            var active = _isSourceAActive ? _audioSourceA : _audioSourceB;
+            if (active != null && active.clip != null)
+                active.volume = _ambientTarget(_ambientTheme);
         }
 
         protected override void OnDestroy()
@@ -206,7 +222,8 @@ namespace Lutra.UI.Theme
             float duration = theme.transitionDuration;
 
             // Iniciar crossfade de audio en paralelo
-            StartCoroutine(_crossfadeAudio(theme, duration));
+            if (_audioFadeCoroutine != null) StopCoroutine(_audioFadeCoroutine);
+            _audioFadeCoroutine = StartCoroutine(_crossfadeAudio(theme, duration));
 
             // Cambiar partículas al inicio (fade-out se puede extender si se quiere)
             _swapParticles(theme);
@@ -272,6 +289,8 @@ namespace Lutra.UI.Theme
         {
             var incoming = _isSourceAActive ? _audioSourceB : _audioSourceA;
             var outgoing = _isSourceAActive ? _audioSourceA : _audioSourceB;
+            _audioFading  = true;
+            _ambientTheme = theme;
 
             // Preparar incoming
             incoming.clip   = theme.ambientLoop;
@@ -284,29 +303,39 @@ namespace Lutra.UI.Theme
             {
                 elapsed         += Time.deltaTime;
                 float t          = Mathf.Clamp01(elapsed / duration);
-                incoming.volume  = Mathf.Lerp(0f, theme.ambientVolume, t);
+                incoming.volume  = Mathf.Lerp(0f, _ambientTarget(theme), t);
                 outgoing.volume  = Mathf.Lerp(outgoing.volume, 0f, t);
                 yield return null;
             }
 
             outgoing.Stop();
             outgoing.clip   = null;
-            incoming.volume = theme.ambientVolume;
-            _isSourceAActive = !_isSourceAActive;
+            incoming.volume = _ambientTarget(theme);
+            _isSourceAActive    = !_isSourceAActive;
+            _audioFading        = false;
+            _audioFadeCoroutine = null;
         }
 
         /// <summary>Aplica el audio del tema de forma instantánea (sin crossfade).</summary>
         private void _swapAudioInstant(EmotionTheme theme)
         {
+            if (_audioFadeCoroutine != null) StopCoroutine(_audioFadeCoroutine);
+            _audioFadeCoroutine = null;
+            _audioFading        = false;
+            _ambientTheme       = theme;
+
             _audioSourceA.Stop();
             _audioSourceB.Stop();
 
             var active = _isSourceAActive ? _audioSourceA : _audioSourceB;
             active.clip   = theme.ambientLoop;
-            active.volume = theme.ambientVolume;
+            active.volume = _ambientTarget(theme);
             active.loop   = true;
             if (theme.ambientLoop != null) active.Play();
         }
+
+        private static float _ambientTarget(EmotionTheme theme)
+            => theme != null ? theme.ambientVolume * AudioManager.AmbientScale : 0f;
 
         /// <summary>Destruye las partículas actuales e instancia las del nuevo tema.</summary>
         private void _swapParticles(EmotionTheme theme)

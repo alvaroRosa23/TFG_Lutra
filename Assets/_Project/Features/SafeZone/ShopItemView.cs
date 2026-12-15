@@ -28,7 +28,10 @@ namespace Lutra.Features.SafeZone
             }
 
             if (_previewImage != null && item.previewSprite != null)
-                _previewImage.sprite = item.previewSprite;
+            {
+                _previewImage.sprite         = item.previewSprite;
+                _previewImage.preserveAspect = true;
+            }
 
             if (_buyButton != null)
             {

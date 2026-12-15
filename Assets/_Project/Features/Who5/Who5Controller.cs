@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Architecture;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
@@ -177,6 +178,7 @@ namespace Lutra.Features.Who5
 
             _submitting = true;
             _view.SetSubmitting(true);
+            AudioManager.SuppressClickSound(); // suena el envío (o el error)
 
             try
             {
@@ -213,6 +215,7 @@ namespace Lutra.Features.Who5
                 // Protocolo de apoyo si el índice es ≤ 28 (el diálogo se abre sobre el agradecimiento)
                 await _safeStep("comprobar el protocolo de apoyo", () => SupportProtocol.CheckWho5Score(score));
 
+                AudioManager.Play(SoundId.Who5Completed);
                 DateTime next = Who5Questionnaire.NextAvailableDate(now);
                 _view.ShowThanks(score, Who5Questionnaire.CoinReward,
                                  $"Volverá a estar disponible el {next.ToString("d 'de' MMMM", _es)}.");

@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Audio;
 
 namespace Lutra.UI.Components
 {
@@ -68,10 +69,18 @@ namespace Lutra.UI.Components
         // ── API estática ───────────────────────────────────────────────
 
         /// <summary>Muestra un toast de error (rojo) durante 2.5 s.</summary>
-        public static void ShowError(string message)   => _instance?._show(message, _instance._errorColor);
+        public static void ShowError(string message)
+        {
+            AudioManager.Play(SoundId.UiError);
+            _instance?._show(message, _instance._errorColor);
+        }
 
         /// <summary>Muestra un toast de éxito (verde) durante 2.5 s.</summary>
-        public static void ShowSuccess(string message) => _instance?._show(message, _instance._successColor);
+        public static void ShowSuccess(string message)
+        {
+            AudioManager.Play(SoundId.UiSuccess);
+            _instance?._show(message, _instance._successColor);
+        }
 
         /// <summary>Muestra un toast informativo (azul) durante 2.5 s.</summary>
         public static void ShowInfo(string message)    => _instance?._show(message, _instance._infoColor);

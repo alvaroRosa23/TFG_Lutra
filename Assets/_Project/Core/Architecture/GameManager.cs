@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using UnityEngine;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Systems;
 using Lutra.Core.Data.Models;
@@ -232,6 +233,9 @@ namespace Lutra.Core.Architecture
             var notificationCenter = GetComponent<NotificationCenter>();
             if (notificationCenter == null) notificationCenter = gameObject.AddComponent<NotificationCenter>();
             notificationCenter.RegisterSelf();
+
+            // Sonido: se crea por código (lee los volúmenes de SettingsManager, ya registrado)
+            AudioManager.EnsureInstance();
 
             // 4. Inicializar Firebase Auth (requiere que AuthManager ya esté registrado)
             bool firebaseReady = await _authManager.InitializeAsync();

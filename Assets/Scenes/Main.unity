@@ -787,7 +787,7 @@ GameObject:
   - component: {fileID: 23712602}
   - component: {fileID: 23712601}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -807,10 +807,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 161608689}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &23712601
 MonoBehaviour:
@@ -825,7 +825,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1048,7 +1048,7 @@ GameObject:
   - component: {fileID: 29118224}
   - component: {fileID: 29118225}
   m_Layer: 0
-  m_Name: PlacementPoint12
+  m_Name: PlacementPoint12 (P) Pared derecha
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1071,9 +1071,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -797, y: 374}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1363.8, y: 307.9}
+  m_SizeDelta: {x: 289.8, y: 333.8}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &29118225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1086,8 +1086,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 4
-  acceptedTypes: 03000000
+  placementIndex: 12
+  slotSize: 4
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 1666809962}
 --- !u!1 &30854839
@@ -1456,7 +1456,7 @@ GameObject:
   - component: {fileID: 38976249}
   - component: {fileID: 38976250}
   m_Layer: 0
-  m_Name: PlacementPoint10
+  m_Name: PlacementPoint10 (B) Balda derecha, izquierda
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1479,9 +1479,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1042, y: -525}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 740.8, y: 318.3}
+  m_SizeDelta: {x: 242.0, y: 357.1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &38976250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1494,8 +1494,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 1
-  acceptedTypes: 01000000
+  placementIndex: 10
+  slotSize: 3
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 766931917}
 --- !u!1 &45234552
@@ -5384,7 +5384,7 @@ GameObject:
   - component: {fileID: 112542332}
   - component: {fileID: 112542331}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5404,10 +5404,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 393680771}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &112542331
 MonoBehaviour:
@@ -5422,7 +5422,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7299,7 +7299,7 @@ GameObject:
   - component: {fileID: 161608689}
   - component: {fileID: 161608690}
   m_Layer: 0
-  m_Name: PlacementPoint1
+  m_Name: PlacementPoint1 (M) Tocadiscos (encima del mueble)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7322,9 +7322,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 985, y: 374}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -901.9, y: -181.1}
+  m_SizeDelta: {x: 243.3, y: 214.8}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &161608690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7337,8 +7337,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 0
-  acceptedTypes: 02000000
+  placementIndex: 1
+  slotSize: 2
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 23712601}
 --- !u!1 &162080953
@@ -7352,7 +7352,7 @@ GameObject:
   - component: {fileID: 162080954}
   - component: {fileID: 162080955}
   m_Layer: 0
-  m_Name: PlacementPoint3
+  m_Name: PlacementPoint3 (S) Mueble izquierdo, balda de arriba
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7375,9 +7375,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1383, y: -242}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -976.9, y: -394.6}
+  m_SizeDelta: {x: 245.8, y: 137.1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &162080955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7391,7 +7391,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
   placementIndex: 3
-  acceptedTypes: 03000000
+  slotSize: 1
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 1006941715}
 --- !u!1 &162749964
@@ -9132,7 +9132,7 @@ GameObject:
   - component: {fileID: 198598767}
   - component: {fileID: 198598768}
   m_Layer: 0
-  m_Name: PlacementPoint2
+  m_Name: PlacementPoint2 (M) Mueble izquierdo, hueco grande
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9155,9 +9155,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1383, y: -504}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -1324.3, y: -569.3}
+  m_SizeDelta: {x: 244.6, y: 213.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &198598768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9170,8 +9170,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 3
-  acceptedTypes: 03000000
+  placementIndex: 2
+  slotSize: 2
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 368296702}
 --- !u!1 &198776609
@@ -12364,7 +12364,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 480, y: 0, z: 20, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -18194,7 +18194,7 @@ GameObject:
   - component: {fileID: 368296703}
   - component: {fileID: 368296702}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18214,10 +18214,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 198598767}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &368296702
 MonoBehaviour:
@@ -18232,7 +18232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -19679,7 +19679,7 @@ GameObject:
   - component: {fileID: 393680771}
   - component: {fileID: 393680772}
   m_Layer: 0
-  m_Name: PlacementPoint15
+  m_Name: PlacementPoint15 (M) Mueble derecho, balda de arriba
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19702,9 +19702,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 331, y: 92}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1396.2, y: -307.9}
+  m_SizeDelta: {x: 245.8, y: 214.8}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &393680772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19717,8 +19717,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 5
-  acceptedTypes: 04000000
+  placementIndex: 15
+  slotSize: 2
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 112542331}
 --- !u!1 &394403298
@@ -20372,7 +20372,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 480, y: 0, z: 20, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -22118,7 +22118,7 @@ GameObject:
   - component: {fileID: 440154639}
   - component: {fileID: 440154638}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22138,10 +22138,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 917505298}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &440154638
 MonoBehaviour:
@@ -22156,7 +22156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -22361,7 +22361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -23005,7 +23005,7 @@ GameObject:
   - component: {fileID: 458607018}
   - component: {fileID: 458607019}
   m_Layer: 0
-  m_Name: PlacementPoint5
+  m_Name: PlacementPoint5 (S) Balda izquierda
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23028,9 +23028,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1121, y: 50}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -796.4, y: 326.0}
+  m_SizeDelta: {x: 244.6, y: 133.3}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &458607019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23043,8 +23043,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 3
-  acceptedTypes: 03000000
+  placementIndex: 5
+  slotSize: 1
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 2111734411}
 --- !u!1 &460013118
@@ -23058,7 +23058,7 @@ GameObject:
   - component: {fileID: 460013119}
   - component: {fileID: 460013120}
   m_Layer: 0
-  m_Name: PlacementPoint6
+  m_Name: PlacementPoint6 (P) Pared de la lámpara
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23081,9 +23081,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1383, y: 50}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -290.5, y: -19.4}
+  m_SizeDelta: {x: 288.5, y: 333.8}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &460013120
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23096,8 +23096,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 3
-  acceptedTypes: 03000000
+  placementIndex: 6
+  slotSize: 4
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 1394075198}
 --- !u!1 &460652245
@@ -25822,7 +25822,7 @@ GameObject:
   - component: {fileID: 523076498}
   - component: {fileID: 523076497}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25842,10 +25842,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1405082986}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &523076497
 MonoBehaviour:
@@ -25860,7 +25860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -29202,6 +29202,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dfff2b16ee45a7a4e8c250a03d53d802, type: 2}
   - {fileID: 11400000, guid: a4d1c7d7e5e162047a5720562bf639c6, type: 2}
   - {fileID: 11400000, guid: bac603b8d0300b144a6d0a91177ea834, type: 2}
+  - {fileID: 11400000, guid: 00293c709459492a927f7aaebc88bbfc, type: 2}
 --- !u!114 &576431300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32135,8 +32136,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 163521650}
-  - {fileID: 992084433}
   - {fileID: 266775167}
+  - {fileID: 992084433}
   - {fileID: 406226168}
   - {fileID: 943803849}
   - {fileID: 1980694377}
@@ -32186,7 +32187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -33340,6 +33341,7 @@ RectTransform:
   - {fileID: 1405082986}
   - {fileID: 393680771}
   - {fileID: 1311085657}
+  - {fileID: 1898573445}
   m_Father: {fileID: 845067907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
@@ -37233,7 +37235,7 @@ GameObject:
   - component: {fileID: 757538845}
   - component: {fileID: 757538844}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37253,10 +37255,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1317066375}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &757538844
 MonoBehaviour:
@@ -37271,7 +37273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -37719,7 +37721,7 @@ GameObject:
   - component: {fileID: 766931918}
   - component: {fileID: 766931917}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37739,10 +37741,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 38976249}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &766931917
 MonoBehaviour:
@@ -37757,7 +37759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -39985,6 +39987,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dfff2b16ee45a7a4e8c250a03d53d802, type: 2}
   - {fileID: 11400000, guid: a4d1c7d7e5e162047a5720562bf639c6, type: 2}
   - {fileID: 11400000, guid: bac603b8d0300b144a6d0a91177ea834, type: 2}
+  - {fileID: 11400000, guid: 00293c709459492a927f7aaebc88bbfc, type: 2}
   _cultureOverrides:
   - {fileID: 11400000, guid: dafe8ef720a2a4447bc8b1986a58c62a, type: 2}
   - {fileID: 11400000, guid: 5daa9a3681d56784dbc5b99b2f6ec889, type: 2}
@@ -40683,7 +40686,7 @@ GameObject:
   - component: {fileID: 845645486}
   - component: {fileID: 845645485}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40703,10 +40706,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1446196265}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &845645485
 MonoBehaviour:
@@ -40721,7 +40724,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -43005,7 +43008,7 @@ GameObject:
   - component: {fileID: 893886715}
   - component: {fileID: 893886716}
   m_Layer: 0
-  m_Name: PlacementPoint4
+  m_Name: PlacementPoint4 (S) Mueble izquierdo, balda de abajo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43028,9 +43031,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1121, y: -504}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -976.9, y: -577.0}
+  m_SizeDelta: {x: 245.8, y: 135.8}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &893886716
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43043,8 +43046,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 3
-  acceptedTypes: 03000000
+  placementIndex: 4
+  slotSize: 1
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 2006969083}
 --- !u!1 &894885395
@@ -44202,7 +44205,7 @@ GameObject:
   - component: {fileID: 917505298}
   - component: {fileID: 917505299}
   m_Layer: 0
-  m_Name: PlacementPoint11
+  m_Name: PlacementPoint11 (B) Balda derecha, derecha
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44225,9 +44228,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -844, y: -120}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1001.5, y: 318.3}
+  m_SizeDelta: {x: 243.3, y: 357.1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &917505299
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44240,8 +44243,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 4
-  acceptedTypes: 03000000
+  placementIndex: 11
+  slotSize: 3
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 440154638}
 --- !u!1 &920043588
@@ -47251,7 +47254,7 @@ GameObject:
   - component: {fileID: 984806628}
   - component: {fileID: 984806627}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47271,10 +47274,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1306846696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &984806627
 MonoBehaviour:
@@ -47289,7 +47292,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -48238,7 +48241,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 480, y: 0, z: 20, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -48583,7 +48586,7 @@ GameObject:
   - component: {fileID: 1006941716}
   - component: {fileID: 1006941715}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48603,10 +48606,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 162080954}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1006941715
 MonoBehaviour:
@@ -48621,7 +48624,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -56750,7 +56753,7 @@ GameObject:
   - component: {fileID: 1193556275}
   - component: {fileID: 1193556276}
   m_Layer: 0
-  m_Name: PlacementPoint7
+  m_Name: PlacementPoint7 (B) Ventana, izquierda
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -56773,9 +56776,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1338, y: 474}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 65.3, y: 38.8}
+  m_SizeDelta: {x: 242.0, y: 384.3}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1193556276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56788,8 +56791,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 3
-  acceptedTypes: 03000000
+  placementIndex: 7
+  slotSize: 3
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 1345772728}
 --- !u!1 &1198322745
@@ -59613,7 +59616,7 @@ GameObject:
   - component: {fileID: 1240480198}
   - component: {fileID: 1240480197}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59633,10 +59636,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1620913576}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1240480197
 MonoBehaviour:
@@ -59651,7 +59654,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -62624,7 +62627,7 @@ GameObject:
   - component: {fileID: 1306846696}
   - component: {fileID: 1306846697}
   m_Layer: 0
-  m_Name: PlacementPoint13
+  m_Name: PlacementPoint13 (M) Mueble derecho, encima izquierda
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62647,9 +62650,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 305, y: -279}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1125.7, y: 0.0}
+  m_SizeDelta: {x: 243.3, y: 216.1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1306846697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62662,8 +62665,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 2
-  acceptedTypes: 01000000
+  placementIndex: 13
+  slotSize: 2
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 984806627}
 --- !u!1 &1307877583
@@ -62956,7 +62959,7 @@ GameObject:
   - component: {fileID: 1311085657}
   - component: {fileID: 1311085658}
   m_Layer: 0
-  m_Name: PlacementPoint16
+  m_Name: PlacementPoint16 (B) Mueble derecho, hueco grande
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -62979,9 +62982,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1272, y: 212}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1108.9, y: -569.3}
+  m_SizeDelta: {x: 245.8, y: 358.4}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1311085658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62994,8 +62997,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 5
-  acceptedTypes: 04000000
+  placementIndex: 16
+  slotSize: 3
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 1415841757}
 --- !u!1 &1312895243
@@ -63268,7 +63271,7 @@ GameObject:
   - component: {fileID: 1317066375}
   - component: {fileID: 1317066376}
   m_Layer: 0
-  m_Name: PlacementPoint9
+  m_Name: PlacementPoint9 (M) Taburete
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63291,9 +63294,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1042, y: -342}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 309.9, y: -318.3}
+  m_SizeDelta: {x: 244.6, y: 194.1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1317066376
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63306,8 +63309,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 1
-  acceptedTypes: 01000000
+  placementIndex: 9
+  slotSize: 2
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 757538844}
 --- !u!1 &1318673560
@@ -64581,7 +64584,7 @@ GameObject:
   - component: {fileID: 1345772729}
   - component: {fileID: 1345772728}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -64601,10 +64604,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1193556275}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1345772728
 MonoBehaviour:
@@ -64619,7 +64622,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -66529,7 +66532,7 @@ GameObject:
   - component: {fileID: 1394075199}
   - component: {fileID: 1394075198}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -66549,10 +66552,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 460013119}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1394075198
 MonoBehaviour:
@@ -66567,7 +66570,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -66815,7 +66818,7 @@ GameObject:
   - component: {fileID: 1405082986}
   - component: {fileID: 1405082987}
   m_Layer: 0
-  m_Name: PlacementPoint14
+  m_Name: PlacementPoint14 (B) Mueble derecho, encima derecha
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -66838,9 +66841,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 66, y: 92}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1387.1, y: 0.0}
+  m_SizeDelta: {x: 243.3, y: 358.4}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1405082987
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66853,8 +66856,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 5
-  acceptedTypes: 04000000
+  placementIndex: 14
+  slotSize: 3
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 523076497}
 --- !u!1 &1406005039
@@ -67715,7 +67718,7 @@ GameObject:
   - component: {fileID: 1415841758}
   - component: {fileID: 1415841757}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -67735,10 +67738,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1311085657}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1415841757
 MonoBehaviour:
@@ -67753,7 +67756,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -69232,7 +69235,7 @@ GameObject:
   - component: {fileID: 1446196265}
   - component: {fileID: 1446196266}
   m_Layer: 0
-  m_Name: PlacementPoint0
+  m_Name: PlacementPoint0 (P) Pared izquierda
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -69255,9 +69258,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 750, y: 374}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -1266.1, y: 38.8}
+  m_SizeDelta: {x: 288.5, y: 332.5}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1446196266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69271,7 +69274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
   placementIndex: 0
-  acceptedTypes: 02000000
+  slotSize: 4
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 845645485}
 --- !u!1 &1448430351
@@ -71947,13 +71950,13 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
+    m_Top: 62
     m_Bottom: 0
   m_ChildAlignment: 1
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 322.4, y: 216.54}
-  m_Spacing: {x: 4, y: -111.3}
+  m_CellSize: {x: 322.4, y: 93}
+  m_Spacing: {x: 4, y: 11.7}
   m_Constraint: 1
   m_ConstraintCount: 3
 --- !u!1 &1505085766
@@ -77292,7 +77295,7 @@ GameObject:
   - component: {fileID: 1620913576}
   - component: {fileID: 1620913577}
   m_Layer: 0
-  m_Name: PlacementPoint8
+  m_Name: PlacementPoint8 (M) Ventana, derecha
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -77315,9 +77318,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1321, y: -504}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 326.7, y: 38.8}
+  m_SizeDelta: {x: 242.0, y: 212.2}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1620913577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77330,8 +77333,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
   m_Name: 
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
-  placementIndex: 1
-  acceptedTypes: 01000000
+  placementIndex: 8
+  slotSize: 2
   _itemAnchor: {fileID: 0}
   _highlightImage: {fileID: 1240480197}
 --- !u!1 &1625006081
@@ -79868,7 +79871,7 @@ GameObject:
   - component: {fileID: 1666809963}
   - component: {fileID: 1666809962}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -79888,10 +79891,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 29118224}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1666809962
 MonoBehaviour:
@@ -79906,7 +79909,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -86666,11 +86669,23 @@ MonoBehaviour:
   _room: {fileID: 1095323749}
   _placementPoints:
   - {fileID: 1446196266}
-  - {fileID: 1620913577}
-  - {fileID: 1306846697}
+  - {fileID: 161608690}
   - {fileID: 198598768}
+  - {fileID: 162080955}
+  - {fileID: 893886716}
+  - {fileID: 458607019}
+  - {fileID: 460013120}
+  - {fileID: 1193556276}
+  - {fileID: 1620913577}
+  - {fileID: 1317066376}
+  - {fileID: 38976250}
   - {fileID: 917505299}
+  - {fileID: 29118225}
+  - {fileID: 1306846697}
   - {fileID: 1405082987}
+  - {fileID: 393680772}
+  - {fileID: 1311085658}
+  - {fileID: 1104565996}
   _coinsLabel: {fileID: 1530921747}
   _starBookButton: {fileID: 0}
   _rootCanvasOverride: {fileID: 2085774718}
@@ -86727,9 +86742,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: db7105c38a00db0439dacc67db8b74ed, type: 2}
   - {fileID: 11400000, guid: e1c169f17d7bf2141a556358596467b7, type: 2}
   - {fileID: 11400000, guid: e0442c2b0917a9e4a886f4ae2b26d7ed, type: 2}
-  - {fileID: 11400000, guid: e31873bbed43e5c4d8716c6ac321fd79, type: 2}
-  - {fileID: 11400000, guid: 27df22284c078a04fba67cb09d2aca90, type: 2}
+  - {fileID: 11400000, guid: 015a51fc34e7dc94694d2f4d931ae604, type: 2}
+  - {fileID: 11400000, guid: e12d5eca24d45774d849b81befc47f21, type: 2}
+  - {fileID: 11400000, guid: 05cb21637365f2b448d3ddff47d0a2ed, type: 2}
+  - {fileID: 11400000, guid: bce65dfd28a8ce344bbaca6de3cf58a4, type: 2}
   - {fileID: 11400000, guid: 41da0bc9ed458eb48a05cf848fff2380, type: 2}
+  - {fileID: 11400000, guid: d1592716eb81b564ea3ed70b5efcbfb5, type: 2}
+  - {fileID: 11400000, guid: e50eb7d7515997e42aec96c1e8c272e9, type: 2}
+  - {fileID: 11400000, guid: 6eca12c47347e304486ae307eae6b56a, type: 2}
+  - {fileID: 11400000, guid: 45a45a4058028614ab09af9e5fbad78f, type: 2}
+  - {fileID: 11400000, guid: 27df22284c078a04fba67cb09d2aca90, type: 2}
+  - {fileID: 11400000, guid: 7d487c1f80667b04fba1ed71505298aa, type: 2}
+  - {fileID: 11400000, guid: cecd36fe651a8e548bd2e529a6037556, type: 2}
+  - {fileID: 11400000, guid: e31873bbed43e5c4d8716c6ac321fd79, type: 2}
+  - {fileID: 11400000, guid: 50eb0b836e1e0184aa79f3293a8cae4e, type: 2}
   _starCatalog: {fileID: 0}
   _starBook: {fileID: 0}
   _starSky: {fileID: 0}
@@ -88108,7 +88134,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -134.43188, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1876913855
 MonoBehaviour:
@@ -88122,7 +88148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
-  m_HorizontalFit: 2
+  m_HorizontalFit: 0
   m_VerticalFit: 2
 --- !u!114 &1876913856
 MonoBehaviour:
@@ -88139,13 +88165,13 @@ MonoBehaviour:
   m_Padding:
     m_Left: 0
     m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 0
+    m_Top: 16
+    m_Bottom: 16
+  m_ChildAlignment: 1
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 380, y: 420}
-  m_Spacing: {x: 20, y: 20}
+  m_CellSize: {x: 410, y: 430}
+  m_Spacing: {x: 24, y: 24}
   m_Constraint: 1
   m_ConstraintCount: 2
 --- !u!1 &1881286096
@@ -93782,7 +93808,7 @@ GameObject:
   - component: {fileID: 2006969084}
   - component: {fileID: 2006969083}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -93802,10 +93828,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 893886715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2006969083
 MonoBehaviour:
@@ -93820,7 +93846,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -99081,7 +99107,7 @@ GameObject:
   - component: {fileID: 2111734412}
   - component: {fileID: 2111734411}
   m_Layer: 0
-  m_Name: Image
+  m_Name: HitArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -99101,10 +99127,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 458607018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2111734411
 MonoBehaviour:
@@ -99119,7 +99145,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -101508,3 +101534,132 @@ SceneRoots:
   - {fileID: 1780487838}
   - {fileID: 1488854547}
   - {fileID: 798611619}
+
+--- !u!1 &1276544353
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1898573445}
+  - component: {fileID: 1104565996}
+  m_Layer: 0
+  m_Name: PlacementPoint17 (M) Mueble derecho, balda de abajo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1898573445
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276544353}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 147220888}
+  m_Father: {fileID: 659549321}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1396.2, y: -569.3}
+  m_SizeDelta: {x: 245.8, y: 213.5}
+  m_Pivot: {x: 0.5, y: 0}
+--- !u!114 &1104565996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276544353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 096322fbb2bc2ef4b804503c97d40679, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.PlacementPoint
+  placementIndex: 17
+  slotSize: 2
+  _itemAnchor: {fileID: 0}
+  _highlightImage: {fileID: 812524191}
+--- !u!1 &1840172167
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 147220888}
+  - component: {fileID: 269738348}
+  - component: {fileID: 812524191}
+  m_Layer: 0
+  m_Name: HitArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &147220888
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840172167}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1898573445}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &269738348
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840172167}
+  m_CullTransparentMesh: 1
+--- !u!114 &812524191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840172167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1

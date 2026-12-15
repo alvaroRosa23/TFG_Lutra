@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 using UnityEngine;
 using Lutra.Core.Architecture;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
@@ -103,6 +104,7 @@ namespace Lutra.Features.EmotionCheck
                     return;
                 }
 
+                AudioManager.SuppressClickSound(); // suena el check-in guardado (o el error)
                 _currentRecord.MoodLevel           = _view.GetSelectedMoodLevel();
                 _currentRecord.EmotionType         = _view.GetSelectedEmotion();
                 _currentRecord.IntensityLevel      = _currentRecord.MoodLevel;

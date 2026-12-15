@@ -250,12 +250,12 @@ encima):
 | 1c | `Scene/SafeZone` | `RectTransform` (sin imagen) que delimita por dónde puede moverse el anzuelo: la zona del cielo a la izquierda del astronauta |
 | 1d | `Scene/CastNear`, `Scene/CastFar` | `RectTransform` vacíos dentro de la zona segura: dónde cae el anzuelo con fuerza mínima y máxima (dirección fija) |
 | 1e | `Scene/Line` | a pantalla completa + `StarFisherLine` (`_from` = RodTip, `_to` = Hook), color blanco/azulado |
-| 1f | `Scene/Hook` | `Image` pequeña del anzuelo; hijos `HookedGlow` (Image ~200×200, Raycast off) y `HookedStar` (Image ~90×90, Raycast off) |
+| 1f | `Scene/Hook` | `Image` del anzuelo (`HOOK`, 76×126) con el **pivote en la anilla** (0.66, 0.82): cuelga de la punta y el sedal llega a la anilla. Hijos `HookedGlow` (Image ~200×200, Raycast off) y `HookedStar` (sprite `star`, 192×184, Raycast off) |
 | 1g | `Scene/Astronaut` | `Image` con la pose de lanzar |
-| 1h | `Scene/Rod` | `Image` de la caña con el **pivote en la empuñadura** (en las manos del astronauta); hijo `RodTip` (RectTransform vacío en la punta) |
+| 1h | `Scene/Rod` | `Image` de la caña (`ROD`) con el **pivote en la empuñadura**; el rect tiene la **misma proporción que el sprite** (404×654,2) para que `preserveAspect` no deje márgenes. Hijo `RodTip` anclado a la punta dibujada (anchors 0.012, 0.997): si cambia el arte de la caña, recolocar esos anchors en la punta nueva |
 | 2 | `InputArea` | `Image` a pantalla completa, alfa 0, Raycast Target **on** + `StarFisherInput` (`_space` = Scene) |
 | 3 | `Vignette` | `Image` a pantalla completa, Raycast Target off (el sprite se genera si se deja vacío) |
-| 4 | `HUD` | `CanvasGroup`; dentro: `CastsLabel` (TMP arriba), `HintLabel` (TMP abajo), `MessageLabel` (TMP centrado), `BookButton` y `ExitButton` (esquinas) |
+| 4 | `HUD` | **RectTransform a pantalla completa** (no un Transform: con un Transform los hijos no siguen los bordes al cambiar de resolución) + `CanvasGroup`; dentro: `CastsLabel` (anclado arriba), `Hint` (cuadro anclado abajo; `_hintBubble`) con `HintLabel` dentro, `MessageLabel` (centrado), `BookButton` y `ExitButton` (esquina superior izquierda) |
 | 5 | `PowerBar` | Panel vertical junto al astronauta; hijos `Fill` (`Image` *Filled*, *Vertical*, origen *Bottom*) y opcional `PerfectZone` (Image fina, anchors x stretch; se coloca sola). Desactivado |
 | 6 | `BiteIndicator` | "¡!" sobre el anzuelo o arriba + `TimerFill` (`Image` *Filled* radial). Desactivado |
 | 7 | `ReelIdleFill` | Opcional: `Image` *Filled* horizontal (tiempo antes de que escape) |
@@ -268,10 +268,14 @@ encima):
 **4. View**: `StarFisherView` en el Canvas; asignar `_zoomRoot` = Scene, `_astronaut` + los 3 sprites
 de pose, `_hud`, etiquetas, `_powerBar`/`_powerFill`/`_powerPerfectZone`, `_biteIndicator`/`_biteTimerFill`,
 `_reelIdleFill`, `_vignette`, `_whiteFlash`, todos los campos de la ficha, `_releasePanel`,
+`_hintBubble` (el cuadro del aviso: `SetHint` lo ajusta al texto con `_hintPadding` y salta de línea a
+partir de `_hintMaxWidth`; sin texto se oculta),
 `_releaseStar`, `_releaseDrag`, `_releaseHint`, `_bookButton`, `_exitButton` y el diálogo de salida.
 
 **5. Rod**: `StarFisherRod` en `Scene` (o donde se quiera); asignar `_space` = Scene, `_rod`, `_rodTip`,
-`_hook`, `_line`, `_hookedStar`, `_hookedGlow`, `_castNear`, `_castFar`, `_safeZone`. Ajustar
+`_hook`, `_line`, `_hookedStar`, `_hookedGlow`, `_castNear`, `_castFar`, `_safeZone`.
+`_hookedStarSprite` = `star` (la estrella enganchada no revela cuál es); `_hookedStarByTier` (opcional,
+orden de `StarRarity`) cambia el diseño cada vez que la recogida revela una calidad más. Ajustar
 `_restAngle` y `_chargeBackAngle` (signo según hacia dónde mire la caña).
 
 **6. Libro (prefab reutilizable)**: crear un prefab `StarCollectionBook`:

@@ -19,6 +19,10 @@ namespace Lutra.Features.SafeZone
         [Header("Tabs")]
         [SerializeField] private Button     _roomTabButton;
         [SerializeField] private Button     _shopTabButton;
+        [Tooltip("Color de la pestaña elegida (Tienda/Habitación y Decoración/Accesorios); se mantiene " +
+                 "aunque se toque otra cosa")]
+        [SerializeField] private Color      _tabSelectedColor   = new Color(0.9607843f, 0.9607843f, 0.9607843f, 1f);
+        [SerializeField] private Color      _tabUnselectedColor = new Color(0.6f, 0.6f, 0.6f, 1f);
         [SerializeField] private GameObject _roomPanel;
         [SerializeField] private GameObject _shopPanel;
 
@@ -132,7 +136,7 @@ namespace Lutra.Features.SafeZone
         // ── Estado interno ─────────────────────────────────────────────
 
         private bool          _placementModeActive;
-        private PlacementType _pendingPlacementType;
+        private ItemSize _pendingSize;
         private Canvas        _rootCanvas;
         private SafeZoneItem  _selectedInventoryItem;
         private int           _unplacedCount;
@@ -167,6 +171,7 @@ namespace Lutra.Features.SafeZone
             _popupBackdrop?.onClick.AddListener(HideInventoryItemPopup);
             _popupPlaceButton?.onClick.AddListener(_onPopupPlaceClicked);
             _popupSellButton?.onClick.AddListener(_onPopupSellClicked);
+            _refreshTabs();
 
             _confirmBuyDialog?.SetActive(false);
             _roomItemOptionsDialog?.SetActive(false);
@@ -257,7 +262,7 @@ namespace Lutra.Features.SafeZone
                 if (def == null) continue;
 
                 if (def.category != ItemCategory.MascotAccessory)
-                    point.SetOccupied(true, inv.ItemId, def.prefab);
+                    point.SetOccupied(true, inv.ItemId, def);
             }
         }
 
@@ -276,7 +281,7 @@ namespace Lutra.Features.SafeZone
 
                 var def = _findItem(inv.ItemId, allItems);
                 if (def == null || def.category == ItemCategory.MascotAccessory) continue;
-                if (def.placementType == PlacementType.None) continue;
+                if (def.size == ItemSize.None) continue;
 
                 unplaced++;
 
@@ -290,8 +295,8 @@ namespace Lutra.Features.SafeZone
                 // (sin ??: el fake-null de Unity no es null de C#)
                 var draggable = go.GetComponent<DraggableItem>();
                 if (draggable == null) draggable = go.AddComponent<DraggableItem>();
-                draggable.Setup(def.itemId, def.placementType, _rootCanvas);
-                draggable.OnDragStarted   += d => { HideInventoryItemPopup(); EnterPlacementMode(d.PlacementType); };
+                draggable.Setup(def.itemId, def.size, _rootCanvas);
+                draggable.OnDragStarted   += d => { HideInventoryItemPopup(); EnterPlacementMode(def); };
                 draggable.OnDragMoved     += (d, screenPos) => { if (_room != null) _room.SetDragPointer(screenPos); };
                 draggable.OnDragCancelled += d => ExitPlacementMode();
             }
@@ -338,22 +343,25 @@ namespace Lutra.Features.SafeZone
 
             if (_confirmBuyNameLabel  != null) _confirmBuyNameLabel.text  = item.displayName;
             if (_confirmBuyPreview    != null && item.previewSprite != null)
-                _confirmBuyPreview.sprite = item.previewSprite;
-
-            if (_confirmBuyPriceLabel != null)
             {
-                _confirmBuyPriceLabel.text = item.requiredStreakDays > 0
-                    ? $"Requiere {item.requiredStreakDays} días de racha"
-                    : $"{item.coinCost} monedas";
+                _confirmBuyPreview.sprite         = item.previewSprite;
+                _confirmBuyPreview.preserveAspect = true; // sin achatar: los sprites tienen proporciones distintas
             }
 
+            // Como una resta: Tienes / − Precio / ──── / Te quedan (etiqueta a la izquierda,
+            // cifra a la derecha, en la columna junto a la foto)
+            bool byStreak = item.requiredStreakDays > 0;
             if (_confirmBuyCurrentCoinsLabel != null)
-                _confirmBuyCurrentCoinsLabel.text = $"{currentCoins}";
+                _confirmBuyCurrentCoinsLabel.text = _moneyRow("Tienes", $"{currentCoins}", null);
+
+            if (_confirmBuyPriceLabel != null)
+                _confirmBuyPriceLabel.text = byStreak
+                    ? _moneyRow("Precio", "Gratis", "#8FE3A6")
+                    : _moneyRow("Precio", $"- {item.coinCost}", "#FF9C8A");
 
             if (_confirmBuyAfterCoinsLabel != null)
-                _confirmBuyAfterCoinsLabel.text = item.requiredStreakDays > 0
-                    ? "-"
-                    : $"{coinsAfter}";
+                _confirmBuyAfterCoinsLabel.text = _moneyRow("Te quedan",
+                    $"<b>{(byStreak ? currentCoins : coinsAfter)}</b>", coinsAfter < 0 && !byStreak ? "#FF9C8A" : "#8FE3A6");
 
             _confirmBuyDialog.SetActive(true);
         }
@@ -422,10 +430,12 @@ namespace Lutra.Features.SafeZone
         /// Con <paramref name="revealValidPoint"/>, si ninguno válido se ve en pantalla,
         /// desliza la habitación hasta el primero (no se usa al arrastrar: el dedo manda).
         /// </summary>
-        public void EnterPlacementMode(PlacementType type, bool revealValidPoint = false)
+        public void EnterPlacementMode(SafeZoneItem item, bool revealValidPoint = false)
         {
-            _placementModeActive  = true;
-            _pendingPlacementType = type;
+            if (item == null) return;
+            ItemSize size        = item.size;
+            _placementModeActive = true;
+            _pendingSize         = size;
 
             // Bloquear el resto del inventario para evitar drags simultáneos
             _setInventoryContainerRaycasts(false);
@@ -434,10 +444,19 @@ namespace Lutra.Features.SafeZone
 
             if (_placementPoints == null) return;
             foreach (var p in _placementPoints)
-                if (p != null) p.SetPlacementMode(true, type);
+                if (p != null) p.SetPlacementMode(true, item);
 
             if (revealValidPoint)
-                _revealFirstValidPoint(type);
+                _revealFirstValidPoint(size);
+        }
+
+        /// <summary>Hay algún hueco libre donde cabe un objeto de ese tamaño.</summary>
+        public bool HasFreeSlotFor(ItemSize size)
+        {
+            if (_placementPoints == null) return false;
+            foreach (var p in _placementPoints)
+                if (p != null && !p.IsOccupied && p.Accepts(size)) return true;
+            return false;
         }
 
         /// <summary>Sale del modo de colocación.</summary>
@@ -451,19 +470,19 @@ namespace Lutra.Features.SafeZone
 
             if (_placementPoints == null) return;
             foreach (var p in _placementPoints)
-                if (p != null) p.SetPlacementMode(false, PlacementType.None);
+                if (p != null) p.SetPlacementMode(false, null);
         }
 
         // ── Métodos privados ───────────────────────────────────────────
 
-        private void _revealFirstValidPoint(PlacementType type)
+        private void _revealFirstValidPoint(ItemSize size)
         {
             if (_room == null || !_room.isActiveAndEnabled) return;
 
             PlacementPoint first = null;
             foreach (var p in _placementPoints)
             {
-                if (p == null || p.IsOccupied || !p.AcceptsType(type)) continue;
+                if (p == null || p.IsOccupied || !p.Accepts(size)) continue;
                 var rt = (RectTransform)p.transform;
                 if (_room.IsVisible(rt)) return;
                 if (first == null) first = p;
@@ -555,12 +574,14 @@ namespace Lutra.Features.SafeZone
         {
             _activeShopFilter = false;
             _filterShopItems();
+            _refreshTabs();
         }
 
         private void _onShopAccessoryTabClicked()
         {
             _activeShopFilter = true;
             _filterShopItems();
+            _refreshTabs();
         }
 
         /// <summary>
@@ -588,6 +609,7 @@ namespace Lutra.Features.SafeZone
             _roomPanel?.SetActive(true);
             _updateInventoryVisibility();
             HideAllDialogs();
+            _refreshTabs();
         }
 
         private void _onShopTabClicked()
@@ -597,6 +619,39 @@ namespace Lutra.Features.SafeZone
             _shopPanel?.SetActive(true);
             _updateInventoryVisibility();
             HideInventoryItemPopup();
+            _refreshTabs();
+        }
+
+        /// <summary>
+        /// Pinta la pestaña elegida de cada par. El color "Selected" del Button se pierde en cuanto se
+        /// toca otra cosa (el EventSystem cambia la selección), así que el estado va en el color Normal
+        /// y Selected de cada botón. Sin filtro (null) se ve Decoración: es lo que se muestra.
+        /// </summary>
+        /// <summary>Fila "etiqueta ......... cifra" en un solo texto (dos alineaciones en la misma línea).</summary>
+        private static string _moneyRow(string label, string value, string valueColorHex)
+        {
+            string shown = valueColorHex == null ? value : $"<color={valueColorHex}>{value}</color>";
+            return $"<align=left><color=#FFFFFFB3>{label}</color><line-height=0>\n<align=right>{shown}<line-height=100%>";
+        }
+
+        private void _refreshTabs()
+        {
+            _setTabSelected(_shopTabButton, _shopOpen);
+            _setTabSelected(_roomTabButton, !_shopOpen);
+
+            bool accessories = _activeShopFilter == true;
+            _setTabSelected(_shopTabDecorationButton, !accessories);
+            _setTabSelected(_shopTabAccessoryButton,  accessories);
+        }
+
+        private void _setTabSelected(Button tab, bool selected)
+        {
+            if (tab == null) return;
+            var colors   = tab.colors;
+            Color color  = selected ? _tabSelectedColor : _tabUnselectedColor;
+            colors.normalColor   = color;
+            colors.selectedColor = color;
+            tab.colors = colors;
         }
 
         private void _onPlacementPointTapped(int index)
@@ -605,7 +660,7 @@ namespace Lutra.Features.SafeZone
             {
                 // Solo proceder si el punto es válido para el tipo pendiente
                 var point = _getPoint(index);
-                if (point != null && !point.IsOccupied && point.AcceptsType(_pendingPlacementType))
+                if (point != null && !point.IsOccupied && point.Accepts(_pendingSize))
                     OnPlacementConfirmed?.Invoke(index);
                 else
                     OnPlacementCancelled?.Invoke();

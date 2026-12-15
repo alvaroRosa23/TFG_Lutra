@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 
 namespace Lutra.Minigames
@@ -14,6 +15,9 @@ namespace Lutra.Minigames
     ///   - Override OnInitialize(), OnGameStarted(), OnGamePaused(), OnGameResumed()
     ///   - Implementa OnGameEnded(bool) donde calcula su RelaxationScore y métricas
     ///   - Llama a BuildResult() y lo asigna a _result antes de que EndGame termine
+    ///   - Override GameplayMusic si lleva música: suena en bucle durante la partida, baja en las
+    ///     pausas y se para al terminar (AudioManager). Los clips van en Resources/Audio/Music.
+    ///   - Los efectos que suenan al pausar se congelan y siguen donde iban al reanudar.
     /// </summary>
     public abstract class MinigameBase : MonoBehaviour, IMinigame
     {
@@ -22,6 +26,9 @@ namespace Lutra.Minigames
         public abstract MinigameType Type { get; }
         public bool IsPlaying => _isPlaying;
         public event Action<MinigameResult> OnGameCompleted;
+
+        /// <summary>Música de la partida (None = sin música, como Beatmaker).</summary>
+        protected virtual MusicId GameplayMusic => MusicId.None;
 
         // ── Estado protegido ───────────────────────────────────────────
 
@@ -44,6 +51,7 @@ namespace Lutra.Minigames
             if (_isPlaying) return;
             _startTime = DateTime.Now;
             _isPlaying = true;
+            if (GameplayMusic != MusicId.None) AudioManager.PlayMusic(GameplayMusic);
             OnGameStarted();
         }
 
@@ -51,6 +59,8 @@ namespace Lutra.Minigames
         {
             if (!_isPlaying) return;
             _isPlaying = false;
+            AudioManager.PauseSfx();
+            if (GameplayMusic != MusicId.None) AudioManager.SetMusicPaused(true);
             OnGamePaused();
         }
 
@@ -58,6 +68,8 @@ namespace Lutra.Minigames
         {
             if (_isPlaying || _result != null) return; // en curso o ya terminada
             _isPlaying = true;
+            AudioManager.ResumeSfx();
+            if (GameplayMusic != MusicId.None) AudioManager.SetMusicPaused(false);
             OnGameResumed();
         }
 
@@ -66,6 +78,8 @@ namespace Lutra.Minigames
             if (!_isPlaying && _result != null) return; // ya terminado
 
             _isPlaying = false;
+            AudioManager.DiscardPausedSfx();
+            if (GameplayMusic != MusicId.None) AudioManager.StopMusic();
             OnGameEnded(completedNaturally);
 
             // Si la subclase no construyó el resultado, generamos uno básico

@@ -34,7 +34,10 @@ namespace Lutra.Features.SafeZone
                 _nameLabel.text = item.displayName;
 
             if (_previewImage != null && item.previewSprite != null)
-                _previewImage.sprite = item.previewSprite;
+            {
+                _previewImage.sprite         = item.previewSprite;
+                _previewImage.preserveAspect = true;
+            }
         }
 
         public void OnPointerClick(PointerEventData eventData)

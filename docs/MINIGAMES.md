@@ -13,7 +13,8 @@ La infraestructura base está lista (`IMinigame`, `MinigameBase`, `MinigameLoade
 **StarFisher**: implementado y montado (escena `Assets/Scenes/StarFisher.unity`), jugable; fondo de diseño, resto provisional.
 
 Los cuatro tienen su icono (`MinigameDefinition.logo`, tarjeta) y su carátula (`previewImage`, panel de detalle).
-Pendientes: arte, audio y los paneles de la colección de estrellas y el telescopio en SafeZone
+Audio: código listo (efectos y música de gameplay); faltan los archivos, ver `docs/AUDIO.md`.
+Pendientes: arte y los paneles de la colección de estrellas y el telescopio en SafeZone
 (se harán con el rediseño de la Zona Segura). Diseño y guía en `docs/STARFISHER.md`.
 
 Las tres escenas están activas en Build Settings. Las guías de montaje de cada sección se conservan como referencia.
@@ -153,7 +154,7 @@ supera el 1 %). Con los packs actuales:
 Lo ideal es reexportar esos loops al BPM exacto del pack (time-stretch sin cambiar el tono en
 el DAW) y recortados a un número exacto de compases: así el pitch queda en ×1,000.
 
-**Líneas de reproducción**: `_playhead` recorre la rejilla (cruza el borde izquierdo de cada
+**Líneas de reproducción**: `_playhead` (hijo de `Sequencer`, a todo su alto: la rejilla lo ocupa entero) recorre la rejilla (cruza el borde izquierdo de cada
 step justo cuando suena, `CycleProgress`) y la línea del loop activo recorre su botón en las
 N vueltas que dura el loop (`LoopProgress`); ambas se calculan a partir del mismo reloj
 (`dspTime − inicio`) con el que se programa el audio. El loop se reinicia en el step 1 de la
@@ -163,6 +164,25 @@ mitad (o al reanudar tras una pausa), entra en la posición que le toca para seg
 **Cambio de pack**: actualiza el texto de BPM y los nombres de loop; si está sonando,
 reinicia el ciclo desde el step 1 con el nuevo tempo, manteniendo el patrón.
 
+**Diseño (arte en `Sprites/Minigames/Beat_maker`)**: de las dos propuestas se eligió la
+**rejilla 8×8 con el icono del instrumento en cada casilla** (frente a 4 bloques de 2 filas con el
+icono encima). Motivos: los cuadrados del arte (105×144) tienen la proporción de esas casillas;
+casillas más grandes para tocar; cada casilla dice qué suena; y deja sitio a la cabecera y a los
+loops. Para que no recargue, los iconos de las casillas apagadas van tenues.
+- Apagada: `SQUARE_EMPTY` (contorno) + icono blanco al 35 %. Encendida: `SQUARE_KICK/HAT/CLAP/SNARE`
+  (relleno del color del instrumento) + icono oscuro. Filas: Kick ×2, Hat ×2, Clap ×2, Snare ×2.
+- Los `SQUARE_*` llevan borde de 20 px y Mesh Type *Full Rect* en su `.meta`: se dibujan en
+  9-slice y llenan la casilla sin deformar las esquinas.
+- Rejilla (`Sequencer`) de 1300 px de alto con 48 px de margen lateral (`TracksContainer`):
+  casillas de ~115×154. Se mantiene el hueco algo mayor entre los steps 4 y 5 (separa los 2 beats).
+- La etiqueta de texto de cada fila ("KICK 1"…) queda oculta en el prefab; el icono lo crea
+  `BeatmakerTrackRow` en `Awake` (hijo `Icon` de cada step).
+- Fondo: `beat_maker_background` (el oscuro de las maquetas).
+- Loops y metrónomo no venían en las maquetas: siguen igual, con el color de activo cambiado a
+  menta (`_padActiveColor`) para que case con la rejilla.
+- Sprites y colores en `BeatmakerView` (sección *Arte de la rejilla*, orden Kick, Hat, Clap, Snare).
+  Sin sprites asignados vuelve al aspecto anterior (colores planos).
+
 ### Archivos (`Assets/_Project/Minigames/Beatmaker/`)
 
 | Archivo | Rol |
@@ -170,7 +190,7 @@ reinicia el ciclo desde el step 1 con el nuevo tempo, manteniendo el patrón.
 | `BeatmakerPatternState.cs` | Estado puro: rejilla `bool[8,8]` (pista × step) + loop activo; `InstrumentOf(track)` / `VariationOf(track)` |
 | `BeatmakerMetricsTracker.cs` | Acumula la puntuación (0-100), las monedas y los récords mientras dura la partida |
 | `BeatmakerAudioEngine.cs` | Transporte `dspTime` con `PlayScheduled`; pool de voces, 2 fuentes de loop, ajuste de pitch de loops; `CycleProgress` / `LoopProgress` |
-| `BeatmakerTrackRow.cs` | Prefab de fila: etiqueta + 8 `Button` de step |
+| `BeatmakerTrackRow.cs` | Prefab de fila: etiqueta (oculta) + 8 `Button` de step; crea el icono de cada step y aplica cuadrado + icono (`SetStepVisual`) |
 | `BeatmakerView.cs` | Vista pura; genera las 8 filas, loops, metrónomo, dropdown de pack, BPM, puntuación y líneas |
 | `BeatmakerController.cs` | `: MinigameBase`; conecta patrón + audio + vista + métricas |
 
@@ -299,10 +319,11 @@ y, a 4 unidades por debajo, reaparece en la plataforma desde la que saltó
 Solo hay instanciadas unas 6 plataformas a la vez (3 por delante, 2 por detrás; el resto se
 reciclan en un pool).
 
-**Meta y final**: la plataforma número `breathsToComplete` (20) es la meta (más ancha y con
+**Meta y final**: la plataforma número `breathsToComplete` (10) es la meta (más ancha y con
 bandera). Al aterrizar en ella el texto pasa a "¡Has llegado!", se termina la espiración, se
 valora la última respiración y, 1,5 s después, la partida acaba ⇒ PostMinigameScreen.
-Duración aproximada: 20 × 10 s ≈ 3,5 min.
+Duración aproximada: 10 × 10 s ≈ 1 min 40 s (unos 2 min con la meta; `estimatedTimeSeconds` = 120).
+Antes eran 20 respiraciones (≈ 3,5 min): se bajó a 10 por equilibrio entre juego y ejercicio (ver registro de decisiones en `docs/ROADMAP.md`).
 
 **Salir**: el botón de salida pausa y abre un diálogo de confirmación. "Sí" = abandono:
 no se guarda nada, 0 monedas y se vuelve directamente a la lista de minijuegos. "No" = reanuda.
@@ -321,9 +342,9 @@ valora al terminar la espiración en la meta. El texto de valoración aparece 1,
 | Fuera de ritmo | llegó a la plataforma, pero fuera de esos márgenes | 0,25 | "Sigue el ritmo del círculo" |
 | Fallo | no llegó a la plataforma | 0 | "Sin prisa, otra vez" |
 
-- **Puntuación = suma de puntos / max(intentos, 20) × 100**. Durante la partida se muestra
+- **Puntuación = suma de puntos / max(intentos, 10) × 100**. Durante la partida se muestra
   arriba ("Puntuación: X") y **sube desde 0** con cada respiración (es lo que llevas sobre el
-  total). Al llegar a la meta los intentos ya son ≥ 20, así que equivale a la media por intento.
+  total). Al llegar a la meta los intentos ya son ≥ 10, así que equivale a la media por intento.
   Los fallos cuentan como intento, así que bajan la nota, pero no hay que repetir nada más que
   ese salto.
 - **Perfección sin medias tintas**: solo se obtiene 100 si **todas** las respiraciones son
@@ -331,8 +352,8 @@ valora al terminar la espiración en la meta. El texto de valoración aparece 1,
   diera 100).
 - **Monedas** = puntos / 10 (100 ⇒ 10 monedas; 99 ⇒ 9).
 
-Ejemplos (20 respiraciones): 20 perfectas ⇒ 100. 19 perfectas + 1 buena ⇒ 98.
-10 perfectas + 10 buenas ⇒ 80. 20 perfectas + 1 fallo (21 intentos) ⇒ 95.
+Ejemplos (10 respiraciones): 10 perfectas ⇒ 100. 9 perfectas + 1 buena ⇒ 96.
+5 perfectas + 5 buenas ⇒ 80. 10 perfectas + 1 fallo (11 intentos) ⇒ 91.
 
 Consejo para el jugador: pulsar cuando aparece "Mantén pulsado e inspira", soltar cuando
 aparece "Suelta y espira" y no tocar nada hasta que vuelva a aparecer el primer texto.
@@ -367,7 +388,7 @@ círculo en `BreathJumpView`, squash e inclinación en `BreathJumpPlayer`).
 | `BreathJumpPlatform.cs` | Prefab de plataforma; pivote = centro de la superficie superior |
 | `BreathJumpPlayer.cs` | Nutria: salto cinemático, corrección en el aire, squash e inclinación |
 | `BreathJumpCameraRig.cs` | Seguimiento suave + zoom al inspirar; renderiza a RenderTexture |
-| `BreathJumpInputArea.cs` | Zona táctil a pantalla completa (mantener / soltar) |
+| `BreathJumpInputArea.cs` | Zona táctil a pantalla completa (mantener / soltar). `BreathJumpView` quita el Raycast Target al HUD decorativo (círculo guía, textos, marcador) para que pulsar encima también cuente |
 | `BreathJumpView.cs` | HUD: círculo guía (tamaño y color blanco→rojo), viñeta, progreso, puntuación, valoración, diálogo de salida |
 | `BreathJumpController.cs` | `: MinigameBase`; ciclo de respiración y flujo de la partida |
 
@@ -410,10 +431,14 @@ Asignar `_visual` = `Visual`. `_animator` es opcional (parámetros float `Charge
 
 **5. Prefab de plataforma**: GameObject `Platform` (fuera de la raíz) → Add Component →
 `BreathJumpPlatform`. Hijos:
-- `Body`: `SpriteRenderer` con sprite *Square* (Create → 2D → Sprites → Square) o el sprite de
-  plataforma, **Draw Mode = Sliced**, Size (3, 0.5), Position (0, −0.25, 0) para que su borde
-  superior quede en el origen. (Con Draw Mode *Simple*, usar un sprite de 1 unidad de ancho:
-  se escala en X.)
+- `Body`: `SpriteRenderer` con el sprite `Sprites/Minigames/Breath_jump/PLATFORM` (`PLATFORM_0`),
+  **Draw Mode = Sliced**, Size (3, 0.7118), Position (0, −0.2794, 0). El sprite (413×121 px)
+  se importa a **170 PPU**, Mesh Type *Full Rect* y borde izquierdo/derecho de 30 px: así los
+  extremos redondeados no se deforman al cambiar el ancho y solo se estira el centro. El alto
+  (0,7118 = 121/170) es el natural del sprite. La Position deja **la superficie del césped**
+  (13 px por debajo del borde superior; los mechones sobresalen) en el origen, que es donde
+  pisa la nutria. Si se cambia el sprite o su PPU hay que recalcular Size.y y Position.y.
+  (Con Draw Mode *Simple*, usar un sprite de 1 unidad de ancho: se escala en X.)
 - `GoalFlag`: bandera / decoración de meta (p. ej. otro sprite) encima de la superficie; desactivado.
 
 Asignar `_renderer` = Body y `_goalMarker` = GoalFlag. Poner todo en la layer `BreathJump`.

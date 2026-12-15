@@ -29,7 +29,7 @@ namespace Lutra.Minigames
 
         [Header("Partida")]
         [Tooltip("Respiraciones (saltos) hasta la meta")]
-        public int breathsToComplete = 20;
+        public int breathsToComplete = 10;
 
         [Tooltip("Plataformas que se retrocede al caer: 0 = la plataforma desde la que se saltó")]
         public int respawnPlatformsBack = 0;

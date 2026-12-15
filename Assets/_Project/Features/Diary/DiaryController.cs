@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Architecture;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
@@ -123,6 +124,8 @@ namespace Lutra.Features.Diary
                     _view?.ShowError("Escribe algo en tu entrada");
                     return;
                 }
+
+                AudioManager.SuppressClickSound(); // suena el guardado (o el error)
 
                 // Se copia el texto solo al guardar: si se vuelve atrás la entrada queda intacta
                 bool isNew    = entry.Id == 0;
