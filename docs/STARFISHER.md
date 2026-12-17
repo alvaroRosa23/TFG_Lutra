@@ -38,8 +38,9 @@ galaxias, nebulosa y vía láctea al fondo, Luna con cráteres en primer plano).
     lanzamiento cuenta como perdido (ya no se puede alcanzar el 100 %).
 
 ### 3.3 Recogida (pose 3: tirando)
-- La **rareza se decide al picar**, pero el jugador no la conoce todavía (la estrella enganchada
-  se ve como una estrella blanca genérica hasta pescarla).
+- La **rareza se decide al picar**, pero el jugador no la conoce todavía: la estrella enganchada
+  empieza siempre como la de Común (`estrella_capturada_gris`) y cambia de sprite con cada calidad
+  que revela la recogida (verde, azul, morada, amarilla).
 - Tocar repetidamente la pantalla para tirar de la estrella. Número de toques según la rareza:
 
   | Rareza | Toques |
@@ -273,9 +274,11 @@ partir de `_hintMaxWidth`; sin texto se oculta),
 `_releaseStar`, `_releaseDrag`, `_releaseHint`, `_bookButton`, `_exitButton` y el diálogo de salida.
 
 **5. Rod**: `StarFisherRod` en `Scene` (o donde se quiera); asignar `_space` = Scene, `_rod`, `_rodTip`,
-`_hook`, `_line`, `_hookedStar`, `_hookedGlow`, `_castNear`, `_castFar`, `_safeZone`.
-`_hookedStarSprite` = `star` (la estrella enganchada no revela cuál es); `_hookedStarByTier` (opcional,
-orden de `StarRarity`) cambia el diseño cada vez que la recogida revela una calidad más. Ajustar
+`_hook`, `_line`, `_hookedStar`, `_castNear`, `_castFar`, `_safeZone`.
+`_hookedStarSprite` = `star` (la estrella enganchada no revela cuál es); `_hookedStarByTier` (orden de
+`StarRarity`) cambia el diseño cada vez que la recogida revela una calidad más. Asignado en la escena con
+`estrella_capturada_gris`, `_verde`, `_azul`, `_morada` y `_amarilla` (Común → Legendaria). `_hookedGlow` se deja sin asignar: el color
+de la rareza ya lo dan el propio sprite y el borde de la pantalla. Ajustar
 `_restAngle` y `_chargeBackAngle` (signo según hacia dónde mire la caña).
 
 **6. Libro (prefab reutilizable)**: crear un prefab `StarCollectionBook`:

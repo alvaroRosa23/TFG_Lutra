@@ -180,7 +180,7 @@ namespace Lutra.Features.Charts
                 .Select(m =>
                 {
                     string direction = m.Difference.Value > 0 ? "más alto" : "más bajo";
-                    return $"{m.DisplayName}: cuando aparece, tu ánimo suele ser {direction} " +
+                    return $"{_lead(m.DisplayName)} cuando aparece, tu ánimo suele ser {direction} " +
                            $"({_n1(m.MeanMoodWith)} frente a {_n1(m.MeanMoodWithout.Value)}).";
                 })
                 .ToList();
@@ -200,7 +200,7 @@ namespace Lutra.Features.Charts
                 .Where(g => g.MeanDelta.HasValue && g.MeanDelta.Value > 0f)
                 .OrderByDescending(g => g.MeanDelta.Value)
                 .Take(max)
-                .Select(g => $"{g.Type.ToDisplayName()}: tu ánimo mejora {_n1(g.MeanDelta.Value)} puntos de media " +
+                .Select(g => $"{_lead(g.Type.ToDisplayName())} tu ánimo mejora {_n1(g.MeanDelta.Value)} puntos de media " +
                              $"({g.ValidSessions} partidas).")
                 .ToList();
         }
@@ -221,9 +221,9 @@ namespace Lutra.Features.Charts
 
             float last = points[points.Count - 1].BreathsPerMinute;
             if (points.Count == 1)
-                return $"Breath Jump: respiraste a {_n1(last)} respiraciones por minuto (lo ideal para relajarse, unas 6).";
+                return $"{_lead("Breath Jump")} respiraste a {_n1(last)} respiraciones por minuto (lo ideal para relajarse, unas 6).";
 
-            return $"Breath Jump: tu ritmo pasó de {_n1(points[0].BreathsPerMinute)} a {_n1(last)} " +
+            return $"{_lead("Breath Jump")} tu ritmo pasó de {_n1(points[0].BreathsPerMinute)} a {_n1(last)} " +
                    "respiraciones por minuto (lo ideal para relajarse, unas 6).";
         }
 
@@ -262,6 +262,9 @@ namespace Lutra.Features.Charts
         // ── Formato ────────────────────────────────────────────────────
 
         private static string _n1(float value) => value.ToString("0.0", _es);
+
+        /// <summary>Encabezado de una línea ("Videojuegos:") en negrita para separarlo de la frase (rich text de TMP).</summary>
+        private static string _lead(string name) => $"<b>{name}:</b>";
 
         private static string _days(int n) => n == 1 ? "1 día" : $"{n} días";
     }

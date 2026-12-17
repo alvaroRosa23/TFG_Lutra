@@ -109,7 +109,8 @@ namespace Lutra.Features.Diary
             _editorView?.SetActive(false);
         }
 
-        public void ShowEditorView(DiaryEntry entry)
+        /// <param name="mood">Ánimo (1-5) del día de la entrada, 0 si no hubo check-in.</param>
+        public void ShowEditorView(DiaryEntry entry, int mood)
         {
             HideDeleteConfirm();
             _mainView?.SetActive(false);
@@ -127,8 +128,18 @@ namespace Lutra.Features.Diary
             if (_titleInput != null)   _titleInput.text   = entry.Title   ?? "";
             if (_contentInput != null) _contentInput.text = entry.Content ?? "";
 
-            if (_emotionColorDot != null && !string.IsNullOrEmpty(entry.Mood))
-                _emotionColorDot.color = _getEmotionColor(entry.Mood);
+            // La misma carita del ánimo del día que en la tarjeta de la lista
+            if (_emotionColorDot != null)
+            {
+                var sprite = _moodSprite(mood);
+                _emotionColorDot.enabled = sprite != null;
+                if (sprite != null)
+                {
+                    _emotionColorDot.sprite         = sprite;
+                    _emotionColorDot.color          = Color.white;
+                    _emotionColorDot.preserveAspect = true;
+                }
+            }
 
             ClearError();
         }
@@ -229,32 +240,6 @@ namespace Lutra.Features.Diary
         {
             if (_moodSprites == null || mood < 1 || mood > _moodSprites.Length) return null;
             return _moodSprites[mood - 1];
-        }
-
-        private static Color _getEmotionColor(string mood)
-        {
-            if (!Enum.TryParse<EmotionType>(mood, out var emotion))
-                return _hex("#CCCCCC");
-
-            return emotion switch
-            {
-                EmotionType.Joy         => _hex("#F5C842"),
-                EmotionType.Calm        => _hex("#4EC9A0"),
-                EmotionType.Sadness     => _hex("#5B8FCC"),
-                EmotionType.Anxiety     => _hex("#8B7ED8"),
-                EmotionType.Frustration => _hex("#E8733A"),
-                EmotionType.Overwhelm   => _hex("#D45E7A"),
-                EmotionType.Nostalgia   => _hex("#B08FC4"),
-                EmotionType.Energy      => _hex("#FF6B6B"),
-                EmotionType.Tiredness   => _hex("#8E9AAF"),
-                _                       => _hex("#CCCCCC")
-            };
-        }
-
-        private static Color _hex(string hex)
-        {
-            ColorUtility.TryParseHtmlString(hex, out Color c);
-            return c;
         }
     }
 }

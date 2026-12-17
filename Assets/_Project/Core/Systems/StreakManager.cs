@@ -57,7 +57,8 @@ namespace Lutra.Core.Systems
         /// </summary>
         public async Task<bool> HasCheckedInToday()
         {
-            var todayRecord = await Repository.GetTodayEmotion();
+            // Solo cuenta el check-in del día: un registro "del momento" no lo sustituye
+            var todayRecord = await Repository.GetTodayDayCheck();
             return todayRecord != null;
         }
 

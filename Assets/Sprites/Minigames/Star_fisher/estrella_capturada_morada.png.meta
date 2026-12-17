@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d31e7f591c331704b959356d63a15a0b
+guid: d370f3a5a48220c49a5ed66361e037f0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6184305320339553362
-    second: estrella_capturada_0
+      213: 4689709420238625677
+    second: estrella_capturada_morada_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,11 +109,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: estrella_capturada_0
+      name: estrella_capturada_morada_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ea34a96b31fec2aa0800000000000000
-      internalID: -6184305320339553362
+      spriteID: d8b502dded1351140800000000000000
+      internalID: 4689709420238625677
       vertices: []
       indices: 
       edges: []
@@ -148,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      estrella_capturada_0: -6184305320339553362
+      estrella_capturada_morada_0: 4689709420238625677
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
 
@@ -22,6 +23,10 @@ namespace Lutra.Minigames
     /// dura exactamente N vueltas (loop grabado a otro tempo o mal recortado), con
     /// _fitLoopsToTempo se ajusta su pitch para que dure justo eso: así no se desfasa respecto a
     /// la rejilla ni se corta antes de que la línea del loop llegue al final.
+    ///
+    /// Volumen: steps, metrónomo y loop se multiplican por el ajuste "Efectos"
+    /// (AudioManager.SfxVolume). Los steps lo leen al programarse y el loop cada frame, así que
+    /// un cambio en Ajustes se nota al momento.
     /// </summary>
     public class BeatmakerAudioEngine : MonoBehaviour
     {
@@ -71,6 +76,7 @@ namespace Lutra.Minigames
         // Loop: dos fuentes alternas para enlazar bloques sin huecos
         private readonly AudioSource[] _loopSources = new AudioSource[2];
         private int    _currentLoopSource;
+        private float  _loopBaseVolume = 1f; // volumen de la plantilla, antes de aplicar el ajuste "Efectos"
         private double _nextLoopBlockDsp = double.MaxValue; // inicio del próximo bloque sin programar
 
         private int  _activeLoop = -1;
@@ -130,6 +136,7 @@ namespace Lutra.Minigames
             _loopSource      = _ensureSource(_loopSource);
             _metronomeSource = _ensureSource(_metronomeSource);
 
+            _loopBaseVolume = _loopSource.volume;
             _loopSources[0] = _loopSource;
             _loopSources[1] = _createSourceLike(_loopSource);
 
@@ -154,6 +161,8 @@ namespace Lutra.Minigames
 
         private void Update()
         {
+            _applyLoopVolume();
+
             if (!_running || _paused || _pattern == null) return;
 
             double now = AudioSettings.dspTime;
@@ -317,7 +326,7 @@ namespace Lutra.Minigames
 
             var voice = _voices[chosen];
             voice.outputAudioMixerGroup = template.outputAudioMixerGroup;
-            voice.volume = template.volume * volumeScale;
+            voice.volume = template.volume * volumeScale * AudioManager.SfxVolume;
             voice.clip   = clip;
             voice.PlayScheduled(time);
 
@@ -438,10 +447,19 @@ namespace Lutra.Minigames
             source.clip  = clip;
             source.loop  = !_fitLoopsToTempo; // sin ajuste, rellena si el clip es más corto que el bloque
             source.pitch = pitch;
+            source.volume = _loopBaseVolume * AudioManager.SfxVolume;
             source.timeSamples = Mathf.Clamp((int)(offsetSeconds * pitch * clip.frequency), 0, clip.samples - 1);
             source.PlayScheduled(dspStart);
 
             if (previous != null && previous != source) previous.SetScheduledEndTime(dspStart);
+        }
+
+        /// <summary>Volumen del loop = volumen de la fuente plantilla × ajuste "Efectos".</summary>
+        private void _applyLoopVolume()
+        {
+            float volume = _loopBaseVolume * AudioManager.SfxVolume;
+            for (int i = 0; i < _loopSources.Length; i++)
+                if (_loopSources[i] != null) _loopSources[i].volume = volume;
         }
 
         private void _stopLoopSources()

@@ -198,6 +198,8 @@ namespace Lutra.Minigames
                 _                  => _poseReel
             };
             if (sprite != null) _astronaut.sprite = sprite;
+            // Sin arte de la pose todavía: no pintar un rectángulo blanco
+            _astronaut.enabled = _astronaut.sprite != null;
         }
 
         public void SetCasts(int current, int total)

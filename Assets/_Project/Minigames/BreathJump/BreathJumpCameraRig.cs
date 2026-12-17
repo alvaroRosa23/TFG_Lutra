@@ -11,6 +11,11 @@ namespace Lutra.Minigames
     /// cualquier cámara. Para que el mundo del minijuego se vea, la cámara renderiza a una
     /// RenderTexture que se muestra en _output (RawImage a pantalla completa en el Canvas del
     /// minijuego). Si _output no está asignado, la cámara pinta directamente en pantalla.
+    ///
+    /// Encuadre con cualquier resolución: _baseOrthographicSize es el alto visible en la
+    /// pantalla de referencia (9:16). En pantallas más alargadas se amplía para conservar el
+    /// mismo ancho de mundo (lo que hay delante de la nutria) y se ve algo más por arriba y por
+    /// abajo, igual que la interfaz (CanvasScaler ajustado al ancho).
     /// </summary>
     public class BreathJumpCameraRig : MonoBehaviour
     {
@@ -27,6 +32,8 @@ namespace Lutra.Minigames
         [Tooltip("Zoom máximo al terminar de inspirar (0.12 = 12 % más cerca)")]
         [SerializeField, Range(0f, 0.3f)] private float _inhaleZoom = 0.12f;
 
+        private const float ReferenceAspect = 1080f / 1920f; // ancho / alto de la resolución de diseño
+
         private RenderTexture _renderTexture;
         private Vector3 _followVelocity;
 
@@ -40,7 +47,7 @@ namespace Lutra.Minigames
             }
 
             _camera.orthographic = true;
-            _camera.orthographicSize = _baseOrthographicSize;
+            _camera.orthographicSize = _fittedSize;
             _setupRenderTexture();
         }
 
@@ -61,7 +68,7 @@ namespace Lutra.Minigames
 
             _followVelocity = Vector3.zero;
             _camera.transform.position = _framedPosition(focus, 0f);
-            _camera.orthographicSize = _baseOrthographicSize;
+            _camera.orthographicSize = _fittedSize;
         }
 
         /// <summary>
@@ -73,7 +80,7 @@ namespace Lutra.Minigames
             if (_camera == null || deltaTime <= 0f) return;
 
             float eased = Mathf.SmoothStep(0f, 1f, breath01);
-            _camera.orthographicSize = _baseOrthographicSize * (1f - _inhaleZoom * eased);
+            _camera.orthographicSize = _fittedSize * (1f - _inhaleZoom * eased);
 
             _camera.transform.position = Vector3.SmoothDamp(_camera.transform.position,
                                                             _framedPosition(focus, eased),
@@ -84,6 +91,16 @@ namespace Lutra.Minigames
         }
 
         // ── Helpers privados ───────────────────────────────────────────
+
+        /// <summary>Tamaño ortográfico que mantiene el ancho de mundo de la pantalla de referencia.</summary>
+        private float _fittedSize
+        {
+            get
+            {
+                float aspect = Screen.height > 0 ? (float)Screen.width / Screen.height : ReferenceAspect;
+                return _baseOrthographicSize * Mathf.Max(1f, ReferenceAspect / aspect);
+            }
+        }
 
         private Vector3 _framedPosition(Vector3 focus, float breath01)
         {

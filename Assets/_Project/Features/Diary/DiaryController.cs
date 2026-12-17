@@ -348,7 +348,7 @@ namespace Lutra.Features.Diary
         private void _showEditorView(DiaryEntry entry)
         {
             _editingEntry = entry;
-            _view?.ShowEditorView(entry);
+            _view?.ShowEditorView(entry, _moodFor(entry.Date));
             EventBus.EmitNavBarVisibilityRequested(false);
         }
 

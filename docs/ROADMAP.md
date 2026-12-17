@@ -14,7 +14,7 @@ Contexto: sin ejes no se entendía qué es arriba/abajo ni qué día es cada pun
 - [x] **Eje Y con caritas** (Unity): `MoodChartRow` (`HorizontalLayoutGroup`) con `MoodAxisY` (`VerticalLayoutGroup`, padding arriba/abajo = `_padding` del `UILineChart`, 14) y `MoodChart`. El rango Y es 0,5–5,5, así que cada carita queda centrada en su línea guía.
 - [x] **Eje X con fechas**: `StatsTextBuilder.AxisDate` ("9 sep", meses propios) y "Hoy" en `_moodChartStartLabel` / `_moodChartEndLabel` (ocultos sin datos). Fila `MoodAxisX` con padding izquierdo = columna Y + spacing + `_padding`.
 - [x] **Colores de las líneas**: diaria `#BDBDBD` grosor 2; media de 7 días `#555555` grosor 4, dibujada **encima** de la diaria (`UILineChart`).
-- [ ] **Paleta de emociones**: Agobio ≈ Energía (rosa/salmón) y Ansiedad ≈ Nostalgia (morados) no se distinguen. Propuesta: Ansiedad `#6A5ACD`, Agobio `#9E3B6E`, Nostalgia `#B08A5B`, Energía `#E040A0` (resto igual). **Decisión del autor**: `EmotionTheme.primaryColor` también lo usa `ThemeManager` para teñir la app, y `DiaryView._getEmotionColor` tiene los mismos colores copiados (habría que cambiarlos también o leerlos de `EmotionTheme`).
+- [ ] **Paleta de emociones**: Agobio ≈ Energía (rosa/salmón) y Ansiedad ≈ Nostalgia (morados) no se distinguen. Propuesta: Ansiedad `#6A5ACD`, Agobio `#9E3B6E`, Nostalgia `#B08A5B`, Energía `#E040A0` (resto igual). **Decisión del autor**: `EmotionTheme.primaryColor` también lo usa `ThemeManager` para teñir la app.
 - [x] **Sin X en el gráfico**: leyenda del gráfico en `_moodChartLegendContainer` (8 emociones, sin "Sin registro"; `_legendContainers` queda para el calendario) y texto explicativo `_moodChartCaptionLabel` (`StatsTextBuilder.MoodChartCaption`).
 
 ## Fase 1 · Datos y captura

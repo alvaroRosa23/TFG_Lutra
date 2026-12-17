@@ -145,6 +145,32 @@ namespace Lutra.Core.Data.Persistence
             }
         }
 
+        /// <summary>
+        /// Check-in del día de hoy (IsMorningCheck), el más reciente si hubiera varios; null si no
+        /// lo hay. A diferencia de GetTodayEmotion, ignora los registros "del momento": editar el
+        /// check-in de hoy o saber si ya se hizo nunca debe tomar uno de esos.
+        /// </summary>
+        public async Task<EmotionRecord> GetTodayDayCheck()
+        {
+            try
+            {
+                var startOfDay = DateTime.Today;
+                var endOfDay   = startOfDay.AddDays(1).AddTicks(-1);
+
+                var results = await _db.Table<EmotionRecord>()
+                    .Where(r => r.Timestamp >= startOfDay && r.Timestamp <= endOfDay && r.IsMorningCheck)
+                    .OrderByDescending(r => r.Timestamp)
+                    .ToListAsync();
+
+                return results.FirstOrDefault();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[DataRepository] GetTodayDayCheck: {ex.Message}");
+                return null;
+            }
+        }
+
         public async Task<EmotionRecord> GetLastEmotion()
         {
             try

@@ -11,7 +11,7 @@
 - ~~**Firebase Analytics instalado pero sin usar.**~~ **Resuelto (2026-10-09).** Se quitó el paquete (wrappers C#, librerías nativas de iOS/tvOS/escritorio, `firebase-analytics-unity` y su línea en `mainTemplate.gradle`). En Android, Auth y Firestore siguen declarando `com.google.firebase:firebase-analytics` como dependencia, así que la librería nativa entra en la build: se desactiva por completo con `firebase_analytics_collection_deactivated` (y sin identificador de publicidad) en `Assets/Plugins/Android/LutraPrivacy.androidlib/AndroidManifest.xml`, que Gradle combina con el manifiesto de la app. En iOS, Auth y Firestore no incluyen Analytics. Unity Analytics también está desactivado (`UnityConnectSettings`).
 - ~~**Logs con datos personales en release.**~~ **Resuelto (2026-10-09).** `GameManager._configureLogging` (`RuntimeInitializeOnLoadMethod`, antes de cargar la escena) hace `Debug.unityLogger.logEnabled = Debug.isDebugBuild`: sin logs en las builds de release (había `Debug.Log` con email, nombre y UID, que en Android van a logcat). En el editor y en las Development Build se mantienen.
 - ~~**Reglas de Firestore fuera del repositorio.**~~ **Resuelto (2026-10-09).** Copia en `firestore.rules` (raíz del repositorio). Comprobado en la consola: `notifications` y `scaleResponses` se sincronizan.
-- **Colores del diario duplicados.** `DiaryView._getEmotionColor` repite los `primaryColor` de los `EmotionTheme`. Si cambia la paleta (`ROADMAP.md`), el diario no la sigue; mejor leerlos de los `EmotionTheme`.
+- ~~**Colores del diario duplicados.**~~ **Resuelto (2026-12-17).** Se quitó `DiaryView._getEmotionColor`: el icono del editor teñía la carita con el color de la emoción (salía verde mientras en la lista era amarilla). Ahora muestra la misma carita del ánimo del día que la tarjeta.
 - **`MascotCustomizer.Start` es `async void` sin `try/catch`.** Lo permite la excepción de lifecycle de Unity, pero una excepción ahí no se registra con el formato del proyecto. Envolver en `try/catch` como el resto.
 
 ## Resuelto — Pruebas de uso (2026-12-14)
@@ -41,6 +41,10 @@ Todo editado sin abrir Unity (escenas y prefabs como YAML): **pendiente de compr
 - **Zona Segura: tienda desplazada a la izquierda y nombres largos encima del precio**: el `Content` tenía ancho fijo por `ContentSizeFitter`. Ahora ocupa todo el ancho con 2 columnas centradas; el nombre va en una línea con *auto size*.
 - **Zona Segura: las pestañas perdían el color al tocar otra cosa**: solo usaban el color *Selected* del `Button`, que se pierde al cambiar la selección del EventSystem. `SafeZoneView._refreshTabs` pinta la elegida en *Normal* y *Selected*.
 - **Zona Segura: fotos achatadas en la ventana de compra** (y en tienda e inventario): faltaba `preserveAspect`.
+
+## Resuelto — Pruebas de uso (2026-12-17)
+
+- **El check-in de "Hoy" desde el menú no cambiaba la gráfica.** Al editarlo, `EmotionCheckController` buscaba el registro con `GetTodayEmotion`, que devuelve el más reciente del día **de cualquier tipo**: si después del check-in del día había un registro "del momento", se editaba ese y el del día (el único que usan las estadísticas) no cambiaba. Ahora usa `DataRepository.GetTodayDayCheck()` (solo `IsMorningCheck`); `StreakManager.HasCheckedInToday` también, para que un registro del momento no cuente como check-in del día. Los registros del momento que se editaron así antes del arreglo no se pueden recuperar.
 
 ## Pendiente — Hitos de racha no entregan la decoración
 

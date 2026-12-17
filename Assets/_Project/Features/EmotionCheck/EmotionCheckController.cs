@@ -113,7 +113,7 @@ namespace Lutra.Features.EmotionCheck
 
                 if (_currentRecord.IsMorningCheck)
                 {
-                    var existingDayRecord = await DataRepo.GetTodayEmotion();
+                    var existingDayRecord = await DataRepo.GetTodayDayCheck();
                     if (existingDayRecord != null)
                     {
                         // Edición: actualizar sin volver a contabilizar racha

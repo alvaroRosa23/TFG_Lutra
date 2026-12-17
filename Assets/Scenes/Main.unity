@@ -216,7 +216,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1924,8 +1924,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1596839297}
-  - {fileID: 1035076400}
-  - {fileID: 244744583}
+  - {fileID: 1605593611}
   - {fileID: 1901920717}
   - {fileID: 55043734}
   - {fileID: 322990133}
@@ -2206,8 +2205,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2930,6 +2929,7 @@ GameObject:
   - component: {fileID: 65459997}
   - component: {fileID: 65459996}
   - component: {fileID: 65459995}
+  - component: {fileID: 1954543052}
   m_Layer: 0
   m_Name: OnboardingProfileScreen
   m_TagString: Untagged
@@ -3029,6 +3029,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1954543052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 65459993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!1 &67440122
 GameObject:
   m_ObjectHideFlags: 0
@@ -4163,13 +4176,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -6882,7 +6895,7 @@ GameObject:
   - component: {fileID: 154695131}
   - component: {fileID: 154695130}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: IntroBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6917,11 +6930,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 154695128}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
-  m_HorizontalFit: 0
-  m_VerticalFit: 2
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 50
+    m_Right: 50
+    m_Top: 50
+    m_Bottom: 50
+  m_ChildAlignment: 4
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!114 &154695131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6942,7 +6967,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 540ddcfa31856c44ea282cc30992a726, type: 3}
+  m_Sprite: {fileID: 8460657903654981071, guid: da04176340f474e499a320272443a891, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8050,13 +8075,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -11195,7 +11220,7 @@ RectTransform:
   m_Children:
   - {fileID: 818555465}
   - {fileID: 1081563962}
-  m_Father: {fileID: 53289255}
+  m_Father: {fileID: 1605593611}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -11221,6 +11246,70 @@ MonoBehaviour:
     m_Bottom: 0
   m_ChildAlignment: 0
   m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!1 &1089298052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1605593611}
+  - component: {fileID: 1354094274}
+  m_Layer: 0
+  m_Name: MoodChartBlock
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1605593611
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089298052}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1035076400}
+  - {fileID: 244744583}
+  m_Father: {fileID: 53289255}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1354094274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089298052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_Spacing: -6
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -11706,9 +11795,9 @@ RectTransform:
   - {fileID: 1512940557}
   m_Father: {fileID: 887713964}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -4.5714, y: -980.67114}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -4.5714, y: -20.6711}
   m_SizeDelta: {x: 852.6803, y: 91}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &251426994
@@ -13340,9 +13429,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 887713964}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.000022888, y: -459.2096}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0, y: 500.7904}
   m_SizeDelta: {x: 843.5374, y: 244.81311}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &288186572
@@ -13946,6 +14035,7 @@ GameObject:
   - component: {fileID: 300670299}
   - component: {fileID: 300670301}
   - component: {fileID: 300670300}
+  - component: {fileID: 1818389523}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -14002,6 +14092,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1818389523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300670298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &300670301
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -14110,7 +14213,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14896,7 +14999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -15485,6 +15588,7 @@ GameObject:
   - component: {fileID: 323738135}
   - component: {fileID: 323738137}
   - component: {fileID: 323738136}
+  - component: {fileID: 1280216297}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -15541,6 +15645,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1280216297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 323738134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &323738137
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18871,6 +18988,7 @@ GameObject:
   - component: {fileID: 375913881}
   - component: {fileID: 375913880}
   - component: {fileID: 375913879}
+  - component: {fileID: 1053361024}
   m_Layer: 0
   m_Name: PostMinigameScreen
   m_TagString: Untagged
@@ -18928,6 +19046,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1053361024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375913877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &375913880
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19987,9 +20118,9 @@ RectTransform:
   - {fileID: 2096318261}
   m_Father: {fileID: 65459994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -733.36084}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 226.6392}
   m_SizeDelta: {x: 495.7086, y: 119.24768}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &403484472
@@ -20536,6 +20667,7 @@ GameObject:
   - component: {fileID: 410669039}
   - component: {fileID: 410669038}
   - component: {fileID: 410669037}
+  - component: {fileID: 1117476843}
   m_Layer: 0
   m_Name: EmotionCheckScreen
   m_TagString: Untagged
@@ -20597,6 +20729,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1117476843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410669035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &410669038
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -20825,7 +20970,7 @@ RectTransform:
   m_Father: {fileID: 507550627}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
@@ -20862,7 +21007,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 540ddcfa31856c44ea282cc30992a726, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -20898,7 +21043,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &416470056
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21981,7 +22126,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 540ddcfa31856c44ea282cc30992a726, type: 3}
-  m_Type: 0
+  m_Type: 1
   m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
@@ -22011,6 +22156,7 @@ GameObject:
   - component: {fileID: 439591590}
   - component: {fileID: 439591589}
   - component: {fileID: 439591588}
+  - component: {fileID: 1790147572}
   m_Layer: 0
   m_Name: MinigamesScreen
   m_TagString: Untagged
@@ -22072,6 +22218,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1790147572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439591586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &439591589
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -23466,7 +23625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -23509,7 +23668,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &468455992
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24439,7 +24598,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &493644857
 RectTransform:
   m_ObjectHideFlags: 0
@@ -24759,7 +24918,7 @@ MonoBehaviour:
   m_ScrollSensitivity: 30
   m_Viewport: {fileID: 413008641}
   m_HorizontalScrollbar: {fileID: 0}
-  m_VerticalScrollbar: {fileID: 1783705588}
+  m_VerticalScrollbar: {fileID: 0}
   m_HorizontalScrollbarVisibility: 2
   m_VerticalScrollbarVisibility: 2
   m_HorizontalScrollbarSpacing: -3
@@ -29726,9 +29885,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 184065883}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000012398, y: -531}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: -0, y: 215}
   m_SizeDelta: {x: 928.6, y: 55.1013}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &582433589
@@ -29904,9 +30063,9 @@ RectTransform:
   - {fileID: 756032420}
   m_Father: {fileID: 887713964}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -768.3711}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 191.6289}
   m_SizeDelta: {x: 852.6803, y: 91}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &591053860
@@ -30005,7 +30164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -31273,7 +31432,7 @@ MonoBehaviour:
   m_ScrollSensitivity: 1
   m_Viewport: {fileID: 439478884}
   m_HorizontalScrollbar: {fileID: 0}
-  m_VerticalScrollbar: {fileID: 416470057}
+  m_VerticalScrollbar: {fileID: 0}
   m_HorizontalScrollbarVisibility: 2
   m_VerticalScrollbarVisibility: 2
   m_HorizontalScrollbarSpacing: -3
@@ -33113,10 +33272,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 983217038}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -115.04443}
-  m_SizeDelta: {x: 377.09, y: 178.0649}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 26.5}
+  m_SizeDelta: {x: -90, y: -113}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &651280185
 MonoBehaviour:
@@ -33165,12 +33324,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70
-  m_fontSizeBase: 70
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 30
+  m_fontSizeMax: 60
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -33229,6 +33388,7 @@ GameObject:
   - component: {fileID: 656909567}
   - component: {fileID: 656909569}
   - component: {fileID: 656909568}
+  - component: {fileID: 1808437167}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -33285,6 +33445,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1808437167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656909566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &656909569
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -35622,7 +35795,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -36204,7 +36377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -38283,9 +38456,9 @@ RectTransform:
   - {fileID: 1881286097}
   m_Father: {fileID: 887713964}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 6.8552, y: -1463.9954}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 6.8552, y: -503.9954}
   m_SizeDelta: {x: 838.97, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &791529336
@@ -39787,8 +39960,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4286744185
+  m_fontColor: {r: 0.475, g: 0.526, b: 0.50809896, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -39805,8 +39978,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -40484,6 +40657,7 @@ GameObject:
   - component: {fileID: 838572931}
   - component: {fileID: 838572933}
   - component: {fileID: 838572932}
+  - component: {fileID: 1436454077}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -40540,6 +40714,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1436454077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 838572930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &838572933
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -40833,8 +41020,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -42666,6 +42853,7 @@ GameObject:
   - component: {fileID: 885655700}
   - component: {fileID: 885655702}
   - component: {fileID: 885655701}
+  - component: {fileID: 1787206475}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -42722,6 +42910,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1787206475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885655699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &885655702
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -43671,13 +43872,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -44656,9 +44857,9 @@ RectTransform:
   - {fileID: 1142082355}
   m_Father: {fileID: 780848267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 128.2486, y: 843}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 128.2486, y: -117}
   m_SizeDelta: {x: 703.5028, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &924384166
@@ -45284,9 +45485,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 410669036}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0037995, y: -659}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0.0038, y: 301}
   m_SizeDelta: {x: 858.97, y: 57.2579}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &939122999
@@ -47597,13 +47798,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -49920,9 +50121,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 887713964}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 2.2857, y: -888.3711}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.2857, y: 71.6289}
   m_SizeDelta: {x: 838.97, y: 206.42004}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1035076399
@@ -49957,7 +50158,7 @@ RectTransform:
   m_Children:
   - {fileID: 683134412}
   - {fileID: 1730545965}
-  m_Father: {fileID: 53289255}
+  m_Father: {fileID: 1605593611}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -51125,13 +51326,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -51746,8 +51947,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4286744185
+  m_fontColor: {r: 0.475, g: 0.526, b: 0.50809896, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -51764,8 +51965,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -52487,9 +52688,9 @@ RectTransform:
   - {fileID: 1051203396}
   m_Father: {fileID: 887713964}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -0.000010967, y: -1115.6711}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0, y: -155.6711}
   m_SizeDelta: {x: 852.6803, y: 91}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1101767490
@@ -54765,6 +54966,7 @@ GameObject:
   - component: {fileID: 1156989322}
   - component: {fileID: 1156989324}
   - component: {fileID: 1156989323}
+  - component: {fileID: 1436559916}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -54821,6 +55023,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1436559916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1156989321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &1156989324
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -58712,13 +58927,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -59027,7 +59242,7 @@ MonoBehaviour:
   m_ScrollSensitivity: 1
   m_Viewport: {fileID: 1339633449}
   m_HorizontalScrollbar: {fileID: 0}
-  m_VerticalScrollbar: {fileID: 1743853320}
+  m_VerticalScrollbar: {fileID: 0}
   m_HorizontalScrollbarVisibility: 2
   m_VerticalScrollbarVisibility: 2
   m_HorizontalScrollbarSpacing: -3
@@ -59692,6 +59907,7 @@ GameObject:
   - component: {fileID: 1241004322}
   - component: {fileID: 1241004321}
   - component: {fileID: 1241004320}
+  - component: {fileID: 1098611733}
   m_Layer: 0
   m_Name: SafeZoneScreen
   m_TagString: Untagged
@@ -59760,6 +59976,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1098611733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1241004318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &1241004321
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -63255,9 +63484,9 @@ RectTransform:
   - {fileID: 1032606180}
   m_Father: {fileID: 887713964}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -1270.2711}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -310.2711}
   m_SizeDelta: {x: 443.11182, y: 114.987305}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1317066374
@@ -63324,6 +63553,7 @@ GameObject:
   - component: {fileID: 1318673561}
   - component: {fileID: 1318673563}
   - component: {fileID: 1318673562}
+  - component: {fileID: 1445438244}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -63380,6 +63610,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1445438244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318673560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &1318673563
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -64085,7 +64328,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 540ddcfa31856c44ea282cc30992a726, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -64382,8 +64625,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -67544,7 +67787,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -68101,7 +68344,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -69755,7 +69998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -69815,7 +70058,7 @@ RectTransform:
   m_Father: {fileID: 1704964319}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
@@ -69852,8 +70095,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 540ddcfa31856c44ea282cc30992a726, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -74969,6 +75212,7 @@ GameObject:
   - component: {fileID: 1568117454}
   - component: {fileID: 1568117456}
   - component: {fileID: 1568117455}
+  - component: {fileID: 1114871507}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -75025,6 +75269,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1114871507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1568117453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &1568117456
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -76434,13 +76691,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -77432,7 +77689,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -78966,7 +79223,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 2.92
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1650625382
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -79427,7 +79684,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -81253,6 +81510,7 @@ GameObject:
   - component: {fileID: 1704901938}
   - component: {fileID: 1704901940}
   - component: {fileID: 1704901939}
+  - component: {fileID: 1592206422}
   m_Layer: 0
   m_Name: background
   m_TagString: Untagged
@@ -81309,6 +81567,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1592206422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1704901937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &1704901940
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -81379,8 +81650,8 @@ MonoBehaviour:
   m_DecelerationRate: 0.135
   m_ScrollSensitivity: 30
   m_Viewport: {fileID: 1452092321}
-  m_HorizontalScrollbar: {fileID: 468455993}
-  m_VerticalScrollbar: {fileID: 493644858}
+  m_HorizontalScrollbar: {fileID: 0}
+  m_VerticalScrollbar: {fileID: 0}
   m_HorizontalScrollbarVisibility: 2
   m_VerticalScrollbarVisibility: 2
   m_HorizontalScrollbarSpacing: -3
@@ -82962,7 +83233,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1743853319
 RectTransform:
   m_ObjectHideFlags: 0
@@ -84186,7 +84457,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Qu\xE9 te ayuda\n"
+  m_text: "Qu\xE9 te ayuda"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 997955e716ca03449afc733655fdd452, type: 2}
   m_sharedMaterial: {fileID: 80978032820956178, guid: 997955e716ca03449afc733655fdd452, type: 2}
@@ -84213,13 +84484,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -84345,7 +84616,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -84641,7 +84912,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1783705587
 RectTransform:
   m_ObjectHideFlags: 0
@@ -86864,14 +87135,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44
-  m_fontSizeBase: 44
+  m_fontSize: 40
+  m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -89020,7 +89291,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -92736,7 +93007,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -95765,7 +96036,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.078, b: 0.099, a: 0.9490196}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -100356,7 +100627,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.9019608}
+  m_Color: {r: 0, g: 0.078, b: 0.099, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

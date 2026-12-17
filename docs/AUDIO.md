@@ -154,7 +154,7 @@ Beatmaker no lleva música: la hace el usuario.
   (check-in), `OnDiaryEntrySaved`, `OnRewardGranted` con `RewardSource.StreakMilestone`.
   El resto se llama desde su controlador (`ToastNotification`, `SafeZoneController`,
   `Who5Controller`, `PostMinigameScreen`, el `ShowError` de `LoginView` / `RegisterView` / `OnboardingProfileView` y los tres minijuegos).
-- Beatmaker sigue con su propio motor (`BeatmakerAudioEngine`) y no pasa por los ajustes de volumen.
+- Beatmaker sigue con su propio motor (`BeatmakerAudioEngine`), pero sus golpes, el metrónomo y los loops se multiplican por el ajuste "Efectos" (`AudioManager.SfxVolume`); un cambio en Ajustes se nota al momento (los golpes al programarse, los loops cada frame).
 
 ## Añadir un sonido nuevo
 

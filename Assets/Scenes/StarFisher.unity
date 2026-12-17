@@ -538,9 +538,14 @@ MonoBehaviour:
   _hook: {fileID: 35599049}
   _line: {fileID: 353886331}
   _hookedStar: {fileID: 286582120}
-  _hookedGlow: {fileID: 501959071}
+  _hookedGlow: {fileID: 0}
   _hookedStarSprite: {fileID: 4815476061570213978, guid: a68b69eb755cdba4fac239d812649b5a, type: 3}
-  _hookedStarByTier: []
+  _hookedStarByTier:
+  - {fileID: 6523971753604429955, guid: 6ed33562659906f43a5fac74dd97817c, type: 3}
+  - {fileID: -9080127627095758236, guid: 1ed9ef96f44d6ec41ab32ea453e5e45b, type: 3}
+  - {fileID: 3499860120337182513, guid: 4965a8862c4ce4d40a60096fd3500289, type: 3}
+  - {fileID: 4689709420238625677, guid: d370f3a5a48220c49a5ed66361e037f0, type: 3}
+  - {fileID: 6745685649707080130, guid: b24fa9d38ee1cc341a11e4718047d3bf, type: 3}
   _biteShakeAmount: 10
   _castNear: {fileID: 1694374440}
   _castFar: {fileID: 597559401}
@@ -693,6 +698,7 @@ GameObject:
   - component: {fileID: 283950537}
   - component: {fileID: 283950539}
   - component: {fileID: 283950538}
+  - component: {fileID: 1730079243}
   m_Layer: 5
   m_Name: ReleasePanel
   m_TagString: Untagged
@@ -751,6 +757,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1730079243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283950536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &283950539
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1514,7 +1533,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 501959069}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -4840,6 +4859,7 @@ GameObject:
   - component: {fileID: 1913082103}
   - component: {fileID: 1913082105}
   - component: {fileID: 1913082104}
+  - component: {fileID: 1144206323}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -4896,6 +4916,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1144206323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913082102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &1913082105
 CanvasRenderer:
   m_ObjectHideFlags: 0

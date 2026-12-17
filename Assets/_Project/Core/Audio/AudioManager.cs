@@ -55,6 +55,12 @@ namespace Lutra.Core.Audio
         /// </summary>
         public static float AmbientScale { get; private set; } = 1f;
 
+        /// <summary>
+        /// Volumen del ajuste "Efectos" (0-1). Para motores de audio propios que no pasan por
+        /// Play (Beatmaker): multiplicar el volumen de sus fuentes por este valor.
+        /// </summary>
+        public static float SfxVolume => EnsureInstance() != null ? _instance._sfxVolume : 1f;
+
         // ── Estado ─────────────────────────────────────────────────────
 
         private AudioSource[] _voices;

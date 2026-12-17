@@ -97,7 +97,7 @@ si el perfil no tiene el consentimiento de datos de salud vigente, pasa antes po
 
 `Anxiety=0, Overwhelm=1, Frustration=2, Sadness=3, Nostalgia=4, Calm=5, Energy=6, Joy=7, Tiredness=8`
 
-Las 8 primeras van por valencia; `Tiredness` (Cansancio) se añadió al final porque los valores se guardan como número. Emoción nueva = valor al final + `ToDisplayName` + `EmotionCircumplex` + `EmotionTheme` (en las listas de `ThemeManager` y `ChartsView`) + entrada en las 5 `CultureOverride_*` + `EmotionMinigameMap` + mensajes de `PostMinigameScreen` + color en `DiaryView._getEmotionColor`. Las listas de botones se generan solas.
+Las 8 primeras van por valencia; `Tiredness` (Cansancio) se añadió al final porque los valores se guardan como número. Emoción nueva = valor al final + `ToDisplayName` + `EmotionCircumplex` + `EmotionTheme` (en las listas de `ThemeManager` y `ChartsView`) + entrada en las 5 `CultureOverride_*` + `EmotionMinigameMap` + mensajes de `PostMinigameScreen`. Las listas de botones se generan solas.
 
 Cada emoción tiene un `EmotionTheme` ScriptableObject en `Core/Data/ScriptableObjects/`.
 
@@ -217,6 +217,7 @@ private void _populateContainer(Transform container, List<T> items)
 
 - Los Canvas se pasan solos a **Screen Space - Camera** en ejecución (`CanvasCameraBinder`: `GameManager` para `Main.unity`, `MinigameLoader` para cada minijuego; los minijuegos sin cámara usan la de `Main`). En *Overlay* la UI no pasa por URP y el filtro de daltonismo (`ColorblindFeature`) no le llega. Un minijuego nuevo no necesita configurar nada. Si necesita cámara propia para su mundo, que la pinte en una RenderTexture mostrada en su Canvas (como BreathJump): la UI siempre usa la cámara de `Main`.
 - Los fondos que deben cambiar con la emoción y la cultura llevan `ThemedGraphic` (capa teñible del arte o velo de color). Nunca asignar colores de tema a mano desde una pantalla.
+- **Resoluciones**: los `CanvasScaler` escalan por el ancho (referencia 1080×1920, *Match* = 0), así que en un móvil más alargado solo crece el alto. Cada elemento se ancla al borde al que pertenece: cabecera y botones de arriba → arriba; botones y barras de abajo → abajo; formularios y diálogos → centro (todo el grupo con la misma ancla); listas → estiradas en vertical. Los fondos a pantalla completa (Image *Simple* estirada) llevan `CoverImage`, que recorta el arte en vez de deformarlo. Una cámara de mundo ortográfica conserva el ancho de referencia (ver `BreathJumpCameraRig`).
 
 ### Patrón para Instantiate en UI
 

@@ -69,7 +69,7 @@ Delega en `DiaryController.OpenDiary()` al enfocarse.
 `ShowMainView()` / `ShowEditorView(entry)` / `RefreshEntries(list, emptyMessage, moodFor)` / `SetMonthNavigation(label, canPrev, canNext)` / `ShowDeleteConfirm(entry)` / `HideDeleteConfirm()` / `ClearSearch()` / `GetTitle()` / `GetContent()`.
 - Campos: `_previousMonthButton`, `_nextMonthButton`, `_monthLabel`, `_deleteConfirmPanel`, `_deleteConfirmLabel`, `_deleteConfirmButton`, `_deleteCancelButton`.
 - `_moodSprites` (5): caritas de la lista, de muy mal a muy bien (`Sprites/UI/Diary_screen/very_bad_icon` … `very_good_icon`). `RefreshEntries(list, emptyMessage, moodFor)` recibe el ánimo (1-5) de cada día: `DiaryController` lo toma de `ReportCalculator.DailySeries` (check-in de Día del usuario, el mismo dato que Estadísticas).
-- `_getEmotionColor(mood)` — mapa hardcoded de EmotionType a color; solo para el punto del editor
+- El icono del editor (`_emotionColorDot`) muestra la misma carita del ánimo del día (1-5, `_moodSprites`) que la tarjeta de la lista; sin check-in ese día no se muestra
 
 ### DiaryEntryCard
 `SetupCard(entry, moodIcon)`; muestra título, fecha, preview (80 chars) y la **carita del ánimo de ese día** (`_emotionDot`; oculta si ese día no hubo check-in). La tarjeta **no** es pulsable: botones `_editButton` / `_deleteButton` a la izquierda de la carita → `OnEditClicked` / `OnDeleteClicked`.

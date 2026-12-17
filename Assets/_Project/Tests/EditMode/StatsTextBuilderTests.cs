@@ -105,8 +105,8 @@ namespace Lutra.Tests
 
             var lines = StatsTextBuilder.MotiveLines(data);
             Assert.AreEqual(2, lines.Count);
-            Assert.AreEqual("Trabajo: cuando aparece, tu ánimo suele ser más bajo (2,0 frente a 4,0).", lines[0]);
-            StringAssert.StartsWith("Ocio: cuando aparece, tu ánimo suele ser más alto", lines[1]);
+            Assert.AreEqual("<b>Trabajo:</b> cuando aparece, tu ánimo suele ser más bajo (2,0 frente a 4,0).", lines[0]);
+            StringAssert.StartsWith("<b>Ocio:</b> cuando aparece, tu ánimo suele ser más alto", lines[1]);
         }
 
         [Test]
@@ -120,7 +120,7 @@ namespace Lutra.Tests
             data.Minigames.ByGame.Add(new MinigameStat { Type = MinigameType.FruitNinja, MeanDelta = -0.5f, ValidSessions = 3 });
             var lines = StatsTextBuilder.HelpLines(data);
             Assert.AreEqual(1, lines.Count);
-            Assert.AreEqual("Breath Jump: tu ánimo mejora 1,2 puntos de media (4 partidas).", lines[0]);
+            Assert.AreEqual("<b>Breath Jump:</b> tu ánimo mejora 1,2 puntos de media (4 partidas).", lines[0]);
 
             Assert.IsNull(StatsTextBuilder.Breathing(data));
             data.Minigames.Breathing.Add(new BreathPoint { BreathsPerMinute = 8.5f });
