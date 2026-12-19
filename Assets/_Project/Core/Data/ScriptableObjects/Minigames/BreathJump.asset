@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BreathJump
   m_EditorClassIdentifier: LutraCore::Lutra.Core.Data.ScriptableObjects.MinigameDefinition
   minigameType: 5
-  displayName: Respira y vuela
+  displayName: Lutra Voladora
   description: "Mant\xE9n para inspirar y suelta para saltar. Sigue el ritmo
     4-6 hasta llegar a la meta."
   logo: {fileID: 2482263178283194791, guid: 7e9c4fcc73679214cb106225c369320d, type: 3}

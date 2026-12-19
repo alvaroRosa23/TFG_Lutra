@@ -20,8 +20,6 @@ MonoBehaviour:
   tint: {r: 1, g: 1, b: 1, a: 1}
   weight: 1.6 masas solares
   age: "800M a\xF1os"
-  description: "A Errante la expulsaron de su c\xFAmulo cuando era joven, y desde
-    entonces viaja sola por la galaxia. Con los a\xF1os ha visto nebulosas, c\xFAmulos
-    y rincones que ha hecho que sienta como su casa su propio camino."
+  description: "A Errante la expulsaron de su c\xFAmulo cuando era joven, y desde entonces viaja sola por la galaxia. Con los a\xF1os ha visto nebulosas, c\xFAmulos y rincones que le han hecho sentir que su propio camino es su casa."
   phrase: "Los cambios que no elegimos dan miedo. Tambi\xE9n pueden llevarte a lugares
     y personas que todav\xEDa no imaginas."

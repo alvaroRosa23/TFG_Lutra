@@ -15,7 +15,8 @@ namespace Lutra.Features.SafeZone
         [SerializeField] private TextMeshProUGUI _priceLabel;
         [SerializeField] private Button          _buyButton;
 
-        public void Setup(SafeZoneItem item, Action<SafeZoneItem> onBuy)
+        /// <param name="locked">Objeto de racha aún no alcanzada: se ve, pero el botón no se puede pulsar.</param>
+        public void Setup(SafeZoneItem item, Action<SafeZoneItem> onBuy, bool locked = false)
         {
             if (_nameLabel != null)
                 _nameLabel.text = item.displayName;
@@ -38,6 +39,11 @@ namespace Lutra.Features.SafeZone
                 _buyButton.onClick.RemoveAllListeners();
                 SafeZoneItem captured = item;
                 _buyButton.onClick.AddListener(() => onBuy?.Invoke(captured));
+                _buyButton.interactable = !locked;
+
+                var buyLabel = _buyButton.GetComponentInChildren<TextMeshProUGUI>();
+                if (buyLabel != null)
+                    buyLabel.text = locked ? "Bloqueado" : "Comprar";
             }
         }
 

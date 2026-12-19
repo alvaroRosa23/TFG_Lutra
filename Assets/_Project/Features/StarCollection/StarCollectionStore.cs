@@ -26,7 +26,10 @@ namespace Lutra.Features.StarCollection
     /// La usan el minijuego (registrar capturas), el libro de colección y el telescopio de SafeZone.
     ///
     /// Las capturas se actualizan en memoria al instante y se guardan en segundo plano, en orden
-    /// (cada guardado espera al anterior). Al completar la colección se regala el telescopio.
+    /// (cada guardado espera al anterior). Al completar la colección se avisa en el centro de
+    /// notificaciones y se activa el telescopio de la Zona Segura (el que está dibujado en el fondo).
+    /// El aviso se da una sola vez: queda marcado con el ítem oculto <c>telescopeItemId</c> en el
+    /// inventario (SQLite + Firestore), que no tiene SafeZoneItem y por eso no se ve en la habitación.
     /// </summary>
     public class StarCollectionStore
     {
@@ -111,8 +114,8 @@ namespace Lutra.Features.StarCollection
         }
 
         /// <summary>
-        /// Si la colección está completa y el telescopio aún no está en el inventario, lo añade
-        /// y emite la recompensa. Devuelve true si lo ha regalado ahora.
+        /// Si la colección está completa y aún no se ha avisado, marca el aviso (ítem oculto en el
+        /// inventario) y lo manda al centro de notificaciones. Devuelve true si ha avisado ahora.
         /// </summary>
         public async Task<bool> GrantRewardIfCompleteAsync()
         {
@@ -125,16 +128,14 @@ namespace Lutra.Features.StarCollection
             if (await Repo.IsItemUnlocked(profile.Id, itemId)) return false;
 
             await Repo.UnlockItem(profile.Id, itemId);
-            EventBus.EmitRewardEarned(itemId, RewardType.RoomDecoration);
             EventBus.EmitRewardGranted(new RewardGrant
             {
                 Source = RewardSource.StarCollection,
-                ItemId = itemId,
-                Title  = "¡Colección de estrellas completa!",
-                Body   = "Has desbloqueado el telescopio para tu Zona Segura"
+                Title  = "¡Has registrado todas las estrellas!",
+                Body   = "Mira por el telescopio de tu Zona Segura: la constelación Lutra te espera"
             });
 
-            Debug.Log("[StarCollectionStore] Colección completa: telescopio añadido al inventario");
+            Debug.Log("[StarCollectionStore] Colección completa: aviso enviado y telescopio activado");
             return true;
         }
 

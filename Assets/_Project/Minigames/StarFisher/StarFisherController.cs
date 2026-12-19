@@ -86,6 +86,16 @@ namespace Lutra.Minigames
             _hasDependencies = _view != null && _rod != null && _input != null;
             if (!_hasDependencies)
                 Debug.LogError("[StarFisherController] Falta asignar View, Rod o Input");
+
+            // En el libro, al tocar una estrella descubierta se ve la misma tarjeta que al pescarla
+            if (_book != null && _view != null)
+                _book.DetailOverride = data => _view.ShowCollectionCard(new StarRevealData
+                {
+                    Star        = data.Star,
+                    RarityColor = data.RarityColor,
+                    IsNew       = false,
+                    TimesCaught = data.TimesCaught
+                });
         }
 
         private void OnEnable()
@@ -448,7 +458,7 @@ namespace Lutra.Minigames
             if (_record.IsNew) AudioManager.Play(SoundId.StarNewDiscovery);
 
             if (_record.CompletedCollection)
-                _view.ShowMessage("¡Colección completa! Has conseguido el telescopio para tu zona segura");
+                _view.ShowMessage("¡Has registrado todas las estrellas! Mira por el telescopio de tu Zona Segura");
         }
 
         /// <summary>
@@ -559,7 +569,11 @@ namespace Lutra.Minigames
             if (!_isPlaying || _phase != StarFisherPhase.Ready || _book == null) return;
 
             PauseGame();
-            _book.Open(_usingPlaceholders ? null : _collection, ResumeGame);
+            _book.Open(_usingPlaceholders ? null : _collection, () =>
+            {
+                _view.HideCollectionCard();
+                ResumeGame();
+            });
         }
 
         private void _onExitRequested()

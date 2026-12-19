@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.UI.Theme;
 
 namespace Lutra.Features.Who5
 {
@@ -31,7 +32,6 @@ namespace Lutra.Features.Who5
         [Tooltip("6 botones en el orden de Who5Questionnaire.Options (de \"Todo el tiempo\" a \"Nunca\").")]
         [SerializeField] private Button[]          _optionButtons;
         [SerializeField] private TextMeshProUGUI[] _optionLabels;
-        [SerializeField] private Color           _optionSelectedColor = new Color(0.40f, 0.60f, 1.00f, 1f);
         [SerializeField] private Color           _optionNormalColor   = Color.white;
         [SerializeField] private Button          _previousButton;
         [SerializeField] private Button          _nextButton;
@@ -122,8 +122,7 @@ namespace Lutra.Features.Who5
                 for (int i = 0; i < _optionButtons.Length; i++)
                 {
                     var image = _optionButtons[i] != null ? _optionButtons[i].image : null;
-                    if (image != null)
-                        image.color = selectedOption == i ? _optionSelectedColor : _optionNormalColor;
+                    SelectionStyle.ApplyFill(image, selectedOption == i, _optionNormalColor);
                 }
 
             if (_nextButton != null) _nextButton.interactable = selectedOption.HasValue;

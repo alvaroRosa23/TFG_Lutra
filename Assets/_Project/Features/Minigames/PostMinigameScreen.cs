@@ -12,6 +12,7 @@ using Lutra.Features.Charts;
 using Lutra.Minigames;
 using Lutra.UI.Components;
 using Lutra.UI.Screens;
+using Lutra.UI.Theme;
 
 namespace Lutra.Features.Minigames
 {
@@ -41,14 +42,11 @@ namespace Lutra.Features.Minigames
         [Header("Ánimo post-sesión (5 caritas: índice 0 = muy mal … 4 = muy bien)")]
         [SerializeField] private Button[] _moodButtons;
         [SerializeField] private Image[]  _moodButtonImages;
-        [SerializeField] private Color    _moodSelectedColor = new Color(1f, 0.85f, 0.4f, 1f);
-        [SerializeField] private Color    _moodNormalColor   = Color.white;
 
         [Header("Emoción post-sesión (mismo índice)")]
         [SerializeField] private Button[]      _emotionButtons;
         [SerializeField] private EmotionType[] _emotionTypes;
-        [SerializeField] private Color         _emotionSelectedColor   = new Color(1f, 0.85f, 0.4f, 1f);
-        [SerializeField] private Color         _emotionUnselectedColor = Color.white;
+        [SerializeField] private Color         _emotionUnselectedColor = Color.white;  // elegida: SelectionStyle.Fill
 
         [Header("Navegación")]
         [SerializeField] private Button _playAgainButton;
@@ -295,9 +293,8 @@ namespace Lutra.Features.Minigames
 
             for (int i = 0; i < _moodButtonImages.Length; i++)
             {
-                if (_moodButtonImages[i] == null) continue;
                 bool selected = _selectedMood.HasValue && _selectedMood.Value == i + 1;
-                _moodButtonImages[i].color = selected ? _moodSelectedColor : _moodNormalColor;
+                SelectionStyle.ApplyIcon(_moodButtonImages[i], selected, _selectedMood.HasValue);
             }
         }
 
@@ -363,7 +360,7 @@ namespace Lutra.Features.Minigames
                 if (button == null || button.image == null) continue;
 
                 bool selected = _selectedEmotion.HasValue && _selectedEmotion.Value == _emotionTypes[i];
-                button.image.color = selected ? _emotionSelectedColor : _emotionUnselectedColor;
+                SelectionStyle.ApplyFill(button.image, selected, _emotionUnselectedColor);
             }
         }
 

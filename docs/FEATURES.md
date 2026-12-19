@@ -85,7 +85,8 @@ ScriptableObject con 10 prompts de escritura.
 Habitación 2D decorable con tienda, inventario y sistema de colocación.
 
 **SafeZoneRoom** (en `Panel_Room`, 2026-10-17) — habitación panorámica deslizable.
-- Jerarquía: `Panel_Room` (ScrollRect horizontal *Clamped* + SafeZoneRoom) → `Viewport` (RectMask2D) → `RoomContent` (3240×1920, tamaño del arte) → `Background_1..3` + `PlacementPoint0..N`
+- Jerarquía: `Panel_Room` (ScrollRect horizontal *Clamped* + SafeZoneRoom) → `Viewport` (RectMask2D) → `RoomContent` (3240×1920, tamaño del arte) → `Background_1..3` + `Telescope` (zona táctil, ver `STARFISHER.md` §9) + `PlacementPoint0..N`
+- Los `PlacementPoint` se pueden agrupar en un hijo `PlacementPoints` de `RoomContent` (después de `Telescope`, para que los objetos queden por encima): **RectTransform estirado** (anclas 0–1, márgenes 0, pivote 0,5/0,5, escala 1) y sin `Image`. Nada depende del padre directo: `SafeZoneView` los tiene en `_placementPoints` y `SafeZoneRoom` trabaja en coordenadas de mundo. Al moverlos, comprobar que su posición no cambia; su `placementIndex` no se toca
 - `RoomContent` se escala al alto del viewport (`LateUpdate`, también en el editor): el arte no se deforma y los puntos, en píxeles del arte, se quedan sobre el mismo sitio del dibujo. Trozos en X: −1620..−540, −540..540, 540..1620
 - Fondo día/noche: sprites de `Assets/Sprites/Refugio_seguro/Dia|Noche`, noche de `_nightStartHour` (20) a `_nightEndHour` (7); se revisa al activar, al recuperar el foco y cada 30 s
 - `CenterView()` (trozo central al abrir), `SetDragPointer` / `ClearDragPointer` (auto-scroll al arrastrar cerca de los bordes), `IsVisible` / `Reveal` (desliza hasta un punto)
@@ -200,6 +201,7 @@ Búsqueda y recomendaciones (el filtro por etiquetas se quitó en dic. 2026).
 - `OpenMinigames()` — suscribe eventos de la vista, carga definiciones, calcula recomendadas por emoción actual
 - `_onSearchChanged(string)` — filtra por nombre las dos secciones (`_applySearch`)
 - `_getRecordText(MinigameType)` — `DataRepository.GetBestRelaxationScore` → "Mejor puntuación: N" (0-100) o "Sin récord"; se consulta cada vez que se abre el panel de detalle
+- `_availableFirst(list)` — en "Todos", búsqueda y recomendados van primero los minijuegos programados (`isAvailable`) y después los bloqueados, manteniendo el orden original dentro de cada grupo
 
 ### MinigamesView
 UI del selector; campos serializados:
@@ -208,11 +210,14 @@ UI del selector; campos serializados:
 - **Todos**: `_allMinigamesContainer`
 - **Panel detalle**: `_detailPanel`, `_detailTitle`, `_detailPreviewImage`, `_detailDescription`, `_detailTime`, `_detailRecord`, `_detailTagsContainer`, `_detailPlayButton`, `_detailCloseButton`
 - **Prefabs**: `_minigameCardPrefab`, `_tagPrefab`
+- Tiempo del panel de detalle: "Tiempo Estimado: 3m"; etiquetas con `MinigameTag.ToDisplayName()` (con tildes)
+- `PanelDetail` en `Main.unity`: anclado al centro, alto según el contenido (`ContentSizeFitter` vertical, sin hueco bajo "Cerrar"); `RowStats` es un `VerticalLayoutGroup` con tiempo y récord en dos líneas (890×50, centradas) ; la descripción y las etiquetas también van centradas (`ContainerTags`, *Child Alignment* Middle Center)
 - El código **no** toca el `RectTransform` del Scroll View (el antiguo filtro le ponía `offsetMax = (0, -160)` al abrir la pantalla y lo desplazaba a la derecha, encima de la barra de búsqueda)
 - `_clearContainer` y `_populateContainer` siguen el patrón de layout obligatorio (ver CLAUDE.md)
 
 ### MinigameCard
-Card individual; campos: `_logoImage`, `_nameLabel`, `_timeNumberLabel`, `_timeUnitLabel`, `_tagsContainer`, `_tagPrefab`, `_cardButton`; método `Setup(MinigameDefinition, Action onClicked)`.
+Card individual; campos: `_logoImage`, `_nameLabel`, `_timeNumberLabel`, `_timeUnitLabel`, `_tagsContainer`, `_tagPrefab`, `_cardButton`, `_lockedSprite`; método `Setup(MinigameDefinition, Action onClicked)`.
+Si `definition.isAvailable` es `false` (sin programar), el logo es `_lockedSprite` (`Sprites/Minigames/bloqueado.png`, asignado en `MinigameCardPrefab`) y el botón no es interactivo: no se abre el panel de detalle.
 Imágenes: `MinigameDefinition.logo` = icono de la tarjeta (`logo_*.png`, 195×195) y `previewImage` = foto de presentación del panel de detalle (`caratula_*.png`, 950×483). Asignadas en BeatMaker, BreathJump, FruitNinja y StarFisher.
 
 ### PostMinigameScreen
@@ -221,6 +226,8 @@ Pantalla post-minijuego; `AppState.MinigameActive`.
 - Campos: `_titleLabel`, `_scoreLabel` ("Puntuación: N", 0-100), `_recordLabel`, `_newRecordBadge` (GameObject), `_durationLabel` (`ChartsCalculator.FormatDuration`), `_coinsLabel`, `_messageLabel` (mensaje según `EmotionBefore`)
 - Botones de emoción (`_emotionButtons` + `_emotionTypes`, mismo índice) → guarda `EmotionAfter` con `DataRepository.UpdateMinigameSession` y resalta el seleccionado
 - `_playAgainButton` → `TransitionTo(Minigames)` + `MinigameLoader.LoadMinigame` (con la emoción elegida o la previa); `_backButton` → `TransitionTo(Minigames)`
+- "Jugar otra vez" y "Volver" son más grandes que las píldoras de emoción para distinguirse: `ButtonRow` con `LayoutElement` de 254 de alto (botones ≈ 150) y texto con *auto size* 28–46 y margen lateral de 24, para que "Jugar otra vez" no se salga
+- La emoción y la carita elegidas se marcan con `SelectionStyle` (ver `SYSTEMS.md` → UI/Theme)
 - `_ensureButtonForEveryEmotion`: si una emoción del enum no tiene botón en la escena (Cansancio), lo crea copiando el último botón; `EmotionGrid` (3 columnas) tiene celdas del tamaño exacto de la píldora (322×93): nunca espaciado negativo, o la zona pulsable invade la fila de abajo
 - Caritas (`_moodButtons` + `_moodButtonImages`, índice 0 = muy mal … 4 = muy bien) → guarda `MoodAfter` (1-5) con `UpdateMinigameSession`. Los botones de emoción se mantienen. `MoodBefore` no se pregunta: lo rellena `MinigameLoader` con `GetLatestMood` (`docs/METRICS.md` §2.2 y §4.6)
 

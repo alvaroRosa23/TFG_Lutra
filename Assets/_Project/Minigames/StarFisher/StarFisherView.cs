@@ -122,6 +122,11 @@ namespace Lutra.Minigames
         private float _flashFadeSeconds;
         private float _flashFadeLeft;
 
+        // Tarjeta abierta desde el libro de colección (el botón de soltar pasa a "Cerrar")
+        private bool   _cardFromBook;
+        private int    _revealSiblingIndex = -1;
+        private string _releaseLabelText;
+
         private Color _vignetteColor;
         private float _vignetteBase;
         private float _vignettePulse;
@@ -130,7 +135,7 @@ namespace Lutra.Minigames
 
         private void Awake()
         {
-            if (_releaseButton != null)     _releaseButton.onClick.AddListener(() => OnReleaseClicked?.Invoke());
+            if (_releaseButton != null)     _releaseButton.onClick.AddListener(_onReleaseButton);
             if (_bookButton != null)        _bookButton.onClick.AddListener(() => OnBookRequested?.Invoke());
             if (_exitButton != null)        _exitButton.onClick.AddListener(() => OnExitRequested?.Invoke());
             if (_exitConfirmButton != null) _exitConfirmButton.onClick.AddListener(() => OnExitConfirmed?.Invoke());
@@ -385,7 +390,48 @@ namespace Lutra.Minigames
 
         public void HideReveal()
         {
+            if (_cardFromBook) HideCollectionCard();
             if (_revealPanel != null) _revealPanel.SetActive(false);
+        }
+
+        /// <summary>
+        /// La misma tarjeta que al pescar la estrella, abierta desde el libro de colección: por
+        /// encima del libro, sin "¡Nueva estrella!" y con "Cerrar" en lugar de "Soltar".
+        /// </summary>
+        public void ShowCollectionCard(StarRevealData data)
+        {
+            if (_revealPanel == null) return;
+
+            data.IsNew = false;
+            ShowReveal(data);
+            _cardFromBook = true;
+
+            var panel = _revealPanel.transform;
+            _revealSiblingIndex = panel.GetSiblingIndex();
+            panel.SetAsLastSibling();
+
+            var label = _releaseButton != null ? _releaseButton.GetComponentInChildren<TextMeshProUGUI>(true) : null;
+            if (label != null)
+            {
+                _releaseLabelText ??= label.text;
+                label.text = "Cerrar";
+            }
+        }
+
+        public void HideCollectionCard()
+        {
+            if (!_cardFromBook) return;
+            _cardFromBook = false;
+
+            if (_revealPanel != null)
+            {
+                if (_revealSiblingIndex >= 0) _revealPanel.transform.SetSiblingIndex(_revealSiblingIndex);
+                _revealPanel.SetActive(false);
+            }
+            _revealSiblingIndex = -1;
+
+            var label = _releaseButton != null ? _releaseButton.GetComponentInChildren<TextMeshProUGUI>(true) : null;
+            if (label != null && _releaseLabelText != null) label.text = _releaseLabelText;
         }
 
         /// <summary>
@@ -442,6 +488,12 @@ namespace Lutra.Minigames
         }
 
         // ── Helpers privados ───────────────────────────────────────────
+
+        private void _onReleaseButton()
+        {
+            if (_cardFromBook) HideCollectionCard();
+            else OnReleaseClicked?.Invoke();
+        }
 
         // Se avisa al empezar a subir (no al terminar) para que el destello se mezcle con la subida
         private void _onReleaseDragLaunched() => OnStarReleased?.Invoke();

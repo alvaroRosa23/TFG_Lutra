@@ -1,4 +1,4 @@
-# StarFisher — Pescador de Estrellas
+# StarFisher — Universo Lutra (Pescador de Estrellas)
 
 > Estado: **escena montada y jugable con arte provisional**. Pendientes: arte, audio y los paneles de SafeZone (libro de la colección y cielo del telescopio, con el rediseño de la Zona Segura).
 > Emociones objetivo: tristeza, soledad. `MinigameType.StarFisher`.
@@ -144,23 +144,50 @@ más la especial de racha (nº 31).
 
 ## 8. Colección — el librito
 
-- Accesible desde: **botón en el propio minijuego** (solo entre lanzamientos; pausa la partida) y
-  **libro fijo en la habitación de SafeZone** (un botón de la habitación, no un ítem del inventario).
-- Lista de las estrellas ordenada por rareza con **filtro** (Todas + una por rareza) y contador
-  ("12/30 descubiertas", solo cuentan las 30 normales).
-- No descubiertas: `???` con la silueta oscura. La de racha muestra *"Se desbloquea en el 5º día de racha"*.
-- Al tocar una estrella descubierta: nombre, peso, edad, rareza, descripción, frase y **veces pescada**.
+- Accesible desde el **botón del libro** del propio minijuego (dibujo `Libros`, arriba a la derecha,
+  debajo de "Lanzamiento N de 5" para no taparlo; solo entre lanzamientos; pausa la partida). En SafeZone hay sitio para un libro fijo
+  (`SafeZoneView._starBookButton`), aún sin montar.
+- Arriba, el título **"Colección de estrellas"** y el total ("12/30 descubiertas").
+- **Salen siempre las 31 estrellas**, descubiertas o no: una sección por rareza (Común → Legendaria),
+  cada una con su contador ("COMÚN 3/12"); la lista sigue hacia abajo con scroll. Solo cuentan las 30
+  normales. La estrella de racha tiene su propia
+  sección al final ("ESTRELLA DE RACHA · 5 días seguidos") y no cuenta.
+- Los textos se aclaran u oscurecen solos según la página (el libro de StarFisher usa la caja oscura del
+  diálogo de salida, así que van en claro): el color de cada rareza del título de sección se aclara
+  sobre página oscura y se oscurece sobre página clara (`StarCollectionBookView._readable`). El menú
+  de montaje elige el color del texto por la luminosidad de la página.
+- Secciones: `StarBookSection` (`Rarity`, `Color`, `Discovered`, `Total`, `Entries` y, opcionales,
+  `Title`/`Hint` para cambiar el título y el contador, como en la de racha). Se pintan copiando
+  `_sectionTemplate` (hijos `Header` y `Grid`); cada casilla copia `EntryTemplate`.
+- Las estrellas aún no tienen arte (`sprite` vacío): la "foto" es la estrella generada teñida, igual que
+  en la tarjeta de captura.
+- Casillas en cuadrícula de 3: **descubierta** = imagen de la estrella (la misma que en la tarjeta de
+  captura) + nombre + franja del color de la rareza; **sin descubrir** = candado
+  (`Sprites/Minigames/bloqueado`) + "Sin descubrir", atenuada y sin poder abrirse.
+- Al tocar una descubierta se abre **la misma tarjeta que al pescarla** (`StarFisherView.ShowCollectionCard`:
+  por encima del libro, sin "¡Nueva estrella!" y con "Cerrar" en vez de "Soltar"), con las veces pescada.
+- Sin `DetailOverride` (fuera de StarFisher) el libro usa su propia ficha (`_detailPanel`).
 
-## 9. Telescopio (SafeZone)
+## 9. Telescopio y constelación Lutra (SafeZone)
 
-- Se consigue al **completar las 30 estrellas normales** (la de racha no cuenta) y se añade al
-  **inventario** (SQLite + Firestore). Si por lo que sea no se entregó al pescar, SafeZone lo
-  entrega al abrirse.
-- Es un `SafeZoneItem` con `isRewardOnly` (no sale en la tienda ni se puede vender) e
-  `interaction = StarSky`.
-- Se coloca como cualquier mueble. Al tocarlo colocado, el menú contextual muestra un botón extra
-  **"Mirar las estrellas"** (además de Guardar), que abre la **pantalla de cielo**: las estrellas
-  descubiertas aparecen y desaparecen cada una a su ritmo y en sitios aleatorios.
+- El telescopio **está dibujado en el fondo** de la habitación (día y noche). Encima hay una zona
+  táctil transparente, `TelescopeHotspot` (hijo de `RoomContent`, se mueve con el arte).
+- Hasta completar las **30 estrellas normales** (la de racha no cuenta) no responde (el arrastre pasa a
+  la habitación). Completa la colección, late un destello (`star`) sobre la lente y al tocarlo se abre
+  el cielo (`StarSkyView`, a pantalla completa: `_fitToScreen` lo recoloca sobre el Canvas raíz al
+  abrirse, cuelgue de donde cuelgue) con la **constelación Lutra**: la cara de la nutria de frente, con una
+  estrella por punto (las 30 normales; la de racha no entra). Cada parte tiene la rareza que le da su
+  color: contorno de la cabeza = 12 comunes (blanco), orejas y bigotes = 8 poco comunes (verde),
+  hocico y boca = 5 raras (azul), nariz = 3 épicas (morado), ojos = 2 legendarias (dorado). Las
+  estrellas sin arte propio y las líneas toman el color de su rareza (`_rarityTint`, `_lineRarityTint`).
+  Aparecen siguiendo las líneas, los ojos al final, y sale el título. La forma está en
+  `LutraConstellation` (puntos sacados del dibujo de la cara y líneas; se cambia ahí).
+- **Aviso** al completar la colección, una sola vez: notificación *"¡Has registrado todas las
+  estrellas!"* en el centro de notificaciones (`RewardSource.StarCollection`) y mensaje en la partida.
+  Queda marcado con el ítem oculto `telescope` en el inventario (SQLite + Firestore; no tiene
+  `SafeZoneItem`, así que no se ve). Si al pescar falló el guardado, SafeZone avisa al abrirse.
+- El sistema de ítems con `interaction = StarSky` ("Mirar las estrellas" en el menú de un objeto
+  colocado) sigue disponible, pero ya no hay ningún objeto telescopio en la tienda ni en el inventario.
 
 ## 10. Persistencia (todo en Firestore)
 
@@ -205,7 +232,10 @@ más la especial de racha (nº 31).
 | `Minigames/StarFisher/Editor/StarFisherCatalogCreator.cs` | Menú *Lutra > StarFisher > Crear catálogo de ejemplo* |
 | `Features/StarCollection/StarCollectionStore.cs` | Colección en memoria + guardado (SQLite, Firestore, telescopio) |
 | `Features/StarCollection/StarCollectionBookController.cs` / `StarCollectionBookView.cs` / `StarBookEntryView.cs` | Libro de colección |
-| `Features/StarCollection/StarSkyView.cs` | Cielo del telescopio |
+| `Features/StarCollection/StarSkyView.cs` | Cielo del telescopio y animación de la constelación |
+| `Features/StarCollection/LutraConstellation.cs` | Forma de la constelación Lutra (puntos, líneas y reparto de estrellas) |
+| `Features/SafeZone/TelescopeHotspot.cs` | Zona táctil del telescopio dibujado en el fondo |
+| `Features/StarCollection/Editor/StarCollectionUiBuilder.cs` | Menús *Lutra > StarFisher > Montar libro de colección* y *Lutra > Zona Segura > Montar telescopio y constelación* |
 | `Features/StarCollection/StarSpriteFactory.cs` | Sprites generados (estrella, brillo, viñeta) |
 | `Core/Data/Models/StarRarity.cs`, `StarCollectionEntry.cs` | Enum de rareza y tabla SQLite |
 | `Core/Data/ScriptableObjects/StarDefinition.cs`, `StarCatalog.cs` | Datos de las estrellas |
@@ -220,7 +250,7 @@ botón "Usar", telescopio, sincronización de colocaciones).
 
 ## 13. Pendiente
 
-1. ~~Montar la escena~~ (hecho). **Paneles de SafeZone** (libro de la colección y cielo del telescopio; apartado 14): se montarán con el rediseño de la Zona Segura.
+1. ~~Montar la escena~~ (hecho). ~~Libro de la colección y cielo del telescopio~~ (hechos el 2026-12-19, apartado 14; pendientes de probar en Unity). El libro fijo en SafeZone (`_starBookButton`) no se ha montado.
 2. **Arte** (capas, 3 poses, 30 + 1 estrellas) y **textos** de cada estrella (nombre, peso, edad, historia, frase).
 3. **Audio**.
 4. Colores definitivos de cada rareza (`StarCatalog.rarityColors`).
@@ -281,7 +311,9 @@ partir de `_hintMaxWidth`; sin texto se oculta),
 de la rareza ya lo dan el propio sprite y el borde de la pantalla. Ajustar
 `_restAngle` y `_chargeBackAngle` (signo según hacia dónde mire la caña).
 
-**6. Libro (prefab reutilizable)**: crear un prefab `StarCollectionBook`:
+**6. Libro**: con StarFisher.unity abierta, menú **Lutra > StarFisher > Montar libro de colección**
+(crea el botón del libro y el panel con el estilo del diálogo de salida, y asigna las referencias;
+guardar la escena). Montaje manual equivalente (prefab `StarCollectionBook`):
 - Raíz (siempre activa, a pantalla completa) con `StarCollectionBookController` (`_catalog`,
   `_view`) y `StarCollectionBookView`.
 - Hijo `Panel` (= `_root` de la vista, **desactivado**): fondo, `CloseButton`, `CounterLabel`, fila de
@@ -297,7 +329,15 @@ de la rareza ya lo dan el propio sprite y el borde de la pantalla. Ajustar
 `_minigameDefinitions` → `Core/Data/ScriptableObjects/Minigames/StarFisher.asset` (ajustar
 `estimatedTimeSeconds` y el nombre visible).
 
-**8. SafeZone (escena Main)**:
+**8. SafeZone (escena Main)**: con Main.unity abierta, menú **Lutra > Zona Segura > Montar telescopio y
+constelación** (zona táctil `Telescope` dentro de `RoomContent`, justo después del último `Background_`,
+centro (793, −220), 430×750, con el destello `Sparkle`; y panel `StarSky` dentro de `SafeZoneScreen`, con
+su propio Canvas (orden 50) por encima de la barra inferior: fondo de Universo Lutra + `CoverImage`,
+velo, `SkyArea`, título, subtítulo y "Volver"; guardar la escena). Es reejecutable. Si se cambia el arte
+del fondo, recolocar `Telescope`. **No** poner `StarSky` dentro del objeto `SafeZoneController` (mide
+100×100): las versiones anteriores del menú lo hacían; `_fitToScreen` lo corrige en ejecución, pero
+mejor volver a lanzar el menú.
+Montaje manual anterior (telescopio como objeto):
 - Añadir `Telescope.asset` al array `_allItems` de `SafeZoneController` (y darle `previewSprite` y `prefab`).
 - En la habitación, un `Button` con el dibujo del libro → `SafeZoneView._starBookButton`.
 - En `Panel_ItemContextMenu`, un botón nuevo "Mirar las estrellas" → `_useItemButton` (+ su TMP en

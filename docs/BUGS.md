@@ -46,6 +46,21 @@ Todo editado sin abrir Unity (escenas y prefabs como YAML): **pendiente de compr
 
 - **El check-in de "Hoy" desde el menú no cambiaba la gráfica.** Al editarlo, `EmotionCheckController` buscaba el registro con `GetTodayEmotion`, que devuelve el más reciente del día **de cualquier tipo**: si después del check-in del día había un registro "del momento", se editaba ese y el del día (el único que usan las estadísticas) no cambiaba. Ahora usa `DataRepository.GetTodayDayCheck()` (solo `IsMorningCheck`); `StreakManager.HasCheckedInToday` también, para que un registro del momento no cuente como check-in del día. Los registros del momento que se editaron así antes del arreglo no se pueden recuperar.
 
+## Resuelto — Pruebas de uso (2026-12-19)
+
+Escenas y prefabs editados como YAML o con los menús de montaje: **pendiente de comprobar en Unity**.
+
+- **Tres colores distintos para "elegido"** (check-in, post-minijuego, WHO-5, exportación): cada vista tenía su `_selectedColor`. Ahora todas usan `SelectionStyle` (ver `SYSTEMS.md`); las caritas no se tiñen, la elegida crece y las demás se atenúan.
+- **Minijuegos sin programar se podían abrir**: ahora su tarjeta muestra el candado (`bloqueado.png`), no abre el detalle y va después de los jugables (`MinigameDefinition.isAvailable`).
+- **Panel de detalle del minijuego**: hueco vacío bajo "Cerrar" (alto fijo) → alto según contenido; "Tiempo Estimado: 3m"; tiempo y récord en dos líneas con margen (antes pegados al borde).
+- **Post-minijuego: "Jugar otra vez" y "Volver" iguales a las emociones y luego achatados con el texto saliéndose**: botones más altos (fila de 254) y texto con *auto size* 28–46 y margen.
+- **Tienda: los objetos de racha parecían comprables**: el botón ya dice "Bloqueado" y no responde hasta alcanzar la racha (`ShopItemView.Setup(..., locked)`).
+- **Etiquetas de minijuegos sin tildes** (Energia, Respiracion, Logica, Contemplacion): se muestran con `MinigameTag.ToDisplayName()`. `MinigameType.ToDisplayName()` usa ahora los mismos nombres que las tarjetas (tests de `WeeklySummaryBuilder` y `StatsTextBuilder` actualizados, sin ejecutar).
+- **Faltas de ortografía** en textos de la escena (¡Nuevo récord!, Récord, Día, ¿Cómo te sientes?, Título, ¿Vender este objeto?…), nombres de objetos (Tamagotchi) y descripciones y frases de varias estrellas. Sin cambiar: "Índica".
+- **Libro de estrellas sin nombres ni título**: copiaba el color de texto oscuro de la ficha sobre una página oscura. Textos en claro y colores de rareza aclarados; el menú elige el color según la página.
+- **Botón del libro encima de "Lanzamiento 1 de 5"**: bajado a (−130, −290) desde la esquina superior derecha.
+- **Cielo del telescopio aplastado** (sin fondo, "Volver" en mitad de la pantalla, constelación sobre la habitación): el menú lo había creado dentro de `SafeZoneController` (100×100). Ahora se monta en `SafeZoneScreen` y `StarSkyView._fitToScreen` lo pone a pantalla completa al abrirse.
+
 ## Pendiente — Hitos de racha no entregan la decoración
 
 `StreakManager._checkMilestoneRewards` emite `EventBus.EmitRewardEarned("streak_reward_{7|14|30}d", RoomDecoration)`, pero **ningún sistema se suscribe a `OnRewardEarned`** y no existen ítems con esos ids. El usuario recibe las monedas del hito (20/50/100) pero nunca la decoración. Opciones: crear los `SafeZoneItem` y desbloquearlos con `DataRepository.UnlockItem` en el propio `StreakManager` (y añadir el ítem a su `RewardGrant`), o quitar la emisión. Mientras tanto, la notificación del hito solo menciona las monedas.

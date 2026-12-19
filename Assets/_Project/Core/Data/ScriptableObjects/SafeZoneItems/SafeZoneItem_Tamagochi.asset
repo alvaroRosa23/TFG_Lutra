@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SafeZoneItem_Tamagochi
   m_EditorClassIdentifier: LutraCore::Lutra.Features.SafeZone.SafeZoneItem
   itemId: tamagochi
-  displayName: Tamagochi
+  displayName: Tamagotchi
   previewSprite: {fileID: 7011804751953431432, guid: 6831b6fcd5b472b4cbeb7523665efbe8, type: 3}
   prefab: {fileID: 0}
   coinCost: 60

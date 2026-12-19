@@ -35,6 +35,8 @@ namespace Lutra.Features.SafeZone
         [SerializeField] private TextMeshProUGUI     _coinsLabel;
         [Tooltip("Libro fijo de la habitación: abre la colección de estrellas")]
         [SerializeField] private Button              _starBookButton;
+        [Tooltip("Telescopio dibujado en el fondo: activo cuando la colección de estrellas está completa")]
+        [SerializeField] private TelescopeHotspot    _telescope;
 
         // ── Inventario (barra inferior de items sin colocar) ───────────
 
@@ -132,6 +134,8 @@ namespace Lutra.Features.SafeZone
         public Action               OnStarBookRequested;
         /// <summary>El usuario pulsa "Usar" en el menú de un ítem colocado con interacción.</summary>
         public Action               OnUseItemRequested;
+        /// <summary>El usuario toca el telescopio del fondo (solo si está activo).</summary>
+        public Action               OnTelescopeRequested;
 
         // ── Estado interno ─────────────────────────────────────────────
 
@@ -165,6 +169,7 @@ namespace Lutra.Features.SafeZone
             _cancelSellButton?.onClick.AddListener(() => OnSellCancelled?.Invoke());
             _starBookButton?.onClick.AddListener(() => OnStarBookRequested?.Invoke());
             _useItemButton?.onClick.AddListener(() => OnUseItemRequested?.Invoke());
+            if (_telescope != null) _telescope.OnTapped += _onTelescopeTapped;
 
             _shopTabDecorationButton?.onClick.AddListener(_onShopDecorationTabClicked);
             _shopTabAccessoryButton?.onClick.AddListener(_onShopAccessoryTabClicked);
@@ -201,6 +206,7 @@ namespace Lutra.Features.SafeZone
             _cancelSellButton?.onClick.RemoveAllListeners();
             _starBookButton?.onClick.RemoveAllListeners();
             _useItemButton?.onClick.RemoveAllListeners();
+            if (_telescope != null) _telescope.OnTapped -= _onTelescopeTapped;
             _shopTabDecorationButton?.onClick.RemoveAllListeners();
             _shopTabAccessoryButton?.onClick.RemoveAllListeners();
             _popupBackdrop?.onClick.RemoveAllListeners();
@@ -309,7 +315,7 @@ namespace Lutra.Features.SafeZone
         }
 
         /// <summary>Actualiza la tienda con los ítems disponibles para comprar.</summary>
-        public void RefreshShop(SafeZoneItem[] items, List<string> ownedIds, int coins)
+        public void RefreshShop(SafeZoneItem[] items, List<string> ownedIds, int coins, int currentStreak)
         {
             _shopItems.Clear();
             _clearContainer(_shopContainer);
@@ -328,7 +334,8 @@ namespace Lutra.Features.SafeZone
                 if (view != null)
                 {
                     SafeZoneItem captured = item;
-                    view.Setup(item, i => OnBuyRequested?.Invoke(i));
+                    view.Setup(item, i => OnBuyRequested?.Invoke(i),
+                               locked: item.requiredStreakDays > currentStreak);
                 }
                 _shopItems.Add((go, item.category));
             }
@@ -417,6 +424,18 @@ namespace Lutra.Features.SafeZone
         {
             if (_coinsLabel != null)
                 _coinsLabel.text = amount.ToString();
+        }
+
+        /// <summary>Activa el telescopio del fondo (colección de estrellas completa) o lo bloquea.</summary>
+        public void SetTelescopeInteractive(bool interactive)
+        {
+            if (_telescope != null) _telescope.SetInteractive(interactive);
+        }
+
+        private void _onTelescopeTapped()
+        {
+            if (_placementModeActive) return;
+            OnTelescopeRequested?.Invoke();
         }
 
         public void ShowNotEnoughCoins()

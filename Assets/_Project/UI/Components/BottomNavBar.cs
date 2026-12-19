@@ -155,7 +155,7 @@ namespace Lutra.UI.Components
                 _centerButtonIcon.sprite = (state == AppState.MainMenu) ? _emotionIcon : _homeIcon;
 
             if (_centerButtonLabel != null)
-                _centerButtonLabel.text = (state == AppState.MainMenu) ? "Qué tal?" : "Menú";
+                _centerButtonLabel.text = (state == AppState.MainMenu) ? "¿Qué tal?" : "Menú";
         }
 
         private void _onVisibilityRequested(bool visible) => _setVisible(visible && !_hiddenByState);

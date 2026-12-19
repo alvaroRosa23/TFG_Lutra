@@ -44,6 +44,7 @@ namespace Lutra.Features.SafeZone
 
         private List<InventoryItem> _inventory    = new();
         private UserProfile         _cachedProfile;
+        private int                 _cachedStreak;   // racha actual: bloquea en la tienda los objetos de racha no alcanzada
         private SafeZoneItem        _pendingBuy;
         private SafeZoneItem        _pendingPlace;
         private SafeZoneItem        _pendingSell;
@@ -80,6 +81,7 @@ namespace Lutra.Features.SafeZone
                 await _unlockStreakItems();
                 if (await _grantStarCollectionReward())
                     await _loadInventory();
+                await _refreshTelescope();
 
                 _refreshView();
             }
@@ -371,6 +373,25 @@ namespace Lutra.Features.SafeZone
                 _ = _safeOpenStarSky();
         }
 
+        /// <summary>El telescopio del fondo solo se puede usar con la colección completa.</summary>
+        private async Task _refreshTelescope()
+        {
+            bool complete = false;
+            if (_starCatalog != null)
+            {
+                var collection = new StarCollectionStore(_starCatalog);
+                await collection.LoadAsync();
+                complete = collection.IsComplete;
+            }
+            _view?.SetTelescopeInteractive(complete);
+        }
+
+        private void _onTelescopeRequested()
+        {
+            _view?.HideAllDialogs();
+            _ = _safeOpenStarSky();
+        }
+
         private async Task _safeOpenStarSky()
         {
             try
@@ -389,7 +410,7 @@ namespace Lutra.Features.SafeZone
                     foreach (var star in _starCatalog.stars)
                         if (star != null && collection.IsDiscovered(star.starId)) discovered.Add(star);
 
-                _starSky.Open(discovered, _starCatalog);
+                _starSky.Open(discovered, _starCatalog, constellation: collection.IsComplete);
             }
             catch (Exception ex)
             {
@@ -410,7 +431,7 @@ namespace Lutra.Features.SafeZone
                 var collection = new StarCollectionStore(_starCatalog);
                 await collection.LoadAsync();
                 bool granted = await collection.GrantRewardIfCompleteAsync();
-                if (granted) ToastNotification.ShowSuccess("¡Colección completa! Tienes un telescopio nuevo");
+                if (granted) ToastNotification.ShowSuccess("¡Has registrado todas las estrellas! Ya puedes usar el telescopio");
                 return granted;
             }
             catch (Exception ex)
@@ -442,7 +463,7 @@ namespace Lutra.Features.SafeZone
             var ownedIds = _inventory.ConvertAll(i => i.ItemId);
             _view?.RefreshRoom(_inventory, _allItems);
             _view?.RefreshInventoryBar(_inventory, _allItems);
-            _view?.RefreshShop(_allItems, ownedIds, _cachedProfile.Coins);
+            _view?.RefreshShop(_allItems, ownedIds, _cachedProfile.Coins, _cachedStreak);
             _view?.UpdateCoins(_cachedProfile.Coins);
         }
 
@@ -470,6 +491,7 @@ namespace Lutra.Features.SafeZone
         {
             if (_allItems == null || _cachedProfile == null) return;
             int streak   = await Streak.GetCurrentStreak();
+            _cachedStreak = streak;
             var ownedIds = await Repo.GetUnlockedItemIds(_cachedProfile.Id);
 
             foreach (var item in _allItems)
@@ -511,6 +533,7 @@ namespace Lutra.Features.SafeZone
             _view.OnDropReceived             += _onDropReceived;
             _view.OnStarBookRequested        += _onStarBookRequested;
             _view.OnUseItemRequested         += _onUseItemRequested;
+            _view.OnTelescopeRequested       += _onTelescopeRequested;
         }
 
         private void _unsubscribeFromView()
@@ -531,6 +554,7 @@ namespace Lutra.Features.SafeZone
             _view.OnDropReceived             -= _onDropReceived;
             _view.OnStarBookRequested        -= _onStarBookRequested;
             _view.OnUseItemRequested         -= _onUseItemRequested;
+            _view.OnTelescopeRequested       -= _onTelescopeRequested;
         }
     }
 }

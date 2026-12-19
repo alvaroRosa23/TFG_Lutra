@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
 
 namespace Lutra.Features.Minigames
@@ -20,10 +21,15 @@ namespace Lutra.Features.Minigames
         [SerializeField] private GameObject      _tagPrefab;
         [SerializeField] private Button          _cardButton;
 
+        [Tooltip("Imagen de los minijuegos aún no programados (isAvailable = false)")]
+        [SerializeField] private Sprite          _lockedSprite;
+
         public void Setup(MinigameDefinition definition, Action onClicked)
         {
-            if (_logoImage != null && definition.logo != null)
-                _logoImage.sprite = definition.logo;
+            // Sin programar: imagen de bloqueado y la tarjeta no se abre
+            Sprite logo = definition.isAvailable ? definition.logo : _lockedSprite;
+            if (_logoImage != null && logo != null)
+                _logoImage.sprite = logo;
 
             if (_nameLabel != null)
                 _nameLabel.text = definition.displayName;
@@ -63,7 +69,7 @@ namespace Lutra.Features.Minigames
                 var tagObj = Instantiate(_tagPrefab, _tagsContainer, false);
                 var label  = tagObj.GetComponentInChildren<TextMeshProUGUI>();
                 if (label != null)
-                    label.text = tag.ToString();
+                    label.text = tag.ToDisplayName();
             }
         }
 

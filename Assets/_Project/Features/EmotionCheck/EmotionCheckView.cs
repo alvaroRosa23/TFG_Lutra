@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
+using Lutra.UI.Theme;
 
 namespace Lutra.Features.EmotionCheck
 {
@@ -27,8 +28,6 @@ namespace Lutra.Features.EmotionCheck
         [Header("Mood - 5 caritas")]
         [SerializeField] private Button[] _moodButtons;
         [SerializeField] private Image[]  _moodButtonImages;
-        [SerializeField] private Color    _moodSelectedColor;
-        [SerializeField] private Color    _moodNormalColor;
 
         [Header("Emociones")]
         [SerializeField] private Transform   _emotionTagsContainer;
@@ -49,11 +48,10 @@ namespace Lutra.Features.EmotionCheck
         [SerializeField] private Button          _confirmButton;
         [SerializeField] private TextMeshProUGUI _errorLabel;
 
-        [Header("Tag Colors")]
+        // El color de elegido es común a toda la app: SelectionStyle.Fill
+        [Header("Tag Colors (sin elegir)")]
         [SerializeField] private Color _emotionTagNormalColor   = new Color(0.88f, 0.88f, 0.88f, 1f);
-        [SerializeField] private Color _emotionTagSelectedColor  = new Color(0.2705882f, 0.4627451f, 0.3882353f, 1f);
         [SerializeField] private Color _motiveTagNormalColor    = new Color(0.88f, 0.88f, 0.88f, 1f);
-        [SerializeField] private Color _motiveTagSelectedColor   = new Color(0.2705882f, 0.4627451f, 0.3882353f, 1f);
 
         [SerializeField] private EmotionCheckController _controller;
 
@@ -137,7 +135,7 @@ namespace Lutra.Features.EmotionCheck
 
             if (_moodButtonImages != null)
                 foreach (var img in _moodButtonImages)
-                    if (img != null) img.color = _moodNormalColor;
+                    SelectionStyle.ApplyIcon(img, selected: false, anySelected: false);
 
             _updateConfirmButton();
             _ = _refreshLayoutNextFrame();
@@ -214,7 +212,7 @@ namespace Lutra.Features.EmotionCheck
                 string key            = emotion.ToString();
                 var    capturedEmotion = emotion;
                 btn.Initialize(key, emotion.ToDisplayName(),
-                    _emotionTagNormalColor, _emotionTagSelectedColor);
+                    _emotionTagNormalColor);
 
                 btn.OnToggled = (value, isSelected) =>
                 {
@@ -343,15 +341,7 @@ namespace Lutra.Features.EmotionCheck
             if (_moodButtonImages == null) return;
             for (int i = 0; i < _moodButtonImages.Length; i++)
             {
-                Debug.Log($"[EmotionCheckView] MoodImage[{i}]: " +
-                          $"{(_moodButtonImages[i] != null ? _moodButtonImages[i].name : "NULL")}");
-
-                if (_moodButtonImages[i] != null)
-                {
-                    Color newColor = (i == index) ? _moodSelectedColor : _moodNormalColor;
-                    _moodButtonImages[i].color = newColor;
-                    Debug.Log($"[EmotionCheckView] Aplicando color {newColor} a imagen {i}");
-                }
+                SelectionStyle.ApplyIcon(_moodButtonImages[i], i == index, anySelected: true);
             }
             ClearError();
             _updateConfirmButton();
@@ -425,7 +415,7 @@ namespace Lutra.Features.EmotionCheck
             var btn = go.GetComponent<EmotionTagButton>();
             if (btn == null) return;
 
-            btn.Initialize(value, displayText, _motiveTagNormalColor, _motiveTagSelectedColor);
+            btn.Initialize(value, displayText, _motiveTagNormalColor);
             btn.OnToggled = (v, isSelected) =>
             {
                 if (isSelected)

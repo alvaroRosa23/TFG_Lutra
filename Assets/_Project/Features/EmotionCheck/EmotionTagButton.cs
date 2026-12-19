@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.UI.Theme;
 
 namespace Lutra.Features.EmotionCheck
 {
@@ -14,9 +15,7 @@ namespace Lutra.Features.EmotionCheck
         [SerializeField] private TextMeshProUGUI _label;
         [SerializeField] private Image           _background;
         [SerializeField] private Color           _normalColor;
-        [SerializeField] private Color           _selectedColor;
         [SerializeField] private Color           _normalTextColor;
-        [SerializeField] private Color           _selectedTextColor;
 
         private bool   _isSelected = false;
         private string _tagValue;
@@ -36,12 +35,11 @@ namespace Lutra.Features.EmotionCheck
         // ── API pública ────────────────────────────────────────────────
 
         public void Initialize(string value, string displayText,
-                               Color normalColor, Color selectedColor)
+                               Color normalColor)
         {
             _tagValue      = value;
             _label.text    = displayText;
             _normalColor   = normalColor;
-            _selectedColor = selectedColor;
             _isSelected    = false;
             _updateVisuals();
         }
@@ -69,10 +67,9 @@ namespace Lutra.Features.EmotionCheck
 
         private void _updateVisuals()
         {
-            if (_background != null)
-                _background.color = _isSelected ? _selectedColor : _normalColor;
+            SelectionStyle.ApplyFill(_background, _isSelected, _normalColor);
             if (_label != null)
-                _label.color = _isSelected ? _selectedTextColor : _normalTextColor;
+                _label.color = _isSelected ? SelectionStyle.Text : _normalTextColor;
         }
     }
 }

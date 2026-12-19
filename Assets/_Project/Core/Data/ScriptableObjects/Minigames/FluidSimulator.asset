@@ -20,4 +20,4 @@ MonoBehaviour:
   previewImage: {fileID: 0}
   tags: 0800000009000000
   estimatedTimeSeconds: 90
-  isAvailable: 1
+  isAvailable: 0

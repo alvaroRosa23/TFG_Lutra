@@ -67,7 +67,7 @@ namespace Lutra.Features.Minigames
                 var lastRecord  = await DataRepo.GetLastEmotion();
                 _currentEmotion = lastRecord != null ? lastRecord.EmotionType : EmotionType.Calm;
 
-                var all         = new List<MinigameDefinition>(_allMinigames ?? Array.Empty<MinigameDefinition>());
+                var all         = _availableFirst(new List<MinigameDefinition>(_allMinigames ?? Array.Empty<MinigameDefinition>()));
                 var recommended = _getRecommended(_currentEmotion);
 
                 _unsubscribeFromView();
@@ -170,11 +170,20 @@ namespace Lutra.Features.Minigames
                 }
             }
 
-            return result;
+            return _availableFirst(result);
         }
 
         private List<MinigameDefinition> _getFilteredAll(string query)
-            => _applySearch(new List<MinigameDefinition>(_allMinigames ?? Array.Empty<MinigameDefinition>()), query);
+            => _availableFirst(_applySearch(new List<MinigameDefinition>(_allMinigames ?? Array.Empty<MinigameDefinition>()), query));
+
+        /// <summary>Los minijuegos jugables primero; dentro de cada grupo se mantiene el orden del Inspector.</summary>
+        private static List<MinigameDefinition> _availableFirst(List<MinigameDefinition> source)
+        {
+            var result = new List<MinigameDefinition>(source.Count);
+            foreach (var def in source) if (def != null && def.isAvailable)  result.Add(def);
+            foreach (var def in source) if (def != null && !def.isAvailable) result.Add(def);
+            return result;
+        }
 
         private static List<MinigameDefinition> _applySearch(List<MinigameDefinition> source, string query)
         {

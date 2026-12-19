@@ -612,6 +612,7 @@ MonoBehaviour:
   _tagsContainer: {fileID: 6716277518900914335}
   _tagPrefab: {fileID: 1403999257989169459, guid: ed1df47bf0c8b58448e2ac57a8733c5b, type: 3}
   _cardButton: {fileID: 1877241047076790911}
+  _lockedSprite: {fileID: 3646260392152451291, guid: 0224460f66182b1438b1e80e6862617f, type: 3}
 --- !u!1 &7970501915670018352
 GameObject:
   m_ObjectHideFlags: 0

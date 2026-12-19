@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Puzzle
   m_EditorClassIdentifier: LutraCore::Lutra.Core.Data.ScriptableObjects.MinigameDefinition
   minigameType: 6
-  displayName: Puzzles!
-  description: Resuelve puzzles a tu ritmo y entrena tu mente con calma.
+  displayName: "\xA1Puzles!"
+  description: Resuelve puzles a tu ritmo y entrena tu mente con calma.
   logo: {fileID: 0}
   previewImage: {fileID: 0}
   tags: 050000000a000000
   estimatedTimeSeconds: 300
-  isAvailable: 1
+  isAvailable: 0

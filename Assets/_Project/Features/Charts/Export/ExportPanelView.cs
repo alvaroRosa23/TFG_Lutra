@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.UI.Theme;
 
 namespace Lutra.Features.Charts
 {
@@ -20,7 +21,6 @@ namespace Lutra.Features.Charts
         [SerializeField] private Button _last30Button;
         [SerializeField] private Button _last90Button;
         [SerializeField] private Button _allTimeButton;
-        [SerializeField] private Color  _selectedColor   = new Color(0.40f, 0.60f, 1.00f, 1f);
         [SerializeField] private Color  _unselectedColor = Color.white;
 
         [Header("Opciones")]
@@ -101,8 +101,8 @@ namespace Lutra.Features.Charts
 
         private void _setColor(Button button, bool selected)
         {
-            if (button != null && button.targetGraphic != null)
-                button.targetGraphic.color = selected ? _selectedColor : _unselectedColor;
+            if (button != null)
+                SelectionStyle.ApplyFill(button.targetGraphic, selected, _unselectedColor);
         }
     }
 }

@@ -89,7 +89,7 @@ namespace Lutra.Tests
             };
 
             string body = WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), null, sessions);
-            StringAssert.Contains("Lo que más te ayudó: Breath Jump", body);
+            StringAssert.Contains("Lo que más te ayudó: Lutra Voladora", body);
         }
 
         [Test]
@@ -104,7 +104,7 @@ namespace Lutra.Tests
             };
 
             string body = WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), null, sessions);
-            StringAssert.Contains("Tu minijuego más jugado: Fruit Ninja", body);
+            StringAssert.Contains("Tu minijuego más jugado: Pompa va", body);
         }
     }
 }

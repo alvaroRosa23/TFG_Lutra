@@ -345,7 +345,7 @@ namespace Lutra.Features.Charts
 
             if (mg.Breathing.Count > 0)
             {
-                _subheading("Respiración en Breath Jump (C)");
+                _subheading($"Respiración en {MinigameType.BreathJump.ToDisplayName()} (C)");
                 _table(new[] { "Fecha", "Resp./min", "Exh./inh.", "Variabilidad (CV)", "% perfectas" },
                        new[] { 0.24f, 0.18f, 0.18f, 0.2f, 0.2f },
                        mg.Breathing.Select(b => new[] { _date(b.Date), _n1(b.BreathsPerMinute), _n2(b.ExhaleInhaleRatio),

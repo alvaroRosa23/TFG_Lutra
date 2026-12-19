@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StarFisher
   m_EditorClassIdentifier: LutraCore::Lutra.Core.Data.ScriptableObjects.MinigameDefinition
   minigameType: 7
-  displayName: Pescador Lunar
+  displayName: Universo Lutra
   description: Pesca estrellas mientras flotas en el espacio.
   logo: {fileID: -4407114916140611421, guid: dcf3ed7813510994c91a50fa9639a294, type: 3}
   previewImage: {fileID: -31969040383104639, guid: 780cc62e4bfc79b4ab253e41a147025b, type: 3}

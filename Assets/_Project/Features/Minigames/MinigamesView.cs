@@ -92,7 +92,7 @@ namespace Lutra.Features.Minigames
 
             if (_detailTitle != null)       _detailTitle.text       = def.displayName;
             if (_detailDescription != null) _detailDescription.text = def.description;
-            if (_detailTime != null)        _detailTime.text        = _formatTime(def.estimatedTimeSeconds);
+            if (_detailTime != null)        _detailTime.text        = $"Tiempo Estimado: {_formatTime(def.estimatedTimeSeconds)}";
             if (_detailRecord != null)      _detailRecord.text      = recordText;
 
             if (_detailPreviewImage != null && def.previewImage != null)
@@ -166,7 +166,7 @@ namespace Lutra.Features.Minigames
                 var tagObj = Instantiate(_tagPrefab, _detailTagsContainer, false);
                 var label  = tagObj.GetComponentInChildren<TextMeshProUGUI>();
                 if (label != null)
-                    label.text = tag.ToString();
+                    label.text = tag.ToDisplayName();
             }
         }
 

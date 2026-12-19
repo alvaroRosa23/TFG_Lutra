@@ -163,6 +163,8 @@ Nombres en español: usar siempre las extensiones `ToDisplayName()` de `EmotionT
 `Unpacking=0, FruitNinja=1, Beatmaker=2, SandCastle=3, FluidSim=4, BreathJump=5, Puzzle=6, StarFisher=7` (se guarda como int en `MinigameSession.MinigameId`: no reordenar). Implementados: Beatmaker, BreathJump, FruitNinja y StarFisher (`docs/MINIGAMES.md`).
 
 ### MinigameTag (12 valores)
+
+Los valores no llevan tildes: en pantalla se muestran siempre con `tag.ToDisplayName()` (Energía, Respiración, Lógica, Contemplación), nunca con `ToString()`.
 ```
 Descarga, Energia, Respiracion, Calma, Ritmo, Foco, Orden, Tierra, Flujo, Relax, Logica, Contemplacion
 ```
@@ -243,7 +245,7 @@ Sprite        logo
 Sprite        previewImage
 MinigameTag[] tags
 int           estimatedTimeSeconds
-bool          isAvailable           // false → muestra "Próximamente" en la UI
+bool          isAvailable           // false = sin programar: la tarjeta muestra Sprites/Minigames/bloqueado, no se abre y va después de los jugables
 ```
 
 ### EmotionMinigameMap (`Core/Data/ScriptableObjects/`)
@@ -259,7 +261,7 @@ string        displayName
 Sprite        previewSprite        // icono en barra de inventario y diálogo de compra
 GameObject    prefab               // opcional: se instancia en el hueco en vez del sprite
 int           coinCost             // 0 = gratis; se vende al 50% (coinCost / 2)
-int           requiredStreakDays   // 0 = compra con monedas; >0 = desbloqueo por racha
+int           requiredStreakDays   // 0 = compra con monedas; >0 = desbloqueo por racha (en la tienda se ve con el botón "Bloqueado" hasta alcanzar la racha)
 ItemCategory  category             // Furniture, Plant, Decoration, WallItem, MascotAccessory
 ItemSize      size                 // Pared/Grande/Mediano/Pequeño: en qué huecos cabe (ItemSizeRules)
 float         roomScale            // escala del sprite en la habitación (1 = píxeles del fondo)

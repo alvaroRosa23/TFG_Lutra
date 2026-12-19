@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FruitNinja
   m_EditorClassIdentifier: LutraCore::Lutra.Core.Data.ScriptableObjects.MinigameDefinition
   minigameType: 1
-  displayName: Frutas Frutosas
+  displayName: Pompa va
   description: Corta la mayor cantidad de frutas posible antes de que se acabe el
     tiempo.
   logo: {fileID: 2205459669090717740, guid: 9ca3ae9a3f672194aaf39f6e7efb818d, type: 3}

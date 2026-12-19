@@ -8,14 +8,19 @@ La infraestructura base está lista (`IMinigame`, `MinigameBase`, `MinigameLoade
 
 **BreathJump**: implementado y montado (escena `Assets/Scenes/BreathJump.unity`), jugable; fondo e indicador de respiración de diseño, resto provisional.
 
-**FruitNinja**: implementado y montado (escena `Assets/Scenes/FruitNinja.unity`), jugable; temática: la nutria explota pompas (arte de diseño). En la tarjeta aún se llama "Frutas Frutosas" (pendiente de confirmar, ver `ROADMAP.md`).
+**FruitNinja**: implementado y montado (escena `Assets/Scenes/FruitNinja.unity`), jugable; temática: la nutria explota pompas (arte de diseño). En la tarjeta se llama "Pompa va".
 
 **StarFisher**: implementado y montado (escena `Assets/Scenes/StarFisher.unity`), jugable; fondo de diseño, resto provisional.
 
 Los cuatro tienen su icono (`MinigameDefinition.logo`, tarjeta) y su carátula (`previewImage`, panel de detalle).
 Audio: código listo (efectos y música de gameplay); faltan los archivos, ver `docs/AUDIO.md`.
-Pendientes: arte y los paneles de la colección de estrellas y el telescopio en SafeZone
-(se harán con el rediseño de la Zona Segura). Diseño y guía en `docs/STARFISHER.md`.
+StarFisher tiene libro de colección (botón en la partida) y, al completarla, el telescopio de la Zona
+Segura muestra la constelación Lutra (cara de la nutria). Pendiente: arte de las estrellas. Diseño y
+guía en `docs/STARFISHER.md`.
+
+**Sin programar** (FluidSimulator, Puzzle, SandCastle, Unpacking): `isAvailable = 0` en su
+`MinigameDefinition`. Su tarjeta muestra `Sprites/Minigames/bloqueado.png`, no abre el panel de detalle
+y va después de los jugables. Al programar uno, poner `isAvailable = 1`.
 
 Las tres escenas están activas en Build Settings. Las guías de montaje de cada sección se conservan como referencia.
 
@@ -490,7 +495,7 @@ Añadir `BreathJumpView` al Canvas y asignar: `_inputArea`, `_vignette`, `_guide
   lo pone el código en `Size.x`.
 - *"No hay escena configurada para: BreathJump"*: falta el paso 9, o se hizo en Play Mode / sin guardar Main.
 
-**10. Probar**: Play en `Main` → Minijuegos → Respira y vuela. Comprobar: se ve el mundo,
+**10. Probar**: Play en `Main` → Minijuegos → Lutra Voladora. Comprobar: se ve el mundo,
 mantener pulsado oscurece bordes y hace zoom, soltar salta y aterriza en el centro con 4 s,
 toques cortos no saltan, caer reaparece, el botón de salida vuelve a la lista y la meta abre
 PostMinigameScreen. Para probar rápido el final, bajar `breathsToComplete` a 3 en el Inspector.
@@ -611,7 +616,7 @@ partes se crean solas).
 
 **7. Registrar en Main**: `MinigameLoader._minigameScenes` → `type = FruitNinja`, `sceneName = FruitNinja`;
 `_minigameDefinitions` → `Core/Data/ScriptableObjects/Minigames/FruitNinja.asset` (duración
-estimada ya puesta a 120 s; el nombre visible "Frutas Frutosas" habrá que cambiarlo con la temática).
+estimada ya puesta a 120 s; nombre visible "Pompa va").
 
 **8. Probar**: para probar rápido las fases, bajar en el Inspector `durationSeconds` (p. ej. 40),
 `releaseEndSeconds` (10) y `calmStartSeconds` (20); para ver especiales, subir `specialChancePerWave` a 1

@@ -7,10 +7,25 @@ using Lutra.Core.Data.Models;
 
 namespace Lutra.Features.StarCollection
 {
+    /// <summary>Estrellas de una rareza en el libro, con su contador.</summary>
+    public struct StarBookSection
+    {
+        public StarRarity              Rarity;
+        public Color                   Color;
+        public int                     Discovered;
+        public int                     Total;
+        public List<StarBookEntryData> Entries;
+        /// <summary>Opcional: título en lugar del nombre de la rareza (sección de la estrella de racha).</summary>
+        public string                  Title;
+        /// <summary>Opcional: texto tras el título en lugar del contador.</summary>
+        public string                  Hint;
+    }
+
     /// <summary>
-    /// Vista del libro de colección de estrellas: lista con filtro por rareza, contador de
-    /// descubiertas y ficha de detalle (nombre, peso, edad, rareza, descripción, frase y veces
-    /// pescada). Se usa dentro de StarFisher y en SafeZone. Sin lógica de negocio.
+    /// Vista del libro de colección de estrellas: secciones por rareza (o lista con filtro),
+    /// contador de descubiertas y ficha de detalle (nombre, peso, edad, rareza, descripción, frase
+    /// y veces pescada). Se usa dentro de StarFisher y en SafeZone. Sin lógica de negocio.
+    /// Si el controlador tiene <c>DetailOverride</c> (StarFisher), la ficha es la de captura.
     /// </summary>
     public class StarCollectionBookView : MonoBehaviour
     {
@@ -29,6 +44,8 @@ namespace Lutra.Features.StarCollection
         [SerializeField] private Transform         _listContainer;
         [SerializeField] private StarBookEntryView _entryPrefab;
         [SerializeField] private GameObject        _emptyLabel;
+        [Tooltip("Opcional: plantilla INACTIVA de una sección (fuera de _listContainer): TMP 'Header' + hijo 'Grid' para las casillas. Sin ella, lista plana")]
+        [SerializeField] private RectTransform     _sectionTemplate;
 
         [Header("Ficha")]
         [SerializeField] private GameObject      _detailPanel;
@@ -111,6 +128,59 @@ namespace Lutra.Features.StarCollection
             }
         }
 
+        /// <summary>Una sección por rareza (título con su contador y casillas). Sin plantilla, lista plana.</summary>
+        public void ShowSections(List<StarBookSection> sections, int streakDays)
+        {
+            if (_sectionTemplate == null)
+            {
+                var flat = new List<StarBookEntryData>();
+                foreach (var section in sections) flat.AddRange(section.Entries);
+                ShowEntries(flat, streakDays);
+                return;
+            }
+
+            _clearContainer(_listContainer);
+            if (_emptyLabel != null) _emptyLabel.SetActive(sections.Count == 0);
+            if (_listContainer == null || _entryPrefab == null) return;
+
+            foreach (var section in sections)
+            {
+                var sectionRt = Instantiate(_sectionTemplate, _listContainer, false);
+                sectionRt.gameObject.SetActive(true);
+                sectionRt.name = $"Section_{section.Rarity}";
+
+                var header = sectionRt.Find("Header")?.GetComponent<TextMeshProUGUI>();
+                if (header != null)
+                {
+                    // Texto claro = página oscura: el color de la rareza se aclara en vez de oscurecerse
+                    bool darkPage = header.color.grayscale > 0.5f;
+                    string hex    = ColorUtility.ToHtmlStringRGB(_readable(section.Color, darkPage));
+                    string title  = string.IsNullOrEmpty(section.Title) ? section.Rarity.ToDisplayName() : section.Title;
+                    string detail = section.Hint ?? $"{section.Discovered}/{section.Total}";
+                    header.text = $"<color=#{hex}><b><cspace=0.1em>{title.ToUpperInvariant()}</cspace></b></color>" +
+                                  $"<space=0.8em><size=85%>{detail}</size>";
+                }
+
+                var grid = sectionRt.Find("Grid") ?? sectionRt;
+                foreach (var entry in section.Entries)
+                {
+                    var view = Instantiate(_entryPrefab, grid, false);
+                    view.gameObject.SetActive(true);
+                    view.Setup(entry, streakDays, data => OnEntrySelected?.Invoke(data));
+                }
+
+                if (grid is RectTransform gridRt) LayoutRebuilder.ForceRebuildLayoutImmediate(gridRt);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(sectionRt);
+            }
+
+            if (_listContainer is RectTransform rt)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
+                if (rt.parent is RectTransform parentRt)
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(parentRt);
+            }
+        }
+
         public void ShowDetail(StarBookEntryData data)
         {
             if (_detailPanel == null) return;
@@ -149,6 +219,15 @@ namespace Lutra.Features.StarCollection
         {
             if (button != null && button.targetGraphic != null)
                 button.targetGraphic.color = selected ? _filterSelectedColor : _filterUnselectedColor;
+        }
+
+        /// <summary>El color de la rareza ajustado para leerse sobre la página (clara u oscura).</summary>
+        private static Color _readable(Color color, bool darkPage)
+        {
+            Color.RGBToHSV(color, out float h, out float s, out float v);
+            if (darkPage) return Color.HSVToRGB(h, Mathf.Min(s, 0.75f), Mathf.Max(v, 0.85f));
+            if (s < 0.15f) return new Color(0.25f, 0.27f, 0.3f);
+            return Color.HSVToRGB(h, Mathf.Max(s, 0.6f), Mathf.Min(v, 0.6f));
         }
 
         private static void _setText(TextMeshProUGUI label, string text)

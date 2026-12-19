@@ -120,7 +120,7 @@ namespace Lutra.Tests
             data.Minigames.ByGame.Add(new MinigameStat { Type = MinigameType.FruitNinja, MeanDelta = -0.5f, ValidSessions = 3 });
             var lines = StatsTextBuilder.HelpLines(data);
             Assert.AreEqual(1, lines.Count);
-            Assert.AreEqual("<b>Breath Jump:</b> tu ánimo mejora 1,2 puntos de media (4 partidas).", lines[0]);
+            Assert.AreEqual("<b>Lutra Voladora:</b> tu ánimo mejora 1,2 puntos de media (4 partidas).", lines[0]);
 
             Assert.IsNull(StatsTextBuilder.Breathing(data));
             data.Minigames.Breathing.Add(new BreathPoint { BreathsPerMinute = 8.5f });
