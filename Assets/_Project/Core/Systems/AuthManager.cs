@@ -308,6 +308,9 @@ namespace Lutra.Core.Systems
         {
             Debug.LogError($"[AuthManager] Firebase error: {ex.GetType().Name}: {ex.Message}");
 
+            // Con la fecha del móvil mal puesta, Android rechaza los certificados de Google
+            if (_isCertificateDateError(ex.Message)) return Loc.T("auth.error.clock");
+
             if (ex is FirebaseException fbEx)
             {
                 var code = (AuthError)fbEx.ErrorCode;
@@ -335,6 +338,11 @@ namespace Lutra.Core.Systems
 
             return Loc.T("auth.error.connection", ("detail", ex.Message));
         }
+
+        /// <summary>Android rechaza el certificado del servidor: casi siempre, por la fecha del dispositivo.</summary>
+        private static bool _isCertificateDateError(string message)
+            => !string.IsNullOrEmpty(message)
+            && (message.Contains("Unacceptable certificate") || message.Contains("Chain validation failed"));
 
         private static bool _isInvalidCredentials(string message)
             => !string.IsNullOrEmpty(message)

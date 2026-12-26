@@ -15,7 +15,7 @@ namespace Lutra.UI.Components
     ///     para que MainMenuScreen abra el panel de selección Día/Momento.
     ///   - Si el estado actual NO es MainMenu → navega a MainMenu.
     ///
-    /// La barra se oculta automáticamente en Onboarding y EmotionCheck. Una pantalla también
+    /// La barra se oculta automáticamente en el arranque, Onboarding y EmotionCheck. Una pantalla también
     /// puede ocultarla temporalmente con EventBus.EmitNavBarVisibilityRequested (editor del diario).
     ///
     /// Setup en Inspector:
@@ -81,9 +81,11 @@ namespace Lutra.UI.Components
 
         private void Start()
         {
-            // Estado visual inicial
-            SetActiveTab(AppState.MainMenu);
-            _onScreenChanged(AppState.MainMenu);
+            // Estado visual inicial: durante el arranque (Splash) la barra está oculta
+            // hasta que se abre una pantalla que la lleve
+            var state = AppStateMachine.Instance != null ? AppStateMachine.Instance.CurrentState : AppState.Splash;
+            SetActiveTab(state);
+            _onScreenChanged(state);
         }
 
         private void OnEnable()
@@ -131,13 +133,14 @@ namespace Lutra.UI.Components
 
         /// <summary>
         /// Oculta el contenido visual en los flujos sin navegación libre
-        /// (EmotionCheck, Login, OnboardingProfile, Settings, Notifications, Who5, Consent y la pantalla post-minijuego).
+        /// (Splash, EmotionCheck, Login, OnboardingProfile, Settings, Notifications, Who5, Consent y la pantalla post-minijuego).
         /// Usa _visualRoot para no desactivar el GameObject raíz y preservar la suscripción al EventBus.
         /// En cualquier otro estado lo muestra y actualiza el icono del botón central.
         /// </summary>
         private void _onScreenChanged(AppState state)
         {
-            bool hidden = state == AppState.EmotionCheck
+            bool hidden = state == AppState.Splash
+                       || state == AppState.EmotionCheck
                        || state == AppState.Login
                        || state == AppState.OnboardingProfile
                        || state == AppState.Register

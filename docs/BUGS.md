@@ -6,6 +6,19 @@
 - Eliminar `LutraBootstrapTest.cs` (en `Core/Utils/`)
 - Borrar `Assets/_Recovery/0.unity` (copia de recuperación automática de Unity, 2 MB) y `Assets/Scenes/SampleScene.unity` (plantilla, ya desactivada en Build Settings)
 
+## Primera prueba en Android (2026-12-26, arreglos sin probar en el móvil)
+
+- **Pantalla azul con la barra inferior al arrancar.** `BottomNavBar.Start` se pintaba como si ya estuviera en `MainMenu`, y sin pantalla activa se veía el azul por defecto de la cámara. Ahora la barra está oculta en `Splash` y `GameManager` pone la cámara del verde del fondo de Login.
+- **Login con `Failure` y `Unacceptable certificate: CN=WR2`.** No es de Firebase ni del código: el móvil tenía la fecha en agosto de 2022 y el certificado de Google es válido desde diciembre de 2023. Se arregla activando la fecha y hora automáticas; la app muestra ahora `auth.error.clock`.
+
+## SQLite nativo en Android (2026-12-26, sin probar en el móvil)
+
+El proyecto solo tenía `sqlite3.dll` (Windows): en Android la base de datos no se habría abierto. Se añadió `Native/Android/arm64-v8a/libsqlite3.so`, compilado del código oficial (amalgamation 3.55.0 de sqlite.org, SHA3-256 verificado) con el NDK r27c:
+
+`clang --target=aarch64-linux-android25 -O2 -fPIC -shared -DNDEBUG -DSQLITE_THREADSAFE=1 -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_TEMP_STORE=2 -DHAVE_USLEEP=1 -Wl,-soname,libsqlite3.so -Wl,-z,max-page-size=16384 -Wl,--build-id=sha1 -Wl,-s sqlite3.c -o libsqlite3.so -lm -ldl`
+
+Solo ARM64 (la única arquitectura activada). `sqlite3.dll` ya no está marcada para Android ni iOS.
+
 ## Resuelto — Revisión de arquitectura (2026-12-26)
 
 - **Un fallo de Firestore al entrar podía borrar el perfil.** `FirestoreManager.GetUserProfile` devolvía `null` también cuando fallaba la lectura; sin perfil local se abría el onboarding y al terminarlo se sobrescribían nombre, preferencias y monedas. Ahora lanza, y `SessionFlow` vuelve a Login con un aviso.

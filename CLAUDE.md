@@ -161,6 +161,7 @@ Assets/
 - `LutraCore.asmdef` referencias: `SQLiteNet`, `Unity.TextMeshPro`
 - `SQLite.asmdef` con `allowUnsafeCode: true`
 - `sqlite3.dll` nativo en `Assets/Plugins/SQLite/Native/Windows/x86_64/`
+- `libsqlite3.so` (Android ARM64, SQLite 3.55.0) en `Assets/Plugins/SQLite/Native/Android/arm64-v8a/`; cómo se compiló, en `docs/BUGS.md`
 
 ## Convenciones de código
 

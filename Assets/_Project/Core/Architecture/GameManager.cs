@@ -51,6 +51,9 @@ namespace Lutra.Core.Architecture
         /// <summary>Escena de arranque (Main.unity): tras DontDestroyOnLoad, gameObject.scene ya no lo es.</summary>
         private UnityEngine.SceneManagement.Scene _bootScene;
 
+        /// <summary>Verde del fondo de Login: lo que se ve mientras arrancan los servicios, antes de la primera pantalla.</summary>
+        private static readonly Color BootBackground = new Color32(70, 119, 98, 255);
+
         // ── Unity lifecycle ────────────────────────────────────────────
 
         /// <summary>
@@ -79,6 +82,10 @@ namespace Lutra.Core.Architecture
             _bootScene = gameObject.scene;
 
             DontDestroyOnLoad(gameObject);
+
+            // Sin pantalla activa solo se ve el color de la cámara (el de Unity por defecto es azul)
+            var mainCamera = Camera.main;
+            if (mainCamera != null) mainCamera.backgroundColor = BootBackground;
 
             if (_appStateMachine == null)
                 _appStateMachine = GetComponent<AppStateMachine>();

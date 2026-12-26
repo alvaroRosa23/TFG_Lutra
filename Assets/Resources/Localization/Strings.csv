@@ -1,5 +1,6 @@
 ﻿key;es;en;context
 account.logout;Cerrar sesión;Log out;Botón
+auth.error.clock;No se pudo conectar de forma segura. Comprueba la fecha y la hora del móvil;Could not connect securely. Check the date and time on your phone;
 auth.error.code;Error ({code}). Inténtalo de nuevo;Error ({code}). Please try again;
 auth.error.connection;Error de conexión: {detail};Connection error: {detail};
 auth.error.credentials;Email o contraseña incorrectos;Wrong email or password;
