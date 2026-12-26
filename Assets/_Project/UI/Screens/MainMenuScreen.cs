@@ -16,6 +16,7 @@ using Lutra.Features.Charts;
 using Lutra.Features.MainMenu;
 using Lutra.UI.Components;
 using Lutra.UI.Theme;
+using Lutra.Core.Localization;
 
 namespace Lutra.UI.Screens
 {
@@ -118,9 +119,6 @@ namespace Lutra.UI.Screens
 
         // ── UIScreen overrides ─────────────────────────────────────────
 
-        public override Task PlayEnterAnimation() => FadeCanvasGroup(0f, 1f, 0.3f);
-        public override Task PlayExitAnimation()  => FadeCanvasGroup(1f, 0f, 0.2f);
-
         public override void OnScreenFocused()
         {
             _hideLogoutConfirm();
@@ -199,14 +197,14 @@ namespace Lutra.UI.Screens
         private void _setGreeting(string name)
         {
             if (_greetingLabel == null) return;
-            if (string.IsNullOrWhiteSpace(name)) name = "Jugador";
+            if (string.IsNullOrWhiteSpace(name)) name = Loc.T("home.player");
 
             int hour = DateTime.Now.Hour;
             string greeting = hour switch
             {
-                >= 6  and < 12 => $"Buenos días, {name}",
-                >= 12 and < 20 => $"Buenas tardes, {name}",
-                _              => $"Buenas noches, {name}"
+                >= 6  and < 12 => Loc.T("home.greeting.morning", ("name", name)),
+                >= 12 and < 20 => Loc.T("home.greeting.afternoon", ("name", name)),
+                _              => Loc.T("home.greeting.night", ("name", name))
             };
 
             _greetingLabel.text = greeting;
@@ -234,12 +232,7 @@ namespace Lutra.UI.Screens
             DateTime monday    = DateTime.Today.AddDays(-daysFromMonday);
 
             // Destruir iconos anteriores
-            for (int i = _streakIconsContainer.childCount - 1; i >= 0; i--)
-            {
-                var child = _streakIconsContainer.GetChild(i);
-                child.gameObject.SetActive(false);
-                Destroy(child.gameObject);
-            }
+            UIContainer.Clear(_streakIconsContainer);
 
             DateTime profileCreated = profile?.CreationDate.Date ?? DateTime.Today;
 

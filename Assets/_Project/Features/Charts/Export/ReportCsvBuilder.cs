@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 using Lutra.Minigames;
 
 namespace Lutra.Features.Charts
@@ -21,48 +22,48 @@ namespace Lutra.Features.Charts
 
         /// <summary>Nombre de archivo → contenido.</summary>
         public static List<(string name, string content)> Build(ReportInput input, ReportData data,
-                                                                 bool includeNotes, string appVersion)
+                                                                 bool includeNotes, string appVersion, Localizer l = null)
         {
+            l ??= Loc.For(Loc.Language);
             var files = new List<(string, string)>
             {
-                ("registros.csv",          _records(input, includeNotes)),
-                ("partidas.csv",           _sessions(input)),
-                ("partidas_metricas.csv",  _sessionMetrics(input)),
-                ("who5.csv",               _who5(data)),
-                ("diario_semanal.csv",     _diaryWeeks(data)),
-                ("avisos_apoyo.csv",       _support(data))
+                (l.T("csv.records.file"), _records(input, includeNotes, l)),
+                (l.T("csv.sessions.file"), _sessions(input, l)),
+                (l.T("csv.metrics.file"), _sessionMetrics(input, l)),
+                (l.T("csv.who5.file"), _who5(data, l)),
+                (l.T("csv.diary_weeks.file"), _diaryWeeks(data, l)),
+                (l.T("csv.support.file"), _support(data, l))
             };
-            if (includeNotes) files.Add(("diario.csv", _diary(input)));
-            files.Add(("LEEME.txt", _readme(data, includeNotes, appVersion)));
+            if (includeNotes) files.Add((l.T("csv.diary.file"), _diary(input, l)));
+            files.Add((l.T("csv.readme.file"), _readme(data, includeNotes, appVersion, l)));
             return files;
         }
 
         // ── Archivos ───────────────────────────────────────────────────
 
-        private static string _records(ReportInput input, bool includeNotes)
+        private static string _records(ReportInput input, bool includeNotes, Localizer l)
         {
             var sb = new StringBuilder();
-            _row(sb, "id", "fecha", "hora", "tipo", "animo", "emocion", "valencia_derivada", "activacion_derivada", "motivos", "nota");
+            _header(sb, "csv.records.header", l);
 
             int id = 1;
             foreach (var r in (input.Records ?? new List<EmotionRecord>())
                               .Where(r => r.Source == RecordSource.User).OrderBy(r => r.Timestamp))
             {
                 var tags = MotiveTags.Parse(r.SelectedMotiveTags)
-                    .Select(t => includeNotes ? t : MotiveTags.GroupKey(t)).Distinct();
+                    .Select(t => MotiveTags.FixedName(includeNotes ? t : MotiveTags.GroupKey(t), l)).Distinct();
                 _row(sb, (id++).ToString(Inv), r.Timestamp.ToString("yyyy-MM-dd", Inv), r.Timestamp.ToString("HH:mm", Inv),
-                     r.IsMorningCheck ? "dia" : "momento", r.MoodLevel.ToString(Inv), r.EmotionType.ToString(),
-                     _valence(r.EmotionType.ValenceOf()), r.EmotionType.ArousalOf() == Arousal.High ? "alta" : "baja",
+                     l.T(r.IsMorningCheck ? "csv.code.day" : "csv.code.moment"), r.MoodLevel.ToString(Inv), r.EmotionType.ToString(),
+                     _valence(r.EmotionType.ValenceOf(), l), l.T(r.EmotionType.ArousalOf() == Arousal.High ? "csv.code.high" : "csv.code.low"),
                      string.Join("|", tags), includeNotes ? r.Notes : string.Empty);
             }
             return sb.ToString();
         }
 
-        private static string _sessions(ReportInput input)
+        private static string _sessions(ReportInput input, Localizer l)
         {
             var sb = new StringBuilder();
-            _row(sb, "id", "inicio", "minijuego", "duracion_s", "emocion_antes", "emocion_despues", "animo_antes",
-                 "minutos_desde_registro_antes", "animo_despues", "sesion_valida", "puntuacion");
+            _header(sb, "csv.sessions.header", l);
 
             int id = 1;
             foreach (var s in _orderedSessions(input))
@@ -78,10 +79,10 @@ namespace Lutra.Features.Charts
             return sb.ToString();
         }
 
-        private static string _sessionMetrics(ReportInput input)
+        private static string _sessionMetrics(ReportInput input, Localizer l)
         {
             var sb = new StringBuilder();
-            _row(sb, "id_partida", "minijuego", "clave", "valor");
+            _header(sb, "csv.metrics.header", l);
 
             int id = 1;
             foreach (var s in _orderedSessions(input))
@@ -93,11 +94,10 @@ namespace Lutra.Features.Charts
             return sb.ToString();
         }
 
-        private static string _who5(ReportData data)
+        private static string _who5(ReportData data, Localizer l)
         {
             var sb = new StringBuilder();
-            _row(sb, "id", "disponible_desde", "completado", "item1", "item2", "item3", "item4", "item5",
-                 "bruta", "indice", "duracion_s");
+            _header(sb, "csv.who5.header", l);
 
             int id = 1;
             foreach (var p in data.Who5)
@@ -114,85 +114,59 @@ namespace Lutra.Features.Charts
             return sb.ToString();
         }
 
-        private static string _diaryWeeks(ReportData data)
+        private static string _diaryWeeks(ReportData data, Localizer l)
         {
             var sb = new StringBuilder();
-            _row(sb, "semana_inicio", "entradas", "palabras", "pct_primera_persona", "pct_emocion_negativa", "pct_emocion_positiva");
+            _header(sb, "csv.diary_weeks.header", l);
             foreach (var w in data.Diary.Weeks)
                 _row(sb, w.WeekStart.ToString("yyyy-MM-dd", Inv), w.Entries.ToString(Inv), w.Words.ToString(Inv),
                      _opt(w.PctFirstPerson), _opt(w.PctNegative), _opt(w.PctPositive));
             return sb.ToString();
         }
 
-        private static string _diary(ReportInput input)
+        private static string _diary(ReportInput input, Localizer l)
         {
             var sb = new StringBuilder();
-            _row(sb, "id", "fecha", "titulo", "contenido", "emocion");
+            _header(sb, "csv.diary.header", l);
             int id = 1;
             foreach (var e in (input.DiaryEntries ?? new List<DiaryEntry>()).OrderBy(e => e.Date))
                 _row(sb, (id++).ToString(Inv), e.Date.ToString("yyyy-MM-ddTHH:mm", Inv), e.Title, e.Content, e.Mood);
             return sb.ToString();
         }
 
-        private static string _support(ReportData data)
+        private static string _support(ReportData data, Localizer l)
         {
             var sb = new StringBuilder();
-            _row(sb, "fecha", "motivo");
+            _header(sb, "csv.support.header", l);
             foreach (var a in data.SupportActivations)
-                _row(sb, a.At.ToString("yyyy-MM-ddTHH:mm", Inv), a.Trigger);
+                _row(sb, a.At.ToString("yyyy-MM-ddTHH:mm", Inv), _trigger(a.Trigger, l));
             return sb.ToString();
         }
 
-        private static string _readme(ReportData data, bool includeNotes, string appVersion)
+        private static string _readme(ReportData data, bool includeNotes, string appVersion, Localizer l)
         {
             string emotions = string.Join(", ", Enum.GetValues(typeof(EmotionType)).Cast<EmotionType>()
-                .Select(e => $"{e} = {e.ToDisplayName()}"));
+                .Select(e => $"{e} = {l.T(e.LocKey())}"));
             string games = string.Join(", ", Enum.GetValues(typeof(MinigameType)).Cast<MinigameType>()
-                .Select(g => $"{g} = {g.ToDisplayName()}"));
+                .Select(g => $"{g} = {l.T(g.LocKey())}"));
 
-            return
-$@"DATOS EN BRUTO DEL INFORME DE LUTRA
-Periodo: {data.From:yyyy-MM-dd} a {data.To:yyyy-MM-dd} · Generado: {DateTime.Now:yyyy-MM-dd HH:mm} · Versión de la app: {appVersion}
+            string records = l.T("csv.readme.records", ("emotions", emotions),
+                                 ("motives", l.T(includeNotes ? "csv.readme.motives_on" : "csv.readme.motives_off")),
+                                 ("notes",   l.T(includeNotes ? "csv.readme.notes_on"   : "csv.readme.notes_off")));
 
-Formato: CSV, UTF-8, separador coma, decimales con punto, fechas ISO 8601. Los identificadores son
-números secuenciales anónimos. Datos autoinformados por el usuario; Lutra no es una herramienta diagnóstica.
-
-registros.csv — un registro emocional por fila
-  tipo: dia = check-in del día (como máximo uno por día) · momento = registro puntual
-  animo: 1 (muy mal) a 5 (muy bien)
-  emocion: {emotions}
-  valencia_derivada / activacion_derivada: derivadas de la emoción según el modelo circumplejo
-    (Russell, 1980); aproximación teórica, no medida.
-  motivos: separados por |. {(includeNotes ? "Incluye el texto libre escrito por el usuario." : "Los escritos a mano por el usuario aparecen como \"Otros\".")}
-  nota: {(includeNotes ? "texto libre del usuario." : "vacía (el usuario no autorizó incluir sus notas).")}
-
-partidas.csv — una partida de minijuego terminada por fila
-  minijuego: {games}
-  animo_antes: ánimo (1-5) más reciente antes de empezar (no se pregunta: último check-in o valoración de la partida anterior)
-  minutos_desde_registro_antes: antigüedad de ese ánimo
-  animo_despues: valoración 1-5 al terminar (vacío si no respondió)
-  sesion_valida: 1 si sirve para medir el efecto (hay animo_despues y animo_antes de como mucho 3 h)
-  emocion_despues: si el usuario no la elige vale lo mismo que emocion_antes; no usar para medir efecto
-  puntuacion: 0-100 propia de cada juego (indicador exploratorio)
-
-partidas_metricas.csv — métricas específicas de cada juego, formato largo (id_partida, clave, valor)
-  BreathJump: breaths_per_minute (respiraciones/min; objetivo de relajación ~6), exhale_inhale_ratio,
-  breath_cv (variabilidad del ciclo; menor = más regular), perfect_breaths, good_breaths, off_rhythm_breaths…
-
-who5.csv — Índice de Bienestar OMS-5 (WHO-5), cada 14 días
-  item1-item5: 0 (nunca) a 5 (todo el tiempo) · bruta: 0-25 · indice: bruta x 4 (0-100)
-  Interpretación orientativa (Topp et al., 2015): indice <= 50 bienestar bajo; <= 28 probable depresión;
-  cambio >= 10 puntos relevante. duracion_s < 10 puede indicar respuesta poco atenta.
-
-diario_semanal.csv — indicadores de escritura por semana (lunes)
-  Porcentajes calculados en el dispositivo con un diccionario propio; vacíos con menos de 50 palabras
-  en la semana o si el usuario desactivó el análisis. No detecta negaciones. Exploratorio.
-{(includeNotes ? "\ndiario.csv — entradas del diario con su texto (incluido por decisión del usuario)\n" : "")}
-avisos_apoyo.csv — activaciones del protocolo de apoyo (024 / 112)
-  animo_bajo_3_dias: tres check-ins del día seguidos con ánimo <= 2 · who5_bajo: WHO-5 <= 28
-
-Excluidos: {data.ExcludedPlaceholders} registros de relleno creados al restaurar datos (no son del usuario).
-";
+            var sections = new List<string>
+            {
+                l.T("csv.readme.intro", ("from", data.From), ("to", data.To), ("now", DateTime.Now), ("version", appVersion)),
+                records,
+                l.T("csv.readme.sessions", ("games", games)),
+                l.T("csv.readme.metrics"),
+                l.T("csv.readme.who5"),
+                l.T("csv.readme.diary_weeks")
+            };
+            if (includeNotes) sections.Add(l.T("csv.readme.diary"));
+            sections.Add(l.T("csv.readme.support"));
+            sections.Add(l.T("csv.readme.excluded", ("n", data.ExcludedPlaceholders)));
+            return string.Join("\n\n", sections) + "\n";
         }
 
         // ── Helpers ────────────────────────────────────────────────────
@@ -200,8 +174,14 @@ Excluidos: {data.ExcludedPlaceholders} registros de relleno creados al restaurar
         private static IEnumerable<MinigameSession> _orderedSessions(ReportInput input)
             => (input.Sessions ?? new List<MinigameSession>()).OrderBy(s => s.StartTime);
 
-        private static string _valence(Valence v)
-            => v == Valence.Pleasant ? "agradable" : v == Valence.Unpleasant ? "desagradable" : "mixta";
+        private static string _valence(Valence v, Localizer l)
+            => l.T(v == Valence.Pleasant ? "csv.code.pleasant" : v == Valence.Unpleasant ? "csv.code.unpleasant" : "csv.code.mixed");
+
+        /// <summary>Motivo del aviso de apoyo (NotificationCenter lo guarda en español).</summary>
+        private static string _trigger(string trigger, Localizer l)
+            => trigger == "animo_bajo_3_dias" ? l.T("csv.trigger.low_mood") : trigger == "who5_bajo" ? l.T("csv.trigger.low_who5") : trigger;
+
+        private static void _header(StringBuilder sb, string key, Localizer l) => _row(sb, l.T(key).Split(','));
 
         private static string _opt(int? v) => v.HasValue ? v.Value.ToString(Inv) : string.Empty;
 

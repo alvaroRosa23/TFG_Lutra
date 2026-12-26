@@ -18,7 +18,7 @@ MonoBehaviour:
   isStreakSpecial: 0
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  weight: 0.8 masas solares
+  weight: 0,8 masas solares
   age: "13000M a\xF1os"
   description: "Matusal\xE9n naci\xF3 cuando el universo era un beb\xE9. Ha visto
     formarse galaxias, nacer y morir miles de estrellas... Las estrellas j\xF3venes

@@ -7,6 +7,7 @@ using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Systems;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Settings
 {
@@ -95,9 +96,9 @@ namespace Lutra.Features.Settings
         {
             try
             {
-                _view?.ShowFeedback("Cambiando contraseña...");
+                _view?.ShowFeedback(Loc.T("settings.password.changing"));
                 await Settings.ChangePassword(oldPassword, newPassword);
-                _view?.ShowFeedback("Contraseña actualizada correctamente.");
+                _view?.ShowFeedback(Loc.T("settings.password.changed"));
             }
             catch (Exception ex)
             {
@@ -138,34 +139,44 @@ namespace Lutra.Features.Settings
         {
             try
             {
-                _view?.ShowFeedback("Exportando datos...");
+                _view?.ShowFeedback(Loc.T("settings.data.exporting"));
                 string path = await Settings.ExportUserData();
-                FileSharer.Share(new[] { path }, "Mis datos de Lutra", "Copia de todos mis datos de Lutra.");
-                _view?.ShowFeedback("Datos exportados correctamente.");
+                FileSharer.Share(new[] { path }, Loc.T("settings.data.share_subject"), Loc.T("settings.data.share_text"));
+                _view?.ShowFeedback(Loc.T("settings.data.exported"));
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[SettingsController] OnExportDataClicked: {ex.Message}\n{ex.StackTrace}");
-                _view?.ShowFeedback("Error al exportar los datos.", isError: true);
+                _view?.ShowFeedback(Loc.T("settings.data.export_error"), isError: true);
             }
         }
 
         /// <summary>
-        /// Elimina todos los datos del usuario tras la confirmación del panel.
+        /// Elimina todos los datos del usuario (nube y dispositivo) tras la confirmación del panel;
+        /// la cuenta se conserva y se vuelve al onboarding.
         /// El panel de confirmación es mostrado por la vista antes de invocar este método.
         /// </summary>
         public async Task OnDeleteDataClicked()
         {
+            if (_deletingData) return;
+            _deletingData = true;
             try
             {
+                _view?.ShowFeedback(Loc.T("settings.data.deleting"));
                 await Settings.DeleteAllData();
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[SettingsController] OnDeleteDataClicked: {ex.Message}\n{ex.StackTrace}");
-                _view?.ShowFeedback("Error al eliminar los datos.", isError: true);
+                _view?.ShowFeedback(Loc.T("settings.data.delete_error"), isError: true);
+            }
+            finally
+            {
+                _deletingData = false;
             }
         }
+
+        private bool _deletingData;  // evita lanzar el borrado dos veces
 
         // ── Métodos privados ───────────────────────────────────────────
 
@@ -231,11 +242,11 @@ namespace Lutra.Features.Settings
             if (!DateTime.TryParseExact(dob, "dd/MM/yyyy",
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out var dateOfBirth))
             {
-                _view?.ShowFeedback("Fecha de nacimiento no válida (usa dd/MM/yyyy).", isError: true);
+                _view?.ShowFeedback(Loc.T("settings.profile.date_format_error"), isError: true);
                 return;
             }
             Settings.UpdateProfile(name, surname, dateOfBirth, avatar);
-            _view?.ShowFeedback("Perfil guardado correctamente.");
+            _view?.ShowFeedback(Loc.T("settings.profile.saved"));
         }
 
         private void _onChangePasswordRequestedHandler(string oldPassword, string newPassword)
@@ -261,13 +272,13 @@ namespace Lutra.Features.Settings
             {
                 await ConsentGate.SetDiaryAnalysis(enabled);
                 _view?.ShowFeedback(enabled
-                    ? "Análisis de escritura activado."
-                    : "Análisis de escritura desactivado: no aparecerá en tus informes.");
+                    ? Loc.T("settings.privacy.analysis_on")
+                    : Loc.T("settings.privacy.analysis_off"));
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[SettingsController] _safeSetDiaryAnalysis: {ex.Message}");
-                _view?.ShowFeedback("No se pudo guardar el cambio.", isError: true);
+                _view?.ShowFeedback(Loc.T("settings.error.save"), isError: true);
             }
         }
 

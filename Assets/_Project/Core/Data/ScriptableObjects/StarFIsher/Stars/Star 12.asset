@@ -18,7 +18,7 @@ MonoBehaviour:
   isStreakSpecial: 0
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  weight: 1.4 masas solares
+  weight: 1,4 masas solares
   age: "4000M a\xF1os"
   description: "\xC1mbar recuerda cuando era peque\xF1a y amarilla, y a veces echa
     de menos esa \xE9poca. Le cuesta aceptar que las estrellas cambian, pero siguen

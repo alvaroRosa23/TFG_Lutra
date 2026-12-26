@@ -1,3 +1,5 @@
+using Lutra.Core.Localization;
+
 namespace Lutra.Core.Data.Models
 {
     /// <summary>
@@ -60,31 +62,13 @@ namespace Lutra.Core.Data.Models
             }
         }
 
-        /// <summary>Nombre visible en español (el de la afición canónica).</summary>
-        public static string ToDisplayName(this HobbyType hobby)
+        /// <summary>Nombre visible en el idioma actual (el de la afición canónica).</summary>
+        public static string ToDisplayName(this HobbyType hobby) => Loc.T(hobby.LocKey());
+
+        /// <summary>Clave del nombre en la tabla de textos.</summary>
+        public static string LocKey(this HobbyType hobby)
         {
-            switch (hobby.Canonical())
-            {
-                case HobbyType.Fitness:      return "Deporte";
-                case HobbyType.Dancing:      return "Baile";
-                case HobbyType.Cooking:      return "Cocina";
-                case HobbyType.Reading:      return "Lectura";
-                case HobbyType.Gaming:       return "Videojuegos";
-                case HobbyType.Music:        return "Música";
-                case HobbyType.Drawing:      return "Pintura";
-                case HobbyType.Photography:  return "Fotografía";
-                case HobbyType.Traveling:    return "Viajes";
-                case HobbyType.Hiking:       return "Pasear";
-                case HobbyType.Meditation:   return "Meditación";
-                case HobbyType.Writing:      return "Escritura";
-                case HobbyType.Cinema:       return "Cine";
-                case HobbyType.Theater:      return "Teatro";
-                case HobbyType.Crafts:       return "Manualidades";
-                case HobbyType.Gardening:    return "Jardinería";
-                case HobbyType.Volunteering: return "Voluntariado";
-                case HobbyType.Languages:    return "Idiomas";
-                default:                     return hobby.ToString();
-            }
+            return "hobby." + hobby.Canonical().ToString().ToLowerInvariant();
         }
     }
 }

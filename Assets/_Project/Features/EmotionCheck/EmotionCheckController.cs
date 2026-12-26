@@ -9,6 +9,7 @@ using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
 using Lutra.Core.Systems;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.EmotionCheck
 {
@@ -53,7 +54,7 @@ namespace Lutra.Features.EmotionCheck
                 IsMorningCheck = true,
                 Timestamp      = DateTime.Now
             };
-            _view.SetTitle("¿Qué tal el día?");
+            _view.SetTitle(Loc.T("checkin.title.day"));
             _view.SetDate(DateTime.Now);
             _view.ResetAll();
             var hobbies = await _getHobbiesFromProfile();
@@ -72,7 +73,7 @@ namespace Lutra.Features.EmotionCheck
                 IsMorningCheck = false,
                 Timestamp      = DateTime.Now
             };
-            _view.SetTitle("¿Cómo te sientes ahora?");
+            _view.SetTitle(Loc.T("checkin.title.now"));
             _view.SetDate(DateTime.Now);
             _view.ResetAll();
             var hobbies = await _getHobbiesFromProfile();
@@ -94,13 +95,13 @@ namespace Lutra.Features.EmotionCheck
 
                 if (_view.GetSelectedMoodLevel() == 0)
                 {
-                    _view.ShowError("Selecciona cómo te sientes (las caritas)");
+                    _view.ShowError(Loc.T("checkin.error.mood"));
                     return;
                 }
 
                 if (!_view.IsEmotionSelected())
                 {
-                    _view.ShowError("Selecciona una emoción");
+                    _view.ShowError(Loc.T("checkin.error.emotion"));
                     return;
                 }
 
@@ -146,19 +147,7 @@ namespace Lutra.Features.EmotionCheck
 
                 // El registro completo lo sube DataRepository; esto marca el último check-in.
                 // Sin esperar: sin conexión la escritura queda en cola y no bloquea la navegación.
-                try
-                {
-                    _ = ServiceLocator.Get<FirestoreManager>()
-                        .SaveLastCheckIn(
-                            ServiceLocator.Get<AuthManager>().CurrentUserId,
-                            DateTime.Today,
-                            _currentRecord.EmotionType);
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogWarning($"[EmotionCheckController] " +
-                                     $"No se pudo guardar check-in en Firestore: {ex.Message}");
-                }
+                CloudSync.PushLastCheckIn(DateTime.Today, _currentRecord.EmotionType);
 
                 EventBus.EmitEmotionRegistered(_currentRecord);
 
@@ -174,7 +163,7 @@ namespace Lutra.Features.EmotionCheck
             catch (Exception ex)
             {
                 Debug.LogError($"[EmotionCheckController] OnConfirmClicked: {ex.Message}\n{ex.StackTrace}");
-                _view.ShowError("Algo fue mal, inténtalo de nuevo");
+                _view.ShowError(Loc.T("common.error.generic"));
             }
         }
 

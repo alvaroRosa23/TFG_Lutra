@@ -1,3 +1,5 @@
+using Lutra.Core.Localization;
+
 namespace Lutra.Core.Data.Models
 {
     /// <summary>
@@ -24,22 +26,13 @@ namespace Lutra.Core.Data.Models
 
     public static class EmotionTypeExtensions
     {
-        /// <summary>Nombre visible en español.</summary>
-        public static string ToDisplayName(this EmotionType emotion)
+        /// <summary>Nombre visible en el idioma actual.</summary>
+        public static string ToDisplayName(this EmotionType emotion) => Loc.T(emotion.LocKey());
+
+        /// <summary>Clave del nombre en la tabla de textos.</summary>
+        public static string LocKey(this EmotionType emotion)
         {
-            switch (emotion)
-            {
-                case EmotionType.Anxiety:     return "Ansiedad";
-                case EmotionType.Overwhelm:   return "Agobio";
-                case EmotionType.Frustration: return "Frustración";
-                case EmotionType.Sadness:     return "Tristeza";
-                case EmotionType.Nostalgia:   return "Nostalgia";
-                case EmotionType.Calm:        return "Calma";
-                case EmotionType.Energy:      return "Energía";
-                case EmotionType.Joy:         return "Alegría";
-                case EmotionType.Tiredness:   return "Cansancio";
-                default:                      return emotion.ToString();
-            }
+            return "emotion." + emotion.ToString().ToLowerInvariant();
         }
     }
 }

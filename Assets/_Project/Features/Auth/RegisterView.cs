@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Audio;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Auth
 {
@@ -23,11 +24,14 @@ namespace Lutra.Features.Auth
         public Action OnRegisterClicked;
         public Action OnBackClicked;
 
-        private void Awake()
+        private void OnEnable()
         {
             if (_passwordRequirementsLabel != null)
-                _passwordRequirementsLabel.text = "Mínimo 8 caracteres, 1 mayúscula y 1 número";
+                _passwordRequirementsLabel.text = Loc.T("register.password_rules");
+        }
 
+        private void Awake()
+        {
             _registerButton?.onClick.AddListener(() => OnRegisterClicked?.Invoke());
             _backButton?.onClick.AddListener(() => OnBackClicked?.Invoke());
 

@@ -61,7 +61,7 @@ Clase base abstracta; implementa `IMinigame`.
 - Método protegido: `BuildResult(float relaxationScore, bool completed, Dictionary<string,float> metrics = null)`
 
 ### MinigameLoader
-Carga escena aditiva → busca `IMinigame` → `Initialize` → `StartGame` → `OnGameCompleted` → consulta récord previo → guarda `MinigameSession` en BD → `EmitMinigameCompleted` → monedas → `LastOutcome` → descarga escena → `TransitionTo(MinigameActive)` (PostMinigameScreen).
+Carga escena aditiva → busca `IMinigame` → `Initialize` → `StartGame` → `OnGameCompleted` → consulta récord previo → guarda `MinigameSession` en BD → monedas → `LastOutcome` → descarga escena → `TransitionTo(MinigameActive)` (PostMinigameScreen).
 
 **Abandono**: si el resultado llega con `CompletedNaturally = false` (el jugador sale antes
 de terminar un minijuego con final), no se guarda la sesión ni se dan monedas: se descarga

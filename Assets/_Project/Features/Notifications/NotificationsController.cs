@@ -5,6 +5,7 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Systems;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Notifications
 {
@@ -79,7 +80,7 @@ namespace Lutra.Features.Notifications
             catch (Exception ex)
             {
                 Debug.LogError($"[NotificationsController] _safeDelete: {ex.Message}");
-                ToastNotification.ShowError("No se pudo borrar la notificación");
+                ToastNotification.ShowError(Loc.T("notifications.error.delete"));
             }
         }
 
@@ -125,7 +126,7 @@ namespace Lutra.Features.Notifications
             catch (Exception ex)
             {
                 Debug.LogError($"[NotificationsController] _safeOpen: {ex.Message}");
-                ToastNotification.ShowError("No se pudieron cargar las notificaciones");
+                ToastNotification.ShowError(Loc.T("notifications.error.load"));
             }
         }
 
@@ -135,7 +136,7 @@ namespace Lutra.Features.Notifications
             catch (Exception ex)
             {
                 Debug.LogError($"[NotificationsController] _safeLoadPage: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -166,8 +167,8 @@ namespace Lutra.Features.Notifications
         {
             switch (notification.Type)
             {
-                case NotificationType.Who5Available: return "Completar";
-                case NotificationType.Support:       return "Ver recursos";
+                case NotificationType.Who5Available: return Loc.T("notifications.action.who5");
+                case NotificationType.Support:       return Loc.T("notifications.action.support");
                 default:                             return null;
             }
         }

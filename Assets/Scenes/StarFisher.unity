@@ -435,6 +435,7 @@ GameObject:
   - component: {fileID: 143803850}
   - component: {fileID: 143803852}
   - component: {fileID: 143803851}
+  - component: {fileID: 143803853}
   m_Layer: 5
   m_Name: NewBadge
   m_TagString: Untagged
@@ -561,6 +562,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 143803849}
   m_CullTransparentMesh: 1
+--- !u!114 &143803853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143803849}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stars.new
 --- !u!1 &169563977
 GameObject:
   m_ObjectHideFlags: 0
@@ -2115,6 +2129,7 @@ GameObject:
   - component: {fileID: 520464881}
   - component: {fileID: 520464883}
   - component: {fileID: 520464882}
+  - component: {fileID: 520464884}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2241,6 +2256,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 520464880}
   m_CullTransparentMesh: 1
+--- !u!114 &520464884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 520464880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigame.exit.no
 --- !u!1 &529329410
 GameObject:
   m_ObjectHideFlags: 0
@@ -2910,6 +2938,7 @@ GameObject:
   - component: {fileID: 794827175}
   - component: {fileID: 794827177}
   - component: {fileID: 794827176}
+  - component: {fileID: 794827178}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3036,6 +3065,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 794827174}
   m_CullTransparentMesh: 1
+--- !u!114 &794827178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794827174}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.close
 --- !u!1 &818870083
 GameObject:
   m_ObjectHideFlags: 0
@@ -3122,6 +3164,7 @@ GameObject:
   - component: {fileID: 850235229}
   - component: {fileID: 850235231}
   - component: {fileID: 850235230}
+  - component: {fileID: 850235232}
   m_Layer: 5
   m_Name: TextLabel
   m_TagString: Untagged
@@ -3249,6 +3292,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 850235228}
   m_CullTransparentMesh: 1
+--- !u!114 &850235232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850235228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: starfisher.exit.message
 --- !u!1 &855282963
 GameObject:
   m_ObjectHideFlags: 0
@@ -6883,6 +6939,7 @@ GameObject:
   - component: {fileID: 2026976316}
   - component: {fileID: 2026976318}
   - component: {fileID: 2026976317}
+  - component: {fileID: 2026976319}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -7009,6 +7066,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2026976315}
   m_CullTransparentMesh: 1
+--- !u!114 &2026976319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026976315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigame.exit.yes
 --- !u!1 &2044260938
 GameObject:
   m_ObjectHideFlags: 0
@@ -7020,6 +7090,7 @@ GameObject:
   - component: {fileID: 2044260939}
   - component: {fileID: 2044260941}
   - component: {fileID: 2044260940}
+  - component: {fileID: 2044260942}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -7146,6 +7217,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2044260938}
   m_CullTransparentMesh: 1
+--- !u!114 &2044260942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2044260938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stars.book.title
 --- !u!1 &2094273594
 GameObject:
   m_ObjectHideFlags: 0

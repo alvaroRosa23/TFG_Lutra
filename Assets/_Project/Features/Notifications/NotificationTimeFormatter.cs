@@ -1,5 +1,5 @@
 using System;
-using System.Globalization;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Notifications
 {
@@ -9,19 +9,17 @@ namespace Lutra.Features.Notifications
     /// </summary>
     public static class NotificationTimeFormatter
     {
-        private static readonly CultureInfo _es = new CultureInfo("es-ES");
-
         /// <summary>"Hoy", "Ayer", "Esta semana" (últimos 7 días) o la fecha ("3 de octubre").</summary>
         public static string GroupLabel(DateTime createdAt, DateTime today)
         {
             int daysAgo = (today.Date - createdAt.Date).Days;
 
-            if (daysAgo <= 0) return "Hoy";
-            if (daysAgo == 1) return "Ayer";
-            if (daysAgo < 7)  return "Esta semana";
+            if (daysAgo <= 0) return Loc.T("notifications.group.today");
+            if (daysAgo == 1) return Loc.T("notifications.group.yesterday");
+            if (daysAgo < 7)  return Loc.T("notifications.group.week");
 
-            string format = createdAt.Year == today.Year ? "d 'de' MMMM" : "d 'de' MMMM 'de' yyyy";
-            return createdAt.ToString(format, _es);
+            return Loc.T(createdAt.Year == today.Year ? "notifications.group.date" : "notifications.group.date_year",
+                         ("date", createdAt));
         }
 
         /// <summary>Hora de la tarjeta; en "Esta semana" con el día delante ("lunes, 18:42").</summary>
@@ -29,8 +27,8 @@ namespace Lutra.Features.Notifications
         {
             int daysAgo = (today.Date - createdAt.Date).Days;
             return daysAgo >= 2 && daysAgo < 7
-                ? createdAt.ToString("dddd, HH:mm", _es)
-                : createdAt.ToString("HH:mm", _es);
+                ? createdAt.ToString("dddd, HH:mm", Loc.Culture)
+                : createdAt.ToString("HH:mm", Loc.Culture);
         }
     }
 }

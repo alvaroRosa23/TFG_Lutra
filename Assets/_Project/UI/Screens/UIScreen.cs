@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Architecture;
 
@@ -7,15 +5,10 @@ namespace Lutra.UI.Screens
 {
     /// <summary>
     /// Clase base de todas las pantallas de la app.
-    /// Gestiona ciclo de vida (show/hide), fade del CanvasGroup y callbacks de foco.
+    /// Gestiona el ciclo de vida (show/hide) y los callbacks de foco.
     ///
     /// Implementa IAppState para que AppStateMachine pueda controlar la pantalla
     /// directamente: OnEnter → Show + OnScreenFocused; OnExit → Hide + OnScreenUnfocused.
-    ///
-    /// Uso desde ScreenManager:
-    ///   NavigateTo(state) → Hide() pantalla anterior + Show() pantalla nueva.
-    ///
-    /// Animaciones: PlayEnterAnimation / PlayExitAnimation disponibles para uso manual.
     /// </summary>
     public abstract class UIScreen : MonoBehaviour, IAppState
     {
@@ -39,20 +32,19 @@ namespace Lutra.UI.Screens
         // ── API pública ────────────────────────────────────────────────
 
         /// <summary>
-        /// Activa el GameObject. Cuando se usa sin ScreenManager dispara PlayEnterAnimation()
-        /// como fire-and-forget. ScreenManager llama a PlayEnterAnimation() por separado.
+        /// Activa el GameObject.
         /// </summary>
         public virtual void Show()
         {
             gameObject.SetActive(true);
-            // Garantizar que el alpha sea visible; PlayExitAnimation lo puede haber dejado en 0
+            // Garantizar que se vea aunque el CanvasGroup se quedara transparente en el editor
             if (_canvasGroup != null)
                 _canvasGroup.alpha = 1f;
             IsVisible = true;
         }
 
         /// <summary>
-        /// Desactiva el GameObject. Llamar siempre después de haber esperado PlayExitAnimation().
+        /// Desactiva el GameObject.
         /// </summary>
         public virtual void Hide()
         {
@@ -60,16 +52,10 @@ namespace Lutra.UI.Screens
             gameObject.SetActive(false);
         }
 
-        /// <summary>Animación de entrada. Debe ser esperada con await antes de considerar la pantalla lista.</summary>
-        public abstract Task PlayEnterAnimation();
-
-        /// <summary>Animación de salida. Debe ser esperada con await antes de llamar a Hide().</summary>
-        public abstract Task PlayExitAnimation();
-
-        /// <summary>Llamado por ScreenManager cuando esta pantalla pasa a ser la activa.</summary>
+        /// <summary>Llamado al entrar en esta pantalla, cuando pasa a ser la activa.</summary>
         public virtual void OnScreenFocused() { }
 
-        /// <summary>Llamado por ScreenManager cuando esta pantalla deja de ser la activa.</summary>
+        /// <summary>Llamado al salir de esta pantalla, cuando deja de ser la activa.</summary>
         public virtual void OnScreenUnfocused() { }
 
         // ── IAppState ──────────────────────────────────────────────────
@@ -78,6 +64,7 @@ namespace Lutra.UI.Screens
         public void OnEnter()
         {
             Show();
+            OnScreenFocused();
         }
 
         /// <summary>AppStateMachine sale de este estado → oculta la pantalla y notifica la pérdida de foco.</summary>
@@ -89,44 +76,5 @@ namespace Lutra.UI.Screens
 
         /// <summary>Llamado cada frame por AppStateMachine mientras esta pantalla está activa. Override para lógica por frame.</summary>
         public virtual void OnUpdate() { }
-
-        // ── Helpers protegidos ─────────────────────────────────────────
-
-        /// <summary>
-        /// Interpola el alpha del CanvasGroup de <paramref name="from"/> a <paramref name="to"/>
-        /// en <paramref name="duration"/> segundos usando WaitForEndOfFrame por frame.
-        /// </summary>
-        protected Task FadeCanvasGroup(float from, float to, float duration)
-        {
-            var tcs = new TaskCompletionSource<bool>();
-            StartCoroutine(_fadeCoroutine(from, to, duration, tcs));
-            return tcs.Task;
-        }
-
-        // ── Métodos privados ───────────────────────────────────────────
-
-        private IEnumerator _fadeCoroutine(float from, float to, float duration,
-                                           TaskCompletionSource<bool> tcs)
-        {
-            if (_canvasGroup == null)
-            {
-                tcs.SetResult(true);
-                yield break;
-            }
-
-            _canvasGroup.alpha = from;
-            float elapsed = 0f;
-
-            while (elapsed < duration)
-            {
-                yield return new WaitForEndOfFrame();
-                elapsed           += Time.deltaTime;
-                float t            = Mathf.Clamp01(elapsed / duration);
-                _canvasGroup.alpha = Mathf.Lerp(from, to, t);
-            }
-
-            _canvasGroup.alpha = to;
-            tcs.SetResult(true);
-        }
     }
 }

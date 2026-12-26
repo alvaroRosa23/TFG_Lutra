@@ -5,6 +5,8 @@ using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
+using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Minigames
 {
@@ -90,9 +92,9 @@ namespace Lutra.Features.Minigames
         {
             _currentDetailDef = def;
 
-            if (_detailTitle != null)       _detailTitle.text       = def.displayName;
-            if (_detailDescription != null) _detailDescription.text = def.description;
-            if (_detailTime != null)        _detailTime.text        = $"Tiempo Estimado: {_formatTime(def.estimatedTimeSeconds)}";
+            if (_detailTitle != null)       _detailTitle.text       = def.Name;
+            if (_detailDescription != null) _detailDescription.text = def.Description;
+            if (_detailTime != null)        _detailTime.text        = Loc.T("minigames.time", ("time", _formatTime(def.estimatedTimeSeconds)));
             if (_detailRecord != null)      _detailRecord.text      = recordText;
 
             if (_detailPreviewImage != null && def.previewImage != null)
@@ -105,7 +107,7 @@ namespace Lutra.Features.Minigames
                 _detailPlayButton.interactable = def.isAvailable;
                 var label = _detailPlayButton.GetComponentInChildren<TextMeshProUGUI>();
                 if (label != null)
-                    label.text = def.isAvailable ? "Jugar" : "Próximamente";
+                    label.text = Loc.T(def.isAvailable ? "minigames.play" : "common.coming_soon");
             }
 
             _detailPanel?.SetActive(true);
@@ -130,7 +132,7 @@ namespace Lutra.Features.Minigames
 
         private void _populateContainer(Transform container, List<MinigameDefinition> definitions)
         {
-            _clearContainer(container);
+            UIContainer.Clear(container);
 
             if (definitions == null || container == null || _minigameCardPrefab == null) return;
 
@@ -157,7 +159,7 @@ namespace Lutra.Features.Minigames
 
         private void _populateDetailTags(MinigameDefinition def)
         {
-            _clearContainer(_detailTagsContainer);
+            UIContainer.Clear(_detailTagsContainer);
 
             if (def.tags == null || _tagPrefab == null || _detailTagsContainer == null) return;
 
@@ -167,17 +169,6 @@ namespace Lutra.Features.Minigames
                 var label  = tagObj.GetComponentInChildren<TextMeshProUGUI>();
                 if (label != null)
                     label.text = tag.ToDisplayName();
-            }
-        }
-
-        private void _clearContainer(Transform container)
-        {
-            if (container == null) return;
-            for (int i = container.childCount - 1; i >= 0; i--)
-            {
-                var child = container.GetChild(i);
-                child.gameObject.SetActive(false); // el LayoutGroup ignora inactivos inmediatamente
-                Destroy(child.gameObject);
             }
         }
 

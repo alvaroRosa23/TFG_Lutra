@@ -1,3 +1,5 @@
+using Lutra.Core.Localization;
+
 namespace Lutra.Features.SafeZone
 {
     /// <summary>
@@ -28,16 +30,12 @@ namespace Lutra.Features.SafeZone
             return (int)item <= (int)slot;
         }
 
-        public static string ToDisplayName(this ItemSize size)
+        public static string ToDisplayName(this ItemSize size) => Loc.T(size.LocKey());
+
+        /// <summary>Clave del nombre en la tabla de textos.</summary>
+        public static string LocKey(this ItemSize size)
         {
-            switch (size)
-            {
-                case ItemSize.Small:  return "Pequeño";
-                case ItemSize.Medium: return "Mediano";
-                case ItemSize.Large:  return "Grande";
-                case ItemSize.Wall:   return "Pared";
-                default:              return string.Empty;
-            }
+            return "size." + size.ToString().ToLowerInvariant();
         }
     }
 }

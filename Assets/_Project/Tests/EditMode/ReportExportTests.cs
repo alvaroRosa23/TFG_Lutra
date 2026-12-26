@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 using Lutra.Features.Charts;
 
 namespace Lutra.Tests
@@ -75,13 +76,13 @@ namespace Lutra.Tests
             };
         }
 
-        public static byte[] SamplePdf(bool includeNotes = true)
+        public static byte[] SamplePdf(bool includeNotes = true, string language = Languages.Spanish)
         {
             var input = SampleInput();
             return ReportPdfBuilder.Build(input, ReportCalculator.Calculate(input), new ReportPdfOptions
             {
                 PatientName = "Ana López", DateOfBirth = new DateTime(1995, 3, 14), ProfileCreatedAt = input.ProfileCreatedAt,
-                IncludeNotes = includeNotes, GeneratedAt = Start.AddDays(40).AddHours(12)
+                Texts = Loc.For(language), IncludeNotes = includeNotes, GeneratedAt = Start.AddDays(40).AddHours(12)
             });
         }
 
@@ -151,6 +152,17 @@ namespace Lutra.Tests
             Assert.IsTrue(lines.All(l => PdfDocumentWriter.TextWidth(l, 10f) <= 60f || !l.Contains(' ')));
         }
 
+        [Test]
+        public void Pdf_EnInglesNoDejaTextosEnEspanol()
+        {
+            string pdf = Encoding.GetEncoding("ISO-8859-1").GetString(SamplePdf(includeNotes: false, Languages.English));
+            StringAssert.Contains("Emotional tracking report", pdf);
+            StringAssert.Contains("Average mood", pdf);
+            foreach (string spanish in new[] { "nimo", " de ", " del ", "Semana", "Partidas", "Nivel ", "Trabajo", "Deporte", "report." })
+                StringAssert.DoesNotContain(spanish, pdf);
+            Assert.AreEqual(Languages.Spanish, Loc.Language);   // no cambia el idioma de la app
+        }
+
         // ── CSV ────────────────────────────────────────────────────────
 
         [Test]
@@ -188,6 +200,28 @@ namespace Lutra.Tests
             StringAssert.EndsWith(",1,80", sessionLines[1]);   // válida, puntuación 80
             StringAssert.Contains("who5_bajo", files["avisos_apoyo.csv"]);
             StringAssert.Contains(",1,1,2,1,1,6,24,45", files["who5.csv"]);
+        }
+
+        [Test]
+        public void Csv_EnIngles_MismasFilasYColumnas()
+        {
+            var input = SampleInput();
+            var data  = ReportCalculator.Calculate(input);
+            var es = ReportCsvBuilder.Build(input, data, true, "1.0", Loc.For(Languages.Spanish));
+            var en = ReportCsvBuilder.Build(input, data, true, "1.0", Loc.For(Languages.English));
+
+            Assert.AreEqual(es.Count, en.Count);
+            for (int i = 0; i < es.Count - 1; i++)   // el último es el LEEME
+            {
+                string[] a = es[i].content.Split(new[] { "\r\n" }, StringSplitOptions.None), b = en[i].content.Split(new[] { "\r\n" }, StringSplitOptions.None);
+                Assert.AreEqual(a.Length, b.Length, en[i].name);
+                Assert.AreEqual(a[0].Split(',').Length, b[0].Split(',').Length, en[i].name);
+            }
+            var files = en.ToDictionary(f => f.name, f => f.content);
+            StringAssert.Contains(",day,", files["records.csv"]);
+            StringAssert.Contains("Work", files["records.csv"]);
+            StringAssert.Contains("low_who5", files["support_alerts.csv"]);
+            StringAssert.Contains("records.csv", files["README.txt"]);
         }
 
         [Test]

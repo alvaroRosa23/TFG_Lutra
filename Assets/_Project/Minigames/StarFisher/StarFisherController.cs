@@ -8,6 +8,7 @@ using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
 using Lutra.Core.Systems;
 using Lutra.Features.StarCollection;
+using Lutra.Core.Localization;
 
 namespace Lutra.Minigames
 {
@@ -225,7 +226,7 @@ namespace Lutra.Minigames
             _view.ShowPowerBar(false);
             _view.SetCasts(_castIndex + 1, _tuning.casts);
             _view.SetPose(AstronautPose.Cast);
-            _view.SetHint("Mantén pulsado y suelta para lanzar");
+            _view.SetHint(Loc.T("starfisher.hint.cast"));
             _view.SetBookButtonVisible(_book != null);
         }
 
@@ -235,7 +236,7 @@ namespace Lutra.Minigames
             _chargeTime = 0f;
             _view.SetBookButtonVisible(false);
             _view.ShowPowerBar(true);
-            _view.SetHint("Suelta para lanzar");
+            _view.SetHint(Loc.T("starfisher.hint.release"));
             _chargeSound = AudioManager.PlayStoppable(SoundId.StarCharge, loop: true);
         }
 
@@ -259,7 +260,7 @@ namespace Lutra.Minigames
             if (_perfectCast)
             {
                 _scoring.RegisterPerfectCast();
-                _view.ShowMessage("¡Lanzamiento perfecto!");
+                _view.ShowMessage(Loc.T("starfisher.perfect_cast"));
                 AudioManager.Play(SoundId.StarPerfectCast);
             }
 
@@ -277,7 +278,7 @@ namespace Lutra.Minigames
 
             if (_glowZones != null) _glowZones.Begin();
             _view.SetPose(AstronautPose.Wait);
-            _view.SetHint("Mueve el dedo para llevar el anzuelo a las zonas brillantes");
+            _view.SetHint(Loc.T("starfisher.hint.move"));
         }
 
         private void _tickWaiting(float deltaTime)
@@ -320,7 +321,7 @@ namespace Lutra.Minigames
             _rod.ShowHookedStar(true, 0, _tierColor(0));
             _view.ShowBite(true);
             _view.SetBiteTimeLeft(_isStreakCatch ? -1f : 1f);
-            _view.SetHint("¡Ha picado! Toca la pantalla");
+            _view.SetHint(Loc.T("starfisher.hint.bite"));
             AudioManager.Play(SoundId.StarBite);
 
             if (_tuning.vibrateOnBite) Haptics.Vibrate();
@@ -345,7 +346,7 @@ namespace Lutra.Minigames
             _rod.BeginReel();
             _view.ShowBite(false);
             _view.SetPose(AstronautPose.Reel);
-            _view.SetHint("¡Toca rápido para tirar de ella!");
+            _view.SetHint(Loc.T("starfisher.hint.reel"));
             _view.SetReelIdle(_isStreakCatch ? -1f : 1f);
             _view.SetReelTier(_zoomForTier(0), _tierColor(0), _hookWorldPosition(), pulse: true);
         }
@@ -458,7 +459,7 @@ namespace Lutra.Minigames
             if (_record.IsNew) AudioManager.Play(SoundId.StarNewDiscovery);
 
             if (_record.CompletedCollection)
-                _view.ShowMessage("¡Has registrado todas las estrellas! Mira por el telescopio de tu Zona Segura");
+                _view.ShowMessage(Loc.T("starfisher.collection_done"));
         }
 
         /// <summary>
@@ -499,8 +500,8 @@ namespace Lutra.Minigames
             _view.SetPose(AstronautPose.Wait);
             _view.SetHint(string.Empty);
             _view.ShowMessage(atBite
-                ? "La estrella se ha ido... No pasa nada, habrá más."
-                : "Se ha escapado... No pasa nada, habrá más.");
+                ? Loc.T("starfisher.lost_bite")
+                : Loc.T("starfisher.lost_reel"));
         }
 
         private void _nextCast()
@@ -517,8 +518,8 @@ namespace Lutra.Minigames
             _view.SetHint(string.Empty);
             _view.SetBookButtonVisible(false);
             _view.ShowMessage(_scoring.Caught == _tuning.casts
-                ? "¡Pesca perfecta! Has pescado todas las estrellas"
-                : $"¡Buena pesca! {_scoring.Caught} de {_tuning.casts} estrellas");
+                ? Loc.T("starfisher.end_perfect")
+                : Loc.T("starfisher.end", ("caught", _scoring.Caught), ("total", _tuning.casts)));
         }
 
         // ── Handlers de entrada ────────────────────────────────────────

@@ -29,6 +29,7 @@ namespace Lutra.Core.Data.Models
 
         public NotificationType Type { get; set; }
 
+        /// <summary>Título y cuerpo se guardan con StoredText (clave + datos) y se muestran con StoredText.Render.</summary>
         public string Title { get; set; }
 
         public string Body { get; set; }

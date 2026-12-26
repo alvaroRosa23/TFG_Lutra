@@ -57,11 +57,11 @@ De arriba abajo (scroll vertical):
 
 ### 3.1 Por qué WHO-5
 
-Índice de bienestar de la OMS: 5 ítems, ~1 minuto, uso libre sin licencia, validado en español y con puntos de corte publicados (Topp et al., 2015). Aporta al informe una medida estandarizada (nivel A) junto a los datos diarios.
+Índice de bienestar de la OMS: 5 ítems, ~1 minuto, licencia CC BY-NC-SA 3.0 IGO (© OMS, 2024: uso no comercial, citando la fuente y sin el logo de la OMS), validado en español y con puntos de corte publicados (Topp et al., 2015). Aporta al informe una medida estandarizada (nivel A) junto a los datos diarios.
 
 > **Estado: implementado (Fase 3)**, con el protocolo de apoyo tras un índice ≤ 28 (Fase 4).
 
-Código: `Features/Who5/` (`Who5Questionnaire` con ítems, puntuación y calendario; `Who5Screen`, `Who5Controller`, `Who5View`) y `Core/Systems/Who5Scheduler`.
+Código: `Features/Who5/` (`Who5Screen`, `Who5Controller`, `Who5View`) y `Core/Systems/` (`Who5Questionnaire` con ítems, puntuación y calendario; `Who5Scheduler`).
 
 ### 3.2 Disponibilidad (cada 14 días)
 
@@ -84,7 +84,7 @@ Centro de notificaciones → notificación anclada "Cuestionario de bienestar" �
   → Envío (Who5Controller._safeSubmit):
       1. Guardar ScaleResponse (sync automático a Firestore)
       2. ResolvePinned("who5-{fecha}") → desaparece del centro y se quita la "!"
-      3. +20 monedas → EmitCoinsChanged + notificación de recompensa
+      3. +20 monedas y notificación de recompensa (RewardSystem.GrantAsync)
       4. Programar el push del siguiente cuestionario
       5. Si índice ≤ 28 → protocolo de apoyo (§6.3)
       6. Agradecimiento: "Tu índice de bienestar: N / 100", "+20 monedas",
@@ -104,11 +104,11 @@ Enunciado: *"Durante las últimas dos semanas…"*
 2. Me he sentido tranquilo/a y relajado/a.
 3. Me he sentido activo/a y enérgico/a.
 4. Me he despertado fresco/a y descansado/a.
-5. Mi vida diaria ha estado llena de cosas que me interesan.
+5. Mi vida cotidiana ha estado llena de cosas que me interesan.
 
 Opciones (puntuación): Todo el tiempo (5) · La mayor parte del tiempo (4) · Más de la mitad del tiempo (3) · Menos de la mitad del tiempo (2) · De vez en cuando (1) · Nunca (0).
 
-> Textos en `Who5Questionnaire.Items` / `Options`. **Verificar el texto exacto con la versión oficial en español** publicada por la Psychiatric Research Unit (Mental Health Centre North Zealand) antes de publicar la app. Las formas "/a" son una adaptación de lenguaje inclusivo que hay que mencionar en la memoria.
+> Textos en la tabla (`who5.item.*`, `who5.option.*`), comprobados el 2026-12-26 con la [edición de la OMS de 2024](https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original4da539d6ed4b49389e3afe47cda2326a.pdf) (inglés) y su [traducción al español](https://www.infocop.es/wp-content/uploads/2025/10/oms-cinco-indice-de-bienestar-oms-5.pdf). Las formas "/a" son una adaptación de lenguaje inclusivo que hay que mencionar en la memoria. La cita de la OMS que pide la licencia sale en la introducción del cuestionario (`who5.citation`).
 
 ### 3.5 Puntuación
 
@@ -145,12 +145,13 @@ Estadísticas → **Exportar informe para mi profesional** → panel de exportac
 | Opción | Defecto |
 |---|---|
 | Periodo | Últimos 30 días (otras: 7 días, 3 meses, todo). Por defecto sigue al periodo visible en Estadísticas. *El rango "desde–hasta" personalizado queda fuera por ahora.* |
+| Idioma del informe (Español / English) | El de la app |
 | Incluir notas y texto del diario | **Desmarcado** |
 | Incluir datos en bruto (CSV) | Marcado |
 
 → **Generar** → se crean los archivos en `Application.temporaryCachePath` → menú nativo de compartir (plugin **NativeShare**, licencia MIT) → el usuario elige destino (correo, WhatsApp, Drive…).
 
-- Nombres: `Lutra_Informe_yyyy-MM-dd.pdf` y `Lutra_Datos_yyyy-MM-dd.zip`.
+- Nombres: `Lutra_Informe_yyyy-MM-dd.pdf` y `Lutra_Datos_yyyy-MM-dd.zip` (en inglés, `Lutra_Report_…` y `Lutra_Data_…`).
 - Los archivos se escriben en `temporaryCachePath/LutraExport` y se borran **al empezar la siguiente exportación** (no al volver a la app: el menú de compartir del sistema puede seguir leyéndolos). El sistema operativo también puede limpiar esa carpeta.
 - En el editor de Unity, en lugar del menú de compartir se abre la carpeta con los archivos.
 - La exportación JSON de Ajustes (`SettingsManager.ExportUserData`) incluye todos los datos del usuario y se comparte igual (derecho de portabilidad, RGPD art. 20).
@@ -186,7 +187,7 @@ Cada cifra lleva su *n*; cada sección indica su nivel de evidencia (A / B / C).
 
 ### 4.4 Datos en bruto (`Lutra_Datos_yyyy-MM-dd.zip`)
 
-Formato pensado para Excel, SPSS, R o Python: UTF-8 con BOM, separador `,`, decimales con `.`, fechas ISO 8601, una fila por observación. Los identificadores son **números secuenciales anónimos**, no los `RemoteId`.
+Formato pensado para Excel, SPSS, R o Python: UTF-8 con BOM, separador `,`, decimales con `.`, fechas ISO 8601, una fila por observación. Los identificadores son **números secuenciales anónimos**, no los `RemoteId`. Con el informe en inglés, los nombres de archivo, columnas y códigos salen en inglés (`csv.*` en la tabla de textos).
 
 | Archivo | Una fila por… | Columnas |
 |---|---|---|
@@ -228,7 +229,7 @@ Formato pensado para Excel, SPSS, R o Python: UTF-8 con BOM, separador `,`, deci
 
 Pantalla `ConsentScreen` (`AppState.Consent`). Se llega con `ConsentGate.ContinueTo(destino)`, que sustituye a la navegación a MainMenu / EmotionCheck en tres puntos:
 - **Usuarios nuevos:** al terminar el onboarding de perfil y **antes del primer check-in**. Nombre y fecha de nacimiento no son datos de salud; los registros emocionales sí, y empiezan en el check-in. Así el consentimiento llega antes de tratar datos de salud y se puede guardar en el perfil.
-- **Usuarios existentes sin consentimiento** (o con una versión anterior): al abrir la app (`GameManager`) y al iniciar sesión (`LoginController`).
+- **Usuarios existentes sin consentimiento** (o con una versión anterior): al abrir la app y al iniciar sesión (`SessionFlow`).
 
 Textos en `ConsentTexts` (resumen):
 
@@ -244,7 +245,7 @@ Casillas:
 
 "Aceptar y continuar" solo se activa con la casilla obligatoria marcada. **"No acepto"** cierra la sesión y vuelve al login con un aviso: sin consentimiento no se pueden registrar datos de bienestar.
 
-Se guarda en `UserProfile.Preferences` (se sincroniza con Firestore con el resto de preferencias): `consentVersion` (`ConsentGate.CurrentVersion` = "1.0"), `consentDate` (ISO 8601), `diaryLanguageAnalysis` ("true"/"false"). Si cambia el texto del consentimiento, se sube `CurrentVersion` y se vuelve a pedir.
+Se guarda en `UserProfile.Preferences` (se sincroniza con Firestore con el resto de preferencias): `consentVersion` (`ConsentGate.CurrentVersion` = "1.0"), `consentDate` (ISO 8601), `consentLanguage` (idioma del texto aceptado), `diaryLanguageAnalysis` ("true"/"false"). Si cambia el texto del consentimiento, se sube `CurrentVersion` y se vuelve a pedir.
 
 ### 6.3 Protocolo de apoyo (crisis)
 

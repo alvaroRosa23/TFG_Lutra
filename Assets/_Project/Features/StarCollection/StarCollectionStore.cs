@@ -6,8 +6,8 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Data.ScriptableObjects;
-using Lutra.Core.Events;
 using Lutra.Core.Systems;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.StarCollection
 {
@@ -128,11 +128,11 @@ namespace Lutra.Features.StarCollection
             if (await Repo.IsItemUnlocked(profile.Id, itemId)) return false;
 
             await Repo.UnlockItem(profile.Id, itemId);
-            EventBus.EmitRewardGranted(new RewardGrant
+            await RewardSystem.GrantAsync(new RewardGrant
             {
                 Source = RewardSource.StarCollection,
-                Title  = "¡Has registrado todas las estrellas!",
-                Body   = "Mira por el telescopio de tu Zona Segura: la constelación Lutra te espera"
+                Title  = StoredText.Of("reward.stars.title"),
+                Body   = StoredText.Of("reward.stars.body")
             });
 
             Debug.Log("[StarCollectionStore] Colección completa: aviso enviado y telescopio activado");

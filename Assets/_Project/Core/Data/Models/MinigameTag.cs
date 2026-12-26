@@ -1,3 +1,5 @@
+using Lutra.Core.Localization;
+
 namespace Lutra.Core.Data.Models
 {
     /// <summary>
@@ -22,17 +24,13 @@ namespace Lutra.Core.Data.Models
 
     public static class MinigameTagExtensions
     {
-        /// <summary>Nombre visible en español (los valores del enum no llevan tildes).</summary>
-        public static string ToDisplayName(this MinigameTag tag)
+        /// <summary>Nombre visible en el idioma actual (los valores del enum no llevan tildes).</summary>
+        public static string ToDisplayName(this MinigameTag tag) => Loc.T(tag.LocKey());
+
+        /// <summary>Clave del nombre en la tabla de textos.</summary>
+        public static string LocKey(this MinigameTag tag)
         {
-            switch (tag)
-            {
-                case MinigameTag.Energia:       return "Energía";
-                case MinigameTag.Respiracion:   return "Respiración";
-                case MinigameTag.Logica:        return "Lógica";
-                case MinigameTag.Contemplacion: return "Contemplación";
-                default:                        return tag.ToString();
-            }
+            return "tag." + tag.ToString().ToLowerInvariant();
         }
     }
 }

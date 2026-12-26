@@ -12,6 +12,7 @@ Guía para Claude Code en este repositorio.
 > - `docs/METRICS.md` — catálogo de datos y métricas: qué se registra, fórmulas, base científica, bibliografía
 > - `docs/PROFESSIONAL_REPORT.md` — pantalla de Estadísticas, WHO-5, informe exportable para profesionales, seguridad (edad, consentimiento, protocolo de apoyo)
 > - `docs/NOTIFICATION_CENTER.md` — centro de notificaciones (recompensas, WHO-5 anclado)
+> - `docs/LOCALIZATION.md` — textos en español e inglés: tabla, `Loc`, `LocalizedText`, fases
 > - `docs/AUDIO.md` — efectos de sonido y música de minijuegos: lista de archivos, cuándo suena cada uno
 > - `docs/ROADMAP.md` — fases de implementación pendientes y registro de decisiones
 
@@ -52,7 +53,8 @@ Guía para Claude Code en este repositorio.
 | `MascotController` | Búho animado con `Animator` (no está en la escena). La nutria del menú es `OtterIdle` con `SpriteFrameAnimator` (41 fotogramas) |
 | `MinigameLoader` | Carga y descarga minijuegos con Additive Scene Loading |
 | `StreakManager` | `RegisterCheckIn`, `GetCurrentStreak`, `HasCheckedInToday`; hitos 7/14/30 días |
-| `RewardSystem` | Evalúa y otorga recompensas tras cada check-in emocional |
+| `RewardSystem` | `GrantAsync(RewardGrant)`: única forma de dar una recompensa (suma las monedas y emite `OnRewardGranted`). También evalúa las `RewardDefinition` tras cada check-in (lista vacía por ahora) |
+| `SessionFlow` | `EnterAsync(alwaysWaitForSync)`: entrada con sesión iniciada (perfil, restauración, sincronización, pantalla inicial), común al arranque y al login. Devuelve `false` si no se pudo leer Firestore: nunca abrir el onboarding en ese caso, sobrescribiría el perfil |
 | `SettingsManager` | Preferencias de usuario; escribe `ColorblindFeature.CurrentMode`. Los ajustes de cada usuario van en `UserProfile.Preferences["appSettings"]` (se sincronizan con Firestore); en Login/Registro/Onboarding se usan los por defecto, sin filtro |
 | `ColorblindFeature` | URP ScriptableRendererFeature (daltonización: Machado 2009 + redistribución del error); propiedad estática `CurrentMode`; shader `Assets/Shaders/Colorblind.shader`. **Solo llega a Canvas en Screen Space - Camera** |
 | `NotificationManager` | Push del sistema operativo: recordatorio diario y aviso de racha en peligro |
@@ -65,7 +67,8 @@ Guía para Claude Code en este repositorio.
 | `RegistrationFlow` | Registro a medias: `IsPending`, `Complete()` al aceptar el consentimiento, `CancelAsync()` al abandonarlo (borra la cuenta recién creada) |
 | `Haptics` | `Vibrate()`: única forma de vibrar; respeta el ajuste "Vibración" |
 | `AudioManager` | `Play(SoundId)`, `PlayStoppable`/`Stop`, `PlayMusic(MusicId)`: única forma de sonar algo; respeta "Música"/"Efectos". Clips por nombre en `Resources/Audio/SFX` y `Music` (`SoundCatalog`); toque de UI automático (`NoClickSound` para quitarlo). Se crea solo |
-| `ScreenManager` | `NavigateTo` / `NavigateBack`, historial de pantallas |
+| `Loc` | `T("clave", ("dato", valor))`, `Plural`, `Culture`: textos en el idioma actual desde `Resources/Localization/Strings.csv`; los fijos de las escenas llevan `LocalizedText`. Migración por fases en `docs/LOCALIZATION.md` |
+| `ScreenManager` | Lista de pantallas (`_screens`): las registra en `AppStateMachine` al arrancar. No navega |
 
 ### Estados de la aplicación (AppState)
 
@@ -97,7 +100,7 @@ si el perfil no tiene el consentimiento de datos de salud vigente, pasa antes po
 
 `Anxiety=0, Overwhelm=1, Frustration=2, Sadness=3, Nostalgia=4, Calm=5, Energy=6, Joy=7, Tiredness=8`
 
-Las 8 primeras van por valencia; `Tiredness` (Cansancio) se añadió al final porque los valores se guardan como número. Emoción nueva = valor al final + `ToDisplayName` + `EmotionCircumplex` + `EmotionTheme` (en las listas de `ThemeManager` y `ChartsView`) + entrada en las 5 `CultureOverride_*` + `EmotionMinigameMap` + mensajes de `PostMinigameScreen`. Las listas de botones se generan solas.
+Las 8 primeras van por valencia; `Tiredness` (Cansancio) se añadió al final porque los valores se guardan como número. Emoción nueva = valor al final + `emotion.*` y `postgame.message.*` (1 y 2) en la tabla de textos + `EmotionCircumplex` + `EmotionTheme` (en las listas de `ThemeManager` y `ChartsView`) + entrada en las 5 `CultureOverride_*` + `EmotionMinigameMap`. Las listas de botones se generan solas.
 
 Cada emoción tiene un `EmotionTheme` ScriptableObject en `Core/Data/ScriptableObjects/`.
 
@@ -110,14 +113,16 @@ Assets/
 │   │   ├── Architecture/  (GameManager, AppStateMachine, ServiceLocator, BaseService, IService, IAppState)
 │   │   ├── Data/
 │   │   │   ├── Models/    (EmotionRecord, DiaryEntry, MinigameSession, UserProfile, enums...)
-│   │   │   ├── Persistence/ (DatabaseManager, DataRepository)
+│   │   │   ├── Persistence/ (DatabaseManager, DataRepository: clase parcial, un archivo por tema)
 │   │   │   └── ScriptableObjects/ (EmotionTheme, CultureColorOverride, MinigameDefinition, EmotionMinigameMap,
 │   │   │                          SliceableDefinition; FruitNinja/ = pompas, Minigames/ = definiciones)
 │   │   ├── Audio/         (AudioManager, SoundId, SoundCatalog, NoClickSound)
 │   │   ├── Events/        (EventBus)
+│   │   ├── Localization/  (Loc, Localizer, LocalizationTable, Languages)
 │   │   ├── Systems/       (AuthManager, FirestoreManager, CloudSync, RewardSystem, StreakManager,
 │   │   │                   NotificationManager, NotificationCenter, SettingsManager, StreakWarningChecker,
-│   │   │                   ConsentGate, RegistrationFlow, Haptics, SupportProtocol, Who5Scheduler)
+│   │   │                   SessionFlow, ConsentGate, RegistrationFlow, Haptics, SupportProtocol,
+│   │   │                   Who5Scheduler, Who5Questionnaire, WeeklySummaryBuilder)
 │   │   └── Utils/         (LutraBootstrapTest — eliminar antes del build)
 │   ├── Features/
 │   │   ├── Auth/          (Login, Register, OnboardingProfile)
@@ -130,16 +135,16 @@ Assets/
 │   │   ├── Notifications/ (centro de notificaciones)
 │   │   ├── Who5/          (cuestionario de bienestar WHO-5)
 │   │   ├── Consent/       (consentimiento de datos de salud)
-│   │   ├── MainMenu/      (MascotController, sin uso en la escena)
-│   │   └── Onboarding/    (legacy, mantener por compatibilidad)
+│   │   ├── StarCollection/ (libro de colección, telescopio y constelación Lutra)
+│   │   └── MainMenu/      (MascotController, sin uso en la escena)
 │   ├── Minigames/         (IMinigame, MinigameBase, MinigameLoader, MinigameResult)
 │   └── UI/
 │       ├── Screens/       (UIScreen, ScreenManager, MainMenuScreen, ChartsScreen)
 │       ├── Components/    (BottomNavBar, SafeAreaHandler, ToastNotification, StreakIconPrefabSetup,
-│       │                   PasswordVisibilityToggle, SpriteFrameAnimator...)
+│       │                   PasswordVisibilityToggle, SpriteFrameAnimator, UIContainer...)
 │       └── Theme/         (ThemeManager)
 ├── Plugins/SQLite/
-└── Scenes/Main.unity      (única escena; minijuegos como escenas aditivas)
+└── Scenes/Main.unity      (escena principal; cada minijuego es una escena aditiva)
 ```
 
 ## Dependencias
@@ -183,26 +188,17 @@ Assets/
 - **`FormatStreak`**: usar siempre `ChartsCalculator.FormatStreak(int)`, nunca reimplementar
 - **`FormatDuration`**: usar `ChartsCalculator.FormatDuration(int seconds)`
 - **`RecordSource`**: usar el enum `RecordSource` para distinguir registros de usuario de placeholders Firestore. Nunca usar strings literales en el campo `Notes` como metadatos técnicos.
+- **Textos visibles nuevos**: siempre en la tabla (`Loc.T`, los dos idiomas), nunca literales en el código. Estrellas, objetos y minijuegos: `Name`, `Description`… (tabla), nunca el campo `displayName` del asset. En la base de datos (títulos de `RewardGrant` y notificaciones), `StoredText.Of`, nunca `Loc.T`.
 - **`AddCoins`**: UPDATE atómico en SQL; nunca hacer ciclo read-modify-write para sumar monedas.
+- **Capas**: `Core` no depende de `Features`; lo que comparten varias features va en `Core`. Las features no llaman a `FirestoreManager`: suben con `CloudSync.Push*`.
 - **`EventBus.Emit*`**: cada método itera `GetInvocationList()` con try/catch individual; una excepción en un suscriptor no cancela los demás.
 
 ### Patrón obligatorio para limpiar e instanciar en contenedores UI
 
 ```csharp
-private void _clearContainer(Transform container)
-{
-    if (container == null) return;
-    for (int i = container.childCount - 1; i >= 0; i--)
-    {
-        var child = container.GetChild(i);
-        child.gameObject.SetActive(false);  // síncrono; LayoutGroup ignora inactivos inmediatamente
-        Destroy(child.gameObject);
-    }
-}
-
 private void _populateContainer(Transform container, List<T> items)
 {
-    _clearContainer(container);
+    UIContainer.Clear(container);  // única forma de vaciar un contenedor (keep: hijo que se conserva)
     // ... Instantiate(prefab, container, false) por cada item ...
     if (container is RectTransform rt)
     {
@@ -233,7 +229,6 @@ Ver `docs/SYSTEMS.md` y `docs/FEATURES.md` para detalles de cada archivo.
 
 **Pendiente antes del build final** (ver `docs/BUGS.md`):
 - Eliminar `LutraBootstrapTest.cs`
-- Eliminar `UnlockedItem.cs` (reemplazado por `InventoryItem`; existe pero no se usa)
 - Borrar `Assets/_Recovery/0.unity` (copia de recuperación de Unity) y `Assets/Scenes/SampleScene.unity` (ya desactivada en Build Settings)
 
 `ColorblindFeature` ya está añadido al `Renderer2D.asset` con el shader `Lutra/Colorblind`.
@@ -243,7 +238,7 @@ Ver `docs/SYSTEMS.md` y `docs/FEATURES.md` para detalles de cada archivo.
 **Estadísticas, informe profesional y centro de notificaciones** (fases 1-7 completas en código, con tests, y montadas en Unity; falta la comprobación de edad ≥ 18): usuarios ≥ 18 años; un profesional usa Lutra con sus pacientes y el paciente exporta el informe (PDF + CSV). Antes de tocar `Features/Charts`, minijuegos (ánimo antes/después), recompensas o el diario, leer `docs/METRICS.md` y el registro de decisiones de `docs/ROADMAP.md`. Puntos clave:
 - Las estadísticas excluyen siempre los registros con `Source != RecordSource.User`
 - `IntensityLevel` es una copia de `MoodLevel`: no usarlo en métricas
-- Toda recompensa nueva debe emitir `EventBus.EmitRewardGranted` para que aparezca en el centro de notificaciones
+- Toda recompensa nueva se entrega con `RewardSystem.GrantAsync` (monedas + centro de notificaciones), nunca con `AddCoins` y `EmitRewardGranted` sueltos
 - `NotificationCenter` (bandeja dentro de la app) ≠ `NotificationManager` (push del sistema operativo)
 - Las métricas se calculan **solo** en `ReportCalculator` (no reimplementarlas en las vistas); los textos para el usuario en `StatsTextBuilder`; el efecto de minijuegos usa `MinigameSession.IsValidForMoodEffect()`
 - Compartir archivos siempre con `FileSharer.Share` (NativeShare en el móvil, carpeta en el editor)
@@ -332,7 +327,7 @@ if (cg == null) cg = gameObject.AddComponent<CanvasGroup>();
 ```
 
 **UIScreen.Show() debe resetear alpha**
-`PlayExitAnimation()` deja el `CanvasGroup.alpha` en 0. `Show()` debe forzar `alpha = 1f` antes de marcar `IsVisible = true`.
+Un `CanvasGroup` puede quedarse con `alpha` 0. `Show()` debe forzar `alpha = 1f` antes de marcar `IsVisible = true`.
 
 **DraggableItem: null-guard obligatorio en todos los handlers**
 Si `Setup()` no se llamó (prefab con componente duplicado), los handlers de drag deben hacer `return` en lugar de lanzar excepción:

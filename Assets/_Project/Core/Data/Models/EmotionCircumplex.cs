@@ -1,3 +1,5 @@
+using Lutra.Core.Localization;
+
 namespace Lutra.Core.Data.Models
 {
     public enum Valence { Unpleasant, Mixed, Pleasant }
@@ -59,17 +61,13 @@ namespace Lutra.Core.Data.Models
                 : (high ? AffectQuadrant.Enthusiasm : AffectQuadrant.Calm);
         }
 
-        /// <summary>Nombre visible en español.</summary>
-        public static string ToDisplayName(this AffectQuadrant quadrant)
+        /// <summary>Nombre visible en el idioma actual.</summary>
+        public static string ToDisplayName(this AffectQuadrant quadrant) => Loc.T(quadrant.LocKey());
+
+        /// <summary>Clave del nombre en la tabla de textos.</summary>
+        public static string LocKey(this AffectQuadrant quadrant)
         {
-            switch (quadrant)
-            {
-                case AffectQuadrant.Tension:    return "Tensión";
-                case AffectQuadrant.LowMood:    return "Decaimiento";
-                case AffectQuadrant.Calm:       return "Calma";
-                case AffectQuadrant.Enthusiasm: return "Entusiasmo";
-                default:                        return "Mixta";
-            }
+            return "quadrant." + quadrant.ToString().ToLowerInvariant();
         }
     }
 }

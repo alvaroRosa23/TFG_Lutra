@@ -5,6 +5,7 @@ using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
+using Lutra.Core.Localization;
 
 namespace Lutra.Core.Systems
 {
@@ -26,6 +27,7 @@ namespace Lutra.Core.Systems
 
         public const string VersionKey      = "consentVersion";
         public const string DateKey         = "consentDate";
+        public const string LanguageKey     = "consentLanguage"; // idioma del texto que se aceptó
         public const string DiaryAnalysisKey = "diaryLanguageAnalysis";
 
         /// <summary>Destino al que ir tras aceptar (lo usa ConsentController).</summary>
@@ -75,12 +77,13 @@ namespace Lutra.Core.Systems
 
         // ── Escritura ──────────────────────────────────────────────────
 
-        /// <summary>Guarda la aceptación (versión, fecha y análisis del diario) en las preferencias del perfil.</summary>
+        /// <summary>Guarda la aceptación (versión, fecha, idioma y análisis del diario) en las preferencias del perfil.</summary>
         public static Task SaveConsent(bool diaryLanguageAnalysis)
             => _updatePreferences(prefs =>
             {
                 prefs[VersionKey]       = CurrentVersion;
                 prefs[DateKey]          = DateTime.Now.ToString("o");
+                prefs[LanguageKey]      = Loc.Language;
                 prefs[DiaryAnalysisKey] = diaryLanguageAnalysis ? "true" : "false";
             });
 

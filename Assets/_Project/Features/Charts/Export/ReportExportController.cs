@@ -1,6 +1,7 @@
 using System;
 using System.Threading.Tasks;
 using UnityEngine;
+using Lutra.Core.Localization;
 using Lutra.UI.Components;
 
 namespace Lutra.Features.Charts
@@ -16,6 +17,7 @@ namespace Lutra.Features.Charts
         [SerializeField] private ExportPanelView  _view;
 
         private ExportPeriod _period = ExportPeriod.Last30Days;
+        private string       _language;
         private bool         _exporting;
 
         private void Awake()
@@ -29,6 +31,7 @@ namespace Lutra.Features.Charts
             if (_charts != null) _charts.OnExportRequested += _onExportRequested;
             if (_view == null) return;
             _view.OnPeriodSelected    += _onPeriodSelected;
+            _view.OnLanguageSelected  += _onLanguageSelected;
             _view.OnGenerateRequested += _onGenerateRequested;
             _view.OnCancelRequested   += _onCancelRequested;
         }
@@ -38,6 +41,7 @@ namespace Lutra.Features.Charts
             if (_charts != null) _charts.OnExportRequested -= _onExportRequested;
             if (_view == null) return;
             _view.OnPeriodSelected    -= _onPeriodSelected;
+            _view.OnLanguageSelected  -= _onLanguageSelected;
             _view.OnGenerateRequested -= _onGenerateRequested;
             _view.OnCancelRequested   -= _onCancelRequested;
         }
@@ -56,13 +60,20 @@ namespace Lutra.Features.Charts
                     default:                  _period = ExportPeriod.Last30Days; break;
                 }
             }
-            _view?.Show(_period);
+            _language = Loc.Language == Languages.English ? Languages.English : Languages.Spanish;
+            _view?.Show(_period, _language);
         }
 
         private void _onPeriodSelected(ExportPeriod period)
         {
             _period = period;
             _view?.SetSelectedPeriod(period);
+        }
+
+        private void _onLanguageSelected(string language)
+        {
+            _language = language;
+            _view?.SetSelectedLanguage(language);
         }
 
         private void _onCancelRequested()
@@ -76,20 +87,21 @@ namespace Lutra.Features.Charts
         {
             if (_exporting) return;
             _exporting = true;
-            _view?.SetBusy(true, "Generando tu informe...");
+            _view?.SetBusy(true, Loc.T("export.generating"));
 
             try
             {
-                var files = await ReportExporter.ExportAsync(_period, includeNotes, includeCsv);
+                var texts = Loc.For(_language);
+                var files = await ReportExporter.ExportAsync(_period, includeNotes, includeCsv, texts);
                 _view?.Hide();
-                FileSharer.Share(files, "Informe de seguimiento emocional (Lutra)",
-                                 "Te comparto mi informe de seguimiento emocional generado con Lutra.");
+                FileSharer.Share(files, texts.T("export.share_subject"),
+                                 texts.T("export.share_text"));
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[ReportExportController] _safeExport: {ex.Message}\n{ex.StackTrace}");
                 _view?.SetBusy(false, null);
-                ToastNotification.ShowError("No se pudo generar el informe, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("export.error"));
             }
             finally
             {

@@ -6,9 +6,10 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Data.ScriptableObjects;
-using Lutra.Core.Events;
+using Lutra.Core.Systems;
 using Lutra.UI.Components;
 using Lutra.UI.Screens;
+using Lutra.Core.Localization;
 
 namespace Lutra.Minigames
 {
@@ -91,8 +92,6 @@ namespace Lutra.Minigames
 
             _currentMinigame.Initialize(emotion);
             _currentMinigame.StartGame();
-
-            EventBus.EmitMinigameStarted(type);
         }
 
         /// <summary>Definición (nombre, logo, tiempo...) de un minijuego; null si no está configurada.</summary>
@@ -168,40 +167,34 @@ namespace Lutra.Minigames
 
                 await repo.SaveMinigameSession(session);
 
-                EventBus.EmitMinigameCompleted(session);
-
                 // Monedas: las que calcule el minijuego o, si no, Mathf.Max(3, estimatedTimeSeconds / 30)
                 int coinReward = result.CoinReward ?? _calculateMinigameCoinReward(result.Type);
-                if (coinReward > 0)
-                {
-                    await repo.AddCoins(coinReward);
-                    var profile = await repo.GetUserProfile();
-                    EventBus.EmitCoinsChanged(profile?.Coins ?? 0);
-                    Debug.Log($"[MinigameLoader] Monedas por minijuego ({result.Type}): +{coinReward}");
-                }
-
-                int newScore = MinigameOutcome.ToDisplayScore(result.RelaxationScore);
-                LastOutcome = new MinigameOutcome
-                {
-                    Session           = session,
-                    DisplayName       = GetDefinition(result.Type)?.displayName ?? result.Type.ToDisplayName(),
-                    PreviousBestScore = previousBest,
-                    IsNewRecord       = newScore > 0 &&
-                                        (!previousBest.HasValue || newScore > MinigameOutcome.ToDisplayScore(previousBest.Value)),
-                    CoinsEarned       = coinReward
-                };
+                string displayName = result.Type.ToDisplayName();
+                int newScore       = MinigameOutcome.ToDisplayScore(result.RelaxationScore);
+                bool isNewRecord   = newScore > 0 &&
+                                     (!previousBest.HasValue || newScore > MinigameOutcome.ToDisplayScore(previousBest.Value));
 
                 if (coinReward > 0)
                 {
-                    EventBus.EmitRewardGranted(new RewardGrant
+                    await RewardSystem.GrantAsync(new RewardGrant
                     {
                         Source    = RewardSource.Minigame,
                         Coins     = coinReward,
-                        Title     = $"{LastOutcome.DisplayName} completado",
-                        Body      = LastOutcome.IsNewRecord ? $"+{coinReward} monedas · ¡Nuevo récord!" : $"+{coinReward} monedas",
+                        Title     = StoredText.Of("reward.minigame.title", ("game", StoredText.Ref(result.Type.LocKey()))),
+                        Body      = _rewardBody(coinReward, isNewRecord),
                         SourceRef = result.Type.ToString()
                     });
+                    Debug.Log($"[MinigameLoader] Monedas por minijuego ({result.Type}): +{coinReward}");
                 }
+
+                LastOutcome = new MinigameOutcome
+                {
+                    Session           = session,
+                    DisplayName       = displayName,
+                    PreviousBestScore = previousBest,
+                    IsNewRecord       = isNewRecord,
+                    CoinsEarned       = coinReward
+                };
 
                 // Descargar escena del minijuego
                 await UnloadCurrentMinigame();
@@ -266,6 +259,12 @@ namespace Lutra.Minigames
         {
             public MinigameType type;
             public string       sceneName;
+        }
+
+        private static string _rewardBody(int coins, bool isNewRecord)
+        {
+            string body = StoredText.Plural("units.coins_plus", coins);
+            return isNewRecord ? StoredText.Join(new[] { body, StoredText.Of("reward.minigame.record") }) : body;
         }
     }
 }

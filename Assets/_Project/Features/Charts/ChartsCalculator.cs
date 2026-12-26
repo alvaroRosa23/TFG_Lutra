@@ -1,3 +1,5 @@
+using Lutra.Core.Localization;
+
 namespace Lutra.Features.Charts
 {
     /// <summary>
@@ -30,7 +32,7 @@ namespace Lutra.Features.Charts
         /// <summary>Formatea días de racha: "1 día" o "X días".</summary>
         public static string FormatStreak(int days)
         {
-            return days == 1 ? "1 día" : $"{days} días";
+            return Loc.Plural("units.days", days);
         }
     }
 }

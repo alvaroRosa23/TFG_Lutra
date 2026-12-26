@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
+using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.SafeZone
 {
@@ -275,7 +277,7 @@ namespace Lutra.Features.SafeZone
         /// <summary>Actualiza la barra de inventario con los ítems comprados pero no colocados.</summary>
         public void RefreshInventoryBar(List<InventoryItem> inventory, SafeZoneItem[] allItems)
         {
-            _clearContainer(_inventoryContainer);
+            UIContainer.Clear(_inventoryContainer);
 
             if (inventory == null || allItems == null || _inventoryItemPrefab == null) return;
 
@@ -318,7 +320,7 @@ namespace Lutra.Features.SafeZone
         public void RefreshShop(SafeZoneItem[] items, List<string> ownedIds, int coins, int currentStreak)
         {
             _shopItems.Clear();
-            _clearContainer(_shopContainer);
+            UIContainer.Clear(_shopContainer);
             UpdateCoins(coins);
 
             if (items == null || _shopItemPrefab == null) return;
@@ -348,7 +350,7 @@ namespace Lutra.Features.SafeZone
         {
             if (_confirmBuyDialog == null) return;
 
-            if (_confirmBuyNameLabel  != null) _confirmBuyNameLabel.text  = item.displayName;
+            if (_confirmBuyNameLabel  != null) _confirmBuyNameLabel.text  = item.Name;
             if (_confirmBuyPreview    != null && item.previewSprite != null)
             {
                 _confirmBuyPreview.sprite         = item.previewSprite;
@@ -359,15 +361,15 @@ namespace Lutra.Features.SafeZone
             // cifra a la derecha, en la columna junto a la foto)
             bool byStreak = item.requiredStreakDays > 0;
             if (_confirmBuyCurrentCoinsLabel != null)
-                _confirmBuyCurrentCoinsLabel.text = _moneyRow("Tienes", $"{currentCoins}", null);
+                _confirmBuyCurrentCoinsLabel.text = _moneyRow(Loc.T("safezone.have"), $"{currentCoins}", null);
 
             if (_confirmBuyPriceLabel != null)
                 _confirmBuyPriceLabel.text = byStreak
-                    ? _moneyRow("Precio", "Gratis", "#8FE3A6")
-                    : _moneyRow("Precio", $"- {item.coinCost}", "#FF9C8A");
+                    ? _moneyRow(Loc.T("safezone.price"), Loc.T("safezone.free"), "#8FE3A6")
+                    : _moneyRow(Loc.T("safezone.price"), $"- {item.coinCost}", "#FF9C8A");
 
             if (_confirmBuyAfterCoinsLabel != null)
-                _confirmBuyAfterCoinsLabel.text = _moneyRow("Te quedan",
+                _confirmBuyAfterCoinsLabel.text = _moneyRow(Loc.T("safezone.left"),
                     $"<b>{(byStreak ? currentCoins : coinsAfter)}</b>", coinsAfter < 0 && !byStreak ? "#FF9C8A" : "#8FE3A6");
 
             _confirmBuyDialog.SetActive(true);
@@ -378,13 +380,13 @@ namespace Lutra.Features.SafeZone
         {
             if (_roomItemOptionsDialog == null) return;
 
-            if (_roomItemNameLabel != null) _roomItemNameLabel.text = item.displayName;
+            if (_roomItemNameLabel != null) _roomItemNameLabel.text = item.Name;
             if (_sellButton != null)
                 _sellButton.gameObject.SetActive(item.CanBeSold);
 
             bool usable = item.interaction != SafeZoneItemInteraction.None;
             if (_useItemButton != null)      _useItemButton.gameObject.SetActive(usable);
-            if (_useItemButtonLabel != null) _useItemButtonLabel.text = item.interactionLabel;
+            if (_useItemButtonLabel != null) _useItemButtonLabel.text = item.InteractionText;
 
             _roomItemOptionsDialog.SetActive(true);
         }
@@ -396,11 +398,11 @@ namespace Lutra.Features.SafeZone
 
             _roomItemOptionsDialog?.SetActive(false);
 
-            if (_sellMessageLabel != null) _sellMessageLabel.text = $"¿Vender {item.displayName}?";
+            if (_sellMessageLabel != null) _sellMessageLabel.text = Loc.T("safezone.sell_question", ("item", item.Name));
             if (_sellCoinsLabel   != null)
                 _sellCoinsLabel.text = refundAmount > 0
-                    ? $"Recibirás: {refundAmount} monedas"
-                    : "Sin reembolso";
+                    ? Loc.Plural("safezone.refund", refundAmount)
+                    : Loc.T("safezone.no_refund");
 
             _sellConfirmDialog.SetActive(true);
         }
@@ -527,7 +529,7 @@ namespace Lutra.Features.SafeZone
                 _inventoryToggleButton.gameObject.SetActive(roomShown && hasItems && !_placementModeActive);
 
             if (_inventoryToggleLabel != null)
-                _inventoryToggleLabel.text = _inventoryOpen ? "Cerrar" : $"Objetos\n{_unplacedCount}";
+                _inventoryToggleLabel.text = _inventoryOpen ? Loc.T("common.close") : Loc.T("safezone.objects", ("n", _unplacedCount));
 
             if (_inventoryBar == null) return;
             _inventoryBar.SetActive(roomShown && hasItems && (_inventoryOpen || !hasToggle));
@@ -559,7 +561,7 @@ namespace Lutra.Features.SafeZone
 
             _selectedInventoryItem = item;
 
-            if (_popupNameLabel  != null) _popupNameLabel.text = item.displayName;
+            if (_popupNameLabel  != null) _popupNameLabel.text = item.Name;
             if (_popupSellButton != null) _popupSellButton.gameObject.SetActive(item.CanBeSold);
 
             // El backdrop (cierra al pulsar fuera) va justo debajo del popup
@@ -733,17 +735,6 @@ namespace Lutra.Features.SafeZone
             foreach (var item in all)
                 if (item != null && item.itemId == itemId) return item;
             return null;
-        }
-
-        private static void _clearContainer(Transform container)
-        {
-            if (container == null) return;
-            for (int i = container.childCount - 1; i >= 0; i--)
-            {
-                var child = container.GetChild(i);
-                child.gameObject.SetActive(false);
-                Destroy(child.gameObject);
-            }
         }
 
         private IEnumerator _notEnoughCoinsFeedback()

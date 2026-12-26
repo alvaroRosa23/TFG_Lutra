@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
+using Lutra.UI.Components;
 
 namespace Lutra.Features.Notifications
 {
@@ -77,7 +78,7 @@ namespace Lutra.Features.Notifications
         /// <summary>Pinta la sección "Importante". Se oculta si no hay ancladas.</summary>
         public void ShowPinned(List<AppNotification> pinned, Func<AppNotification, string> actionTextFor)
         {
-            _clearContainer(_pinnedContainer);
+            UIContainer.Clear(_pinnedContainer);
 
             bool hasPinned = pinned != null && pinned.Count > 0;
             if (_pinnedSection != null) _pinnedSection.SetActive(hasPinned);
@@ -101,7 +102,7 @@ namespace Lutra.Features.Notifications
         /// <summary>Vacía la lista antes de cargar la primera página.</summary>
         public void ClearList()
         {
-            _clearContainer(_listContainer);
+            UIContainer.Clear(_listContainer, keep: _loadMoreButton != null ? _loadMoreButton.transform : null);
             _lastGroupLabel = null;
             _listHasItems   = false;
             SetLoadMoreVisible(false);
@@ -236,21 +237,6 @@ namespace Lutra.Features.Notifications
                 case RewardSource.StarCollection:   return _starIcon;
                 case RewardSource.Who5:             return _who5Icon;
                 default:                            return _rewardIcon;
-            }
-        }
-
-        /// <summary>
-        /// Patrón obligatorio de CLAUDE.md. Si "Cargar más" está dentro del contenedor no se destruye.
-        /// </summary>
-        private void _clearContainer(Transform container)
-        {
-            if (container == null) return;
-            for (int i = container.childCount - 1; i >= 0; i--)
-            {
-                var child = container.GetChild(i);
-                if (_loadMoreButton != null && child == _loadMoreButton.transform) continue;
-                child.gameObject.SetActive(false);  // síncrono; LayoutGroup ignora inactivos inmediatamente
-                Destroy(child.gameObject);
             }
         }
 

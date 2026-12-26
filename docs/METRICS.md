@@ -175,7 +175,7 @@ Al usuario se le muestra solo la estabilidad en lenguaje positivo ("Tu ánimo ha
 | Distribución de emociones | % de cada `EmotionType` (todos los registros) | 1 | — |
 | Balance de valencia | % agradables / desagradables / mixta (§3.1) | 5 | Russell (1980) |
 | Cuadrantes de activación | % por cuadrante (§3.1) | 5 | Russell (1980) |
-| **Emodiversidad** | entropía de Shannon normalizada: −Σ pᵢ·ln pᵢ / ln 8 (0 = siempre la misma emoción, 1 = las 8 por igual) | 10 registros | Quoidbach et al. (2014) |
+| **Emodiversidad** | entropía de Shannon normalizada: −Σ pᵢ·ln pᵢ / ln 9 (0 = siempre la misma emoción, 1 = las 9 por igual) | 10 registros | Quoidbach et al. (2014) |
 | Emociones distintas usadas | nº de `EmotionType` distintos | 1 | — |
 
 La **emodiversidad** sustituye a la granularidad emocional: la granularidad (Kashdan, Barrett y McKnight, 2015) necesita valorar varias emociones a la vez en cada registro, y el check-in de Lutra es de selección única. Quoidbach et al. (2014) relacionan una mayor emodiversidad con mejor salud mental.
@@ -235,6 +235,7 @@ En el informe: evolución sesión a sesión (¿aprende a respirar más despacio 
 - **Se calcula al generar estadísticas o informe**, a partir del `Content` local. No se guarda en BD; así un cambio en el diccionario se aplica a todo el historial y no hace falta sincronizar nada nuevo.
 - Agregación **semanal**; solo se calcula con ≥ 50 palabras en la semana (los porcentajes de textos muy cortos no son fiables).
 - Diccionario propio en español (`Assets/Resources/DiaryLexicon_es.txt`, ~200 entradas): palabras exactas y raíces (`trist*`). No se usa LIWC por su licencia. Se ignoran mayúsculas y tildes. Se excluyen palabras ambiguas ("solo", "quiero", "nostalgia", "ánimo") y se evitan raíces que capturen palabras sin relación ("contenido", "precios", "aterrizar"); los criterios están en la cabecera del archivo.
+- Entradas en inglés: diccionario `DiaryLexicon_en.txt` y primera persona {I, me, my, mine, myself}. El idioma se detecta en cada entrada (`DiaryLanguageDetector`); en caso de duda, español.
 - **No detecta negaciones** ("no estoy triste" cuenta como negativa): limitación para la memoria.
 - **Limitación (para la memoria):** el español omite el sujeto ("estoy cansado"), así que la primera persona queda infraestimada; la adaptación de LIWC al español afronta el mismo problema (Ramírez-Esparza et al., 2007). Sirve para comparar al usuario consigo mismo, no con normas.
 - Los porcentajes solo se calculan si el usuario lo tiene activado (`Preferences["diaryLanguageAnalysis"]`, activado por defecto y elegido en el consentimiento). El número de palabras se cuenta siempre.

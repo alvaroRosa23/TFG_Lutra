@@ -7,6 +7,7 @@ using TMPro;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Charts
 {
@@ -59,11 +60,10 @@ namespace Lutra.Features.Charts
         [SerializeField] private GridLayoutGroup _heatmapWeekdays;
 
         [Header("Leyenda de emociones")]
-        [Tooltip("Contenedores donde pintar la leyenda completa (p. ej. bajo el calendario). Se rellenan una vez: las 8 emociones + \"Sin registro\". La del gráfico va en _moodChartLegendContainer.")]
+        [Tooltip("Contenedores donde pintar la leyenda completa (p. ej. bajo el calendario). Se rellenan solos: todas las emociones + \"Sin registro\". La del gráfico va en _moodChartLegendContainer.")]
         [SerializeField] private Transform[] _legendContainers;
         [Tooltip("Prefab con HeatmapCell (muestra de color, marca de sin registro y texto).")]
         [SerializeField] private GameObject  _legendItemPrefab;
-        [SerializeField] private string      _noRecordLegendText = "Sin registro";
 
         [Header("Tus emociones")]
         [SerializeField] private TextMeshProUGUI _emotionsSummaryLabel;
@@ -113,7 +113,7 @@ namespace Lutra.Features.Charts
         private Vector2         _heatmapSpacing;
         private Vector2         _weekdaysCellSize;
         private Vector2         _weekdaysSpacing;
-        private bool            _legendBuilt;
+        private string          _legendLanguage;  // idioma en que está pintada la leyenda
 
         // ── Unity lifecycle ────────────────────────────────────────────
 
@@ -212,7 +212,7 @@ namespace Lutra.Features.Charts
         /// <summary>Una celda por día, alineada por semanas (lunes primero), del color de la emoción del día.</summary>
         private void _renderHeatmap(ReportData data, DateTime from, DateTime to)
         {
-            _clearContainer(_heatmapContainer);
+            UIContainer.Clear(_heatmapContainer);
             if (_heatmapContainer == null || _heatmapCellPrefab == null) return;
 
             var byDate = data.Mood.Daily.ToDictionary(d => d.Date, d => d.Emotion);
@@ -257,8 +257,8 @@ namespace Lutra.Features.Charts
         /// </summary>
         private void _buildLegend()
         {
-            if (_legendBuilt || _legendItemPrefab == null) return;
-            _legendBuilt = true;
+            if (_legendLanguage == Loc.Language || _legendItemPrefab == null) return;
+            _legendLanguage = Loc.Language;
 
             if (_legendContainers != null)
                 foreach (var container in _legendContainers)
@@ -269,11 +269,11 @@ namespace Lutra.Features.Charts
         private void _buildLegendIn(Transform container, bool includeNoRecord)
         {
             if (container == null) return;
-            _clearContainer(container);
+            UIContainer.Clear(container);
             foreach (EmotionType emotion in Enum.GetValues(typeof(EmotionType)))
                 _setCell(Instantiate(_legendItemPrefab, container, false), _emotionColor(emotion), false, emotion.ToDisplayName());
             if (includeNoRecord)
-                _setCell(Instantiate(_legendItemPrefab, container, false), _heatmapEmptyColor, true, _noRecordLegendText);
+                _setCell(Instantiate(_legendItemPrefab, container, false), _heatmapEmptyColor, true, Loc.T("stats.legend.no_record"));
             _rebuildLayout(container);
         }
 
@@ -281,7 +281,7 @@ namespace Lutra.Features.Charts
         {
             _setText(_emotionsSummaryLabel, StatsTextBuilder.EmotionsSummary(data));
 
-            _clearContainer(_emotionBarsContainer);
+            UIContainer.Clear(_emotionBarsContainer);
             if (_emotionBarsContainer == null || _emotionBarPrefab == null) return;
 
             var counts = data.Emotions.Counts.Where(kv => kv.Value > 0).OrderByDescending(kv => kv.Value).ToList();
@@ -332,7 +332,7 @@ namespace Lutra.Features.Charts
         /// <summary>Una línea de texto por elemento; si no hay ninguno, muestra el texto de vacío.</summary>
         private void _renderLines(Transform container, List<string> lines, TextMeshProUGUI emptyLabel, string emptyText)
         {
-            _clearContainer(container);
+            UIContainer.Clear(container);
             bool hasLines = lines.Count > 0;
             _setOptionalText(emptyLabel, hasLines ? null : emptyText);
 
@@ -391,17 +391,6 @@ namespace Lutra.Features.Charts
         {
             if (button != null && button.targetGraphic != null)
                 button.targetGraphic.color = color;
-        }
-
-        private static void _clearContainer(Transform container)
-        {
-            if (container == null) return;
-            for (int i = container.childCount - 1; i >= 0; i--)
-            {
-                var child = container.GetChild(i);
-                child.gameObject.SetActive(false);  // síncrono; LayoutGroup ignora inactivos inmediatamente
-                Destroy(child.gameObject);
-            }
         }
 
         private static void _rebuildLayout(Transform container)

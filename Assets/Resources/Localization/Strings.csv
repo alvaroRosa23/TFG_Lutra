@@ -1,0 +1,946 @@
+﻿key;es;en;context
+account.logout;Cerrar sesión;Log out;Botón
+auth.error.code;Error ({code}). Inténtalo de nuevo;Error ({code}). Please try again;
+auth.error.connection;Error de conexión: {detail};Connection error: {detail};
+auth.error.credentials;Email o contraseña incorrectos;Wrong email or password;
+auth.error.disabled;Esta cuenta ha sido desactivada;This account has been disabled;
+auth.error.email_empty;El email no puede estar vacío;Enter your email;
+auth.error.email_in_use;Este email ya está registrado;This email is already registered;
+auth.error.invalid_email;El formato del email no es válido;The email format is not valid;
+auth.error.network;Sin conexión. Comprueba tu internet;No connection. Check your internet;
+auth.error.no_user;No hay usuario activo;There is no active user;
+auth.error.password_length;La contraseña debe tener al menos 8 caracteres;The password must be at least 8 characters long;
+auth.error.password_number;La contraseña debe incluir al menos un número;The password must include at least one number;
+auth.error.password_uppercase;La contraseña debe incluir al menos una letra mayúscula;The password must include at least one capital letter;
+auth.error.session_expired;Sesión expirada. Inicia sesión de nuevo;Session expired. Log in again;
+auth.error.too_many;Demasiados intentos. Espera un momento;Too many attempts. Wait a moment;
+auth.error.user_not_found;No existe cuenta con este email;There is no account with this email;
+auth.error.weak_password;La contraseña es demasiado débil;The password is too weak;
+auth.error.wrong_password;Contraseña incorrecta;Wrong password;
+beatmaker.metronome_off;Metrónomo: OFF;Metronome: OFF;
+beatmaker.metronome_on;Metrónomo: ON;Metronome: ON;
+breathjump.feedback.good;Muy bien;Very good;
+breathjump.feedback.off_rhythm;Sigue el ritmo del círculo;Follow the rhythm of the circle;
+breathjump.feedback.perfect;¡Respiración perfecta!;Perfect breath!;
+breathjump.feedback.retry;Sin prisa, otra vez;No rush, try again;
+breathjump.guide.exhale;Espira...;Breathe out...;
+breathjump.guide.goal;¡Has llegado!;You made it!;
+breathjump.guide.inhale;Inspira...;Breathe in...;
+breathjump.guide.ready;Mantén pulsado e inspira;Hold and breathe in;
+breathjump.guide.release;Suelta y espira;Release and breathe out;
+checkin.date;{date:dd MMMM  HH:mm};{date:d MMMM  HH:mm};Fecha
+checkin.emotions.more;Ver más;See more;Botón
+checkin.emotions.title;Emociones;Emotions;
+checkin.error.emotion;Selecciona una emoción;Choose an emotion;
+checkin.error.mood;Selecciona cómo te sientes (las caritas);Choose how you feel (the faces);
+checkin.motive.add_other;Otro;Other;Botón: otro motivo
+checkin.motive.placeholder;Motivo...;Reason...;
+checkin.motive.title;Motivo;Reason;Motivo de cómo te sientes
+checkin.photos.title;Fotos;Photos;
+checkin.title.day;¿Qué tal el día?;How was your day?;
+checkin.title.now;¿Cómo te sientes ahora?;How do you feel now?;
+common.accept;Aceptar;OK;Botón
+common.back;Volver;Back;Botón
+common.cancel;Cancelar;Cancel;Botón
+common.close;Cerrar;Close;Botón
+common.coming_soon;Próximamente;Coming soon;
+common.confirm;Confirmar;Confirm;Botón
+common.continue;Continuar;Continue;Botón
+common.error.generic;Algo fue mal, inténtalo de nuevo;Something went wrong, please try again;Aviso
+common.error.save;No se pudo guardar, inténtalo de nuevo;It could not be saved, please try again;
+common.error.unexpected;Error inesperado;Unexpected error;
+common.loading;Cargando...;Loading...;
+common.next;Siguiente;Next;Botón
+common.no;No;No;Botón
+common.previous;Anterior;Previous;Botón
+common.yes;Sí;Yes;Botón
+common.yes_delete;Sí, eliminar;Yes, delete;Botón
+common.yes_erase;Sí, borrar;Yes, delete;Botón
+consent.accept;Aceptar y continuar;Agree and continue;Botón
+consent.body;Lutra te ayuda a registrar cómo te sientes y a ver tu evolución. Para eso guarda datos sobre tu bienestar emocional, que la ley considera datos de salud. Por eso necesitamos tu permiso.\n\n<b>Qué guardamos</b>\n· Tus check-ins: ánimo, emoción, motivos y notas.\n· Tu diario, tus partidas de minijuegos y tus cuestionarios de bienestar.\n· Tu perfil: nombre, fecha de nacimiento y aficiones.\n\n<b>Para qué</b>\n· Mostrarte tus estadísticas y tu progreso.\n· Generar, solo cuando tú lo pidas, un informe para compartir con tu profesional.\n\n<b>Dónde</b>\n· En tu móvil y en una copia en la nube (Google Firebase) asociada a tu cuenta, para no perderlos si cambias de dispositivo.\n· Nadie más recibe tus datos: solo tú decides si exportas y compartes un informe.\n\n<b>Tus derechos</b>\n· Puedes exportar y borrar tus datos cuando quieras desde Ajustes, y retirar este consentimiento eliminando tu cuenta.\n\n<b>Importante</b>\n· Lutra no es una herramienta de diagnóstico ni un servicio de emergencias. Si lo necesitas: 024 (atención a la conducta suicida, 24 horas) o 112 (emergencias).;Lutra helps you record how you feel and see how you progress. To do that, it stores data about your emotional well-being, which the law considers health data. That is why we need your permission.\n\n<b>What we store</b>\n· Your check-ins: mood, emotion, reasons and notes.\n· Your diary, your minigames and your well-being questionnaires.\n· Your profile: name, date of birth and hobbies.\n\n<b>What for</b>\n· To show you your statistics and your progress.\n· To create, only when you ask for it, a report to share with your health professional.\n\n<b>Where</b>\n· On your phone and in a copy in the cloud (Google Firebase) linked to your account, so you do not lose it if you change devices.\n· Nobody else receives your data: only you decide whether to export and share a report.\n\n<b>Your rights</b>\n· You can export and delete your data whenever you want from Settings, and withdraw this consent by deleting your account.\n\n<b>Important</b>\n· Lutra is not a diagnostic tool or an emergency service. If you need help, in Spain: 024 (suicide prevention helpline, 24 hours) or 112 (emergencies).;Consentimiento: si cambia, subir ConsentGate.CurrentVersion. Inglés pendiente de revisión
+consent.decline;No acepto;I do not agree;Botón
+consent.declined;Necesitamos tu consentimiento para que puedas usar Lutra;We need your consent for you to use Lutra;
+consent.diary_analysis;"Permitir el análisis de la escritura de mi diario para mis informes. Solo se calculan cifras (número de palabras y tipo de palabras); el texto no se comparte salvo que tú lo incluyas.";"Allow analysis of the writing in my diary for my reports. Only figures are calculated (number of words and types of words); the text is not shared unless you include it.";Consentimiento: si cambia, subir ConsentGate.CurrentVersion
+consent.registration_cancelled;Sin tu consentimiento no podemos crear la cuenta. Se ha cancelado el registro;We cannot create the account without your consent. Registration has been cancelled;
+consent.required;Acepto el tratamiento de mis datos de bienestar emocional para el funcionamiento de Lutra.;I agree to the processing of my emotional well-being data so that Lutra can work.;Consentimiento: si cambia, subir ConsentGate.CurrentVersion
+consent.title;Antes de empezar;Before you start;
+csv.code.day;dia;day;
+csv.code.high;alta;high;
+csv.code.low;baja;low;
+csv.code.mixed;mixta;mixed;
+csv.code.moment;momento;moment;
+csv.code.pleasant;agradable;pleasant;
+csv.code.unpleasant;desagradable;unpleasant;
+csv.diary.file;diario.csv;diary.csv;Nombre de archivo
+csv.diary.header;id,fecha,titulo,contenido,emocion;id,date,title,content,emotion;Columnas del CSV, sin espacios
+csv.diary_weeks.file;diario_semanal.csv;diary_weekly.csv;Nombre de archivo
+csv.diary_weeks.header;semana_inicio,entradas,palabras,pct_primera_persona,pct_emocion_negativa,pct_emocion_positiva;week_start,entries,words,pct_first_person,pct_negative_emotion,pct_positive_emotion;Columnas del CSV, sin espacios
+csv.metrics.file;partidas_metricas.csv;game_metrics.csv;Nombre de archivo
+csv.metrics.header;id_partida,minijuego,clave,valor;game_id,minigame,key,value;Columnas del CSV, sin espacios
+csv.readme.diary;diario.csv — entradas del diario con su texto (incluido por decisión del usuario);diary.csv — diary entries with their text (included by the user's choice);
+csv.readme.diary_weeks;"diario_semanal.csv — indicadores de escritura por semana (lunes)\n  Porcentajes calculados en el dispositivo con un diccionario propio; vacíos con menos de 50 palabras\n  en la semana o si el usuario desactivó el análisis. No detecta negaciones. Exploratorio.";"diary_weekly.csv — writing indicators per week (Monday)\n  Percentages calculated on the device with our own dictionary; empty with fewer than 50 words\n  in the week or if the user turned off the analysis. It does not detect negations. Exploratory.";
+csv.readme.excluded;Excluidos: {n} registros de relleno creados al restaurar datos (no son del usuario).;Excluded: {n} filler entries created when restoring data (they are not the user's).;
+csv.readme.file;LEEME.txt;README.txt;Nombre de archivo
+csv.readme.intro;"DATOS EN BRUTO DEL INFORME DE LUTRA\nPeriodo: {from:yyyy-MM-dd} a {to:yyyy-MM-dd} · Generado: {now:yyyy-MM-dd HH:mm} · Versión de la app: {version}\n\nFormato: CSV, UTF-8, separador coma, decimales con punto, fechas ISO 8601. Los identificadores son\nnúmeros secuenciales anónimos. Datos autoinformados por el usuario; Lutra no es una herramienta diagnóstica.";"RAW DATA OF THE LUTRA REPORT\nPeriod: {from:yyyy-MM-dd} to {to:yyyy-MM-dd} · Generated: {now:yyyy-MM-dd HH:mm} · App version: {version}\n\nFormat: CSV, UTF-8, comma-separated, decimal point, ISO 8601 dates. Identifiers are anonymous\nsequential numbers. Data self-reported by the user; Lutra is not a diagnostic tool.";
+csv.readme.metrics;"partidas_metricas.csv — métricas específicas de cada juego, formato largo (id_partida, clave, valor)\n  BreathJump: breaths_per_minute (respiraciones/min; objetivo de relajación ~6), exhale_inhale_ratio,\n  breath_cv (variabilidad del ciclo; menor = más regular), perfect_breaths, good_breaths, off_rhythm_breaths…";"game_metrics.csv — metrics specific to each game, long format (game_id, key, value)\n  BreathJump: breaths_per_minute (breaths/min; relaxation target ~6), exhale_inhale_ratio,\n  breath_cv (cycle variability; lower = more regular), perfect_breaths, good_breaths, off_rhythm_breaths…";
+csv.readme.motives_off;"Los escritos a mano por el usuario aparecen como ""Otros"".";"Those typed by the user appear as ""Others"".";
+csv.readme.motives_on;Incluye el texto libre escrito por el usuario.;Includes the free text written by the user.;
+csv.readme.notes_off;vacía (el usuario no autorizó incluir sus notas).;empty (the user did not authorise including their notes).;
+csv.readme.notes_on;texto libre del usuario.;the user's free text.;
+csv.readme.records;"registros.csv — un registro emocional por fila\n  tipo: dia = check-in del día (como máximo uno por día) · momento = registro puntual\n  animo: 1 (muy mal) a 5 (muy bien)\n  emocion: {emotions}\n  valencia_derivada / activacion_derivada: derivadas de la emoción según el modelo circumplejo\n    (Russell, 1980); aproximación teórica, no medida.\n  motivos: separados por |. {motives}\n  nota: {notes}";"records.csv — one emotion entry per row\n  type: day = daily check-in (at most one per day) · moment = entry at a specific moment\n  mood: 1 (very bad) to 5 (very good)\n  emotion: {emotions}\n  derived_valence / derived_arousal: derived from the emotion using the circumplex model\n    (Russell, 1980); a theoretical approximation, not measured.\n  reasons: separated by |. {motives}\n  note: {notes}";
+csv.readme.sessions;"partidas.csv — una partida de minijuego terminada por fila\n  minijuego: {games}\n  animo_antes: ánimo (1-5) más reciente antes de empezar (no se pregunta: último check-in o valoración de la partida anterior)\n  minutos_desde_registro_antes: antigüedad de ese ánimo\n  animo_despues: valoración 1-5 al terminar (vacío si no respondió)\n  sesion_valida: 1 si sirve para medir el efecto (hay animo_despues y animo_antes de como mucho 3 h)\n  emocion_despues: si el usuario no la elige vale lo mismo que emocion_antes; no usar para medir efecto\n  puntuacion: 0-100 propia de cada juego (indicador exploratorio)";"games.csv — one completed minigame per row\n  minigame: {games}\n  mood_before: most recent mood (1-5) before starting (not asked: latest check-in or rating of the previous game)\n  minutes_since_mood_before: how old that mood is\n  mood_after: 1-5 rating at the end (empty if not answered)\n  valid_session: 1 if it can be used to measure the effect (there is a mood_after and a mood_before from at most 3 h earlier)\n  emotion_after: if the user does not choose one, it equals emotion_before; do not use it to measure the effect\n  score: 0-100, specific to each game (exploratory indicator)";
+csv.readme.support;avisos_apoyo.csv — activaciones del protocolo de apoyo (024 / 112)\n  animo_bajo_3_dias: tres check-ins del día seguidos con ánimo <= 2 · who5_bajo: WHO-5 <= 28;support_alerts.csv — activations of the support protocol (024 / 112)\n  low_mood_3_days: three daily check-ins in a row with mood <= 2 · low_who5: WHO-5 <= 28;
+csv.readme.who5;"who5.csv — Índice de Bienestar OMS-5 (WHO-5), cada 14 días\n  item1-item5: 0 (nunca) a 5 (todo el tiempo) · bruta: 0-25 · indice: bruta x 4 (0-100)\n  Interpretación orientativa (Topp et al., 2015): indice <= 50 bienestar bajo; <= 28 probable depresión;\n  cambio >= 10 puntos relevante. duracion_s < 10 puede indicar respuesta poco atenta.";"who5.csv — WHO-5 Well-Being Index, every 14 days\n  item1-item5: 0 (at no time) to 5 (all of the time) · raw: 0-25 · index: raw x 4 (0-100)\n  Indicative interpretation (Topp et al., 2015): index <= 50 poor well-being; <= 28 likely depression;\n  change >= 10 points relevant. duration_s < 10 may indicate careless answers.";
+csv.records.file;registros.csv;records.csv;Nombre de archivo
+csv.records.header;id,fecha,hora,tipo,animo,emocion,valencia_derivada,activacion_derivada,motivos,nota;id,date,time,type,mood,emotion,derived_valence,derived_arousal,reasons,note;Columnas del CSV, sin espacios
+csv.sessions.file;partidas.csv;games.csv;Nombre de archivo
+csv.sessions.header;id,inicio,minijuego,duracion_s,emocion_antes,emocion_despues,animo_antes,minutos_desde_registro_antes,animo_despues,sesion_valida,puntuacion;id,start,minigame,duration_s,emotion_before,emotion_after,mood_before,minutes_since_mood_before,mood_after,valid_session,score;Columnas del CSV, sin espacios
+csv.support.file;avisos_apoyo.csv;support_alerts.csv;Nombre de archivo
+csv.support.header;fecha,motivo;date,reason;Columnas del CSV, sin espacios
+csv.trigger.low_mood;animo_bajo_3_dias;low_mood_3_days;
+csv.trigger.low_who5;who5_bajo;low_who5;
+csv.who5.file;who5.csv;who5.csv;Nombre de archivo
+csv.who5.header;id,disponible_desde,completado,item1,item2,item3,item4,item5,bruta,indice,duracion_s;id,available_since,completed,item1,item2,item3,item4,item5,raw,index,duration_s;Columnas del CSV, sin espacios
+culture.african;Africana;African;Registro: cultura
+culture.asian;Asiática;Asian;Registro: cultura
+culture.indian;Índica;Indian;Registro: cultura
+culture.latin_american;Latinoamericana;Latin American;Registro: cultura
+culture.western;Occidental;Western;Registro: cultura
+diary.date;{date:dddd, dd MMMM};{date:dddd, d MMMM};Fecha
+diary.date_year;{date:dddd, dd MMMM yyyy};{date:dddd, d MMMM yyyy};Fecha
+diary.delete.message;¿Seguro que quieres borrar esta entrada? No se podrá recuperar.;Are you sure you want to delete this entry? It can't be recovered.;
+diary.delete.message_title;¿Seguro que quieres borrar «{title}»? No se podrá recuperar.;Are you sure you want to delete “{title}”? It can't be recovered.;
+diary.deleted;Entrada borrada;Entry deleted;
+diary.entry.content;¿Qué ha pasado hoy?;What happened today?;Campo
+diary.entry.title;Título;Title;Campo
+diary.error.delete;No se pudo borrar la entrada;The entry could not be deleted;
+diary.error.empty;Escribe algo en tu entrada;Write something in your entry;
+diary.month_empty;No hubo entradas este mes;There were no entries this month;
+diary.no_results;No se encontraron entradas;No entries found;
+diary.results;Resultados;Results;
+diary.search;Buscar...;Search...;
+diary.title;DIARIO;DIARY;
+diary.untitled;Sin título;Untitled;
+emotion.anxiety;Ansiedad;Anxiety;Emoción
+emotion.calm;Calma;Calm;Emoción
+emotion.energy;Energía;Energy;Emoción
+emotion.frustration;Frustración;Frustration;Emoción
+emotion.joy;Alegría;Joy;Emoción
+emotion.nostalgia;Nostalgia;Nostalgia;Emoción
+emotion.overwhelm;Agobio;Overwhelm;Emoción
+emotion.sadness;Tristeza;Sadness;Emoción
+emotion.tiredness;Cansancio;Tiredness;Emoción
+export.description;Genera un PDF con tu seguimiento para compartirlo con tu profesional. Tú decides con quién lo compartes.;Create a PDF of your progress to share with your health professional. You decide who you share it with.;Profesional = psicólogo, médico…
+export.error;No se pudo generar el informe, inténtalo de nuevo;The report could not be created, please try again;
+export.file.data;Lutra_Datos;Lutra_Data;Nombre de archivo, sin espacios
+export.file.report;Lutra_Informe;Lutra_Report;Nombre de archivo, sin espacios
+export.generate;Generar y compartir;Create and share;Botón
+export.generating;Generando tu informe...;Creating your report...;
+export.include_csv;Incluir datos en bruto (CSV);Include raw data (CSV);
+export.include_notes;Incluir mis notas y mi diario;Include my notes and diary;
+export.language;Idioma del informe;Report language;
+export.open;Exportar informe profesional;Export professional report;Botón
+export.period;Periodo;Period;
+export.period.30;30 días;30 days;
+export.period.7;7 días;7 days;
+export.period.90;90 días;90 days;
+export.share_subject;Informe de seguimiento emocional (Lutra);Emotional tracking report (Lutra);
+export.share_text;Te comparto mi informe de seguimiento emocional generado con Lutra.;Here is my emotional tracking report, created with Lutra.;
+export.title;Exportar informe;Export report;
+files.saved;Archivos guardados en {folder};Files saved in {folder};
+form.day;Día;Day;Fecha de nacimiento
+form.day_hint;DD;DD;Fecha de nacimiento
+form.email;Email;Email;Campo de formulario
+form.error.empty;Rellena todos los campos;Fill in all the fields;
+form.month;Mes;Month;Fecha de nacimiento
+form.month_hint;MM;MM;Fecha de nacimiento
+form.name;Nombre;First name;Campo de formulario
+form.password;Contraseña;Password;Campo de formulario
+form.password_current;Contraseña actual;Current password;Campo de formulario
+form.password_hide;Ocultar;Hide;Botón junto a la contraseña
+form.password_new;Contraseña nueva;New password;Campo de formulario
+form.password_new_repeat;Repetir nueva contraseña;Repeat new password;Campo de formulario
+form.password_repeat;Repite contraseña;Repeat password;Campo de formulario
+form.password_show;Ver;Show;Botón junto a la contraseña
+form.surname;Apellidos;Last name;Campo de formulario
+form.year;Año;Year;Fecha de nacimiento
+form.year_hint;AAAA;YYYY;Fecha de nacimiento
+format.months_short;ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic;Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec;12 meses separados por comas
+format.weekdays;Lunes,Martes,Miércoles,Jueves,Viernes,Sábado,Domingo;Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday;7 días separados por comas, de lunes a domingo
+fruitninja.combo;Combo x{n};Combo x{n};
+fruitninja.perfect;¡Perfecto! No se ha caído nada;Perfect! Nothing was missed;
+fruitninja.phase.calm;Con calma. Respira.;Take it easy. Breathe.;
+fruitninja.phase.release;¡Córtalo todo!;Slice everything!;
+fruitninja.phase.transition;Poco a poco, más despacio...;Little by little, slow down...;
+fruitninja.special.burst;¡Ráfaga!;Burst!;
+fruitninja.special.crossfire;¡Desde los lados!;From the sides!;
+fruitninja.special.rain;¡Lluvia!;Rain!;
+fruitninja.special.slow;Cámara lenta;Slow motion;
+fruitninja.streak;Racha: {n};Streak: {n};Cortes seguidos
+fruitninja.time_up;¡Tiempo!;Time's up!;
+game.score;Puntuación: {score};Score: {score};
+hobby.cinema;Cine;Cinema;Afición (motivo del check-in)
+hobby.cooking;Cocina;Cooking;Afición (motivo del check-in)
+hobby.crafts;Manualidades;Crafts;Afición (motivo del check-in)
+hobby.dancing;Baile;Dancing;Afición (motivo del check-in)
+hobby.drawing;Pintura;Painting;Afición (motivo del check-in)
+hobby.fitness;Deporte;Sport;Afición (motivo del check-in)
+hobby.gaming;Videojuegos;Video games;Afición (motivo del check-in)
+hobby.gardening;Jardinería;Gardening;Afición (motivo del check-in)
+hobby.hiking;Pasear;Walking;Afición (motivo del check-in)
+hobby.languages;Idiomas;Languages;Afición (motivo del check-in)
+hobby.meditation;Meditación;Meditation;Afición (motivo del check-in)
+hobby.music;Música;Music;Afición (motivo del check-in)
+hobby.photography;Fotografía;Photography;Afición (motivo del check-in)
+hobby.reading;Lectura;Reading;Afición (motivo del check-in)
+hobby.theater;Teatro;Theatre;Afición (motivo del check-in)
+hobby.traveling;Viajes;Travelling;Afición (motivo del check-in)
+hobby.volunteering;Voluntariado;Volunteering;Afición (motivo del check-in)
+hobby.writing;Escritura;Writing;Afición (motivo del check-in)
+hobby_label.cinema;Cine;Cinema;Registro: afición
+hobby_label.cooking;Cocinar;Cooking;Registro: afición
+hobby_label.crafts;Manualidades;Crafts;Registro: afición
+hobby_label.dancing;Bailar;Dancing;Registro: afición
+hobby_label.gaming;Juegos;Gaming;Registro: afición
+hobby_label.gardening;Jardinería;Gardening;Registro: afición
+hobby_label.hiking;Andar;Walking;Registro: afición
+hobby_label.languages;Idiomas;Languages;Registro: afición
+hobby_label.meditation;Meditar;Meditation;Registro: afición
+hobby_label.music;Música;Music;Registro: afición
+hobby_label.painting;Pintar;Painting;Registro: afición
+hobby_label.photography;Fotografía;Photography;Registro: afición
+hobby_label.reading;Leer;Reading;Registro: afición
+hobby_label.sport;Deporte;Sport;Registro: afición
+hobby_label.theater;Teatro;Theatre;Registro: afición
+hobby_label.traveling;Viajar;Travelling;Registro: afición
+hobby_label.volunteering;Voluntariado;Volunteering;Registro: afición
+hobby_label.writing;Escribir;Writing;Registro: afición
+home.checkin.now;AHORA;NOW;Botón
+home.checkin.title;Registrar emoción de;Log your emotion;Le siguen los botones HOY / AHORA
+home.checkin.today;HOY;TODAY;Botón
+home.greeting.afternoon;Buenas tardes, {name};Good afternoon, {name};
+home.greeting.morning;Buenos días, {name};Good morning, {name};
+home.greeting.night;Buenas noches, {name};Good evening, {name};Saludo de 20:00 a 6:00
+home.logout.message;Estás a punto de cerrar sesión con tu cuenta de Lutra.\n\n¿Deseas continuar?;You are about to log out of your Lutra account.\n\nDo you want to continue?;
+home.player;Jugador;Player;Si no hay nombre
+item.altavoz.name;Altavoz;Speaker;Objeto de la Zona Segura
+item.antifaz.name;Antifaz;Sleep mask;Objeto de la Zona Segura
+item.bonsai.name;Bonsái;Bonsai;Objeto de la Zona Segura
+item.buda.name;Buda;Buddha;Objeto de la Zona Segura
+item.cafe.name;Café;Coffee;Objeto de la Zona Segura
+item.camara.name;Cámara;Camera;Objeto de la Zona Segura
+item.cuarzo.name;Cuarzo;Quartz;Objeto de la Zona Segura
+item.cuenco_tibetano.name;Cuenco tibetano;Singing bowl;Objeto de la Zona Segura
+item.jarron.name;Jarrón;Vase;Objeto de la Zona Segura
+item.lampara_lava.name;Lámpara de lava;Lava lamp;Objeto de la Zona Segura
+item.lampara_sal.name;Lámpara de sal;Salt lamp;Objeto de la Zona Segura
+item.libros.name;Libros;Books;Objeto de la Zona Segura
+item.marco_1.name;Marco 1;Frame 1;Objeto de la Zona Segura
+item.marco_2.name;Marco 2;Frame 2;Objeto de la Zona Segura
+item.tamagochi.name;Tamagotchi;Tamagotchi;Objeto de la Zona Segura
+item.tarro.name;Tarro;Jar;Objeto de la Zona Segura
+item.telescope.interaction;Mirar las estrellas;Look at the stars;Botón
+item.telescope.name;Telescopio;Telescope;Objeto de la Zona Segura
+item.velas.name;Velas;Candles;Objeto de la Zona Segura
+login.enter;Entrar;Log in;Botón
+login.error.email_first;Introduce tu email primero;Enter your email first;
+login.error.profile;No se ha podido cargar tu perfil. Comprueba tu conexión e inténtalo de nuevo;Your profile could not be loaded. Check your connection and try again;
+login.forgot;He olvidado mi contraseña;I forgot my password;Botón
+login.register;Registrarse;Sign up;Botón
+login.reset_sent;Email de recuperación enviado;Recovery email sent;
+minigame.beatmaker;DJ Lutra;DJ Lutra;Nombre del minijuego
+minigame.beatmaker.description;Crea tu propio ritmo en un secuenciador de 4 pistas y déjate llevar por la música.;Create your own beat on a 4-track sequencer and let the music carry you.;
+minigame.breathjump;Lutra Voladora;Flying Lutra;Nombre del minijuego
+minigame.breathjump.description;Mantén para inspirar y suelta para saltar. Sigue el ritmo 4-6 hasta llegar a la meta.;Hold to breathe in and release to jump. Follow the 4-6 rhythm until you reach the finish line.;
+minigame.exit.message;¿Salir? Perderás el progreso;Leave and lose your progress?;
+minigame.exit.no;NO;NO;Botón de salir de la partida
+minigame.exit.yes;SÍ;YES;Botón de salir de la partida
+minigame.fluidsim;Pegajoso;Sticky;Nombre del minijuego
+minigame.fluidsim.description;Interactúa con un fluido y observa cómo fluye siguiendo tus movimientos.;Play with a fluid and watch it flow along with your movements.;
+minigame.fruitninja;Pompa va;Bubble Pop;Nombre del minijuego
+minigame.fruitninja.description;Corta la mayor cantidad de pompas posible antes de que se acabe el tiempo.;Slice as many bubbles as you can before time runs out.;
+minigame.puzzle;¡Puzles!;Puzzles!;Nombre del minijuego
+minigame.puzzle.description;Resuelve puzles a tu ritmo y entrena tu mente con calma.;Solve puzzles at your own pace and train your mind calmly.;
+minigame.sandcastle;Castillo de arena;Sandcastle;Nombre del minijuego
+minigame.sandcastle.description;Usa el acelerómetro para moldear arena y construir tu castillo perfecto;Tilt your phone to shape the sand and build your perfect castle.;
+minigame.starfisher;Universo Lutra;Lutra Universe;Nombre del minijuego
+minigame.starfisher.description;Pesca estrellas mientras flotas en el espacio.;Fish for stars while you float in space.;
+minigame.unpacking;En su sitio;In Its Place;Nombre del minijuego
+minigame.unpacking.description;Ordena objetos en su lugar y encuentra la calma en el orden.;Put objects in their place and find calm in order.;
+minigames.all;Todos los minijuegos;All minigames;
+minigames.best;Mejor puntuación: {score};Best score: {score};
+minigames.no_record;Sin récord;No record;
+minigames.play;Jugar;Play;Botón
+minigames.recommended;Recomendado para ti;Recommended for you;
+minigames.search;Buscar minijuego...;Search minigame...;
+minigames.time;Tiempo Estimado: {time};Estimated time: {time};
+motive.family;Familia;Family;Motivo del check-in
+motive.health;Salud;Health;Motivo del check-in
+motive.leisure;Ocio;Leisure;Motivo del check-in
+motive.others;Otros;Others;Motivo del check-in
+motive.relationships;Relaciones;Relationships;Motivo del check-in
+motive.sport;Deporte;Sport;Motivo del check-in
+motive.study;Estudio;Studies;Motivo del check-in
+motive.work;Trabajo;Work;Motivo del check-in
+nav.checkin;¿Qué tal?;Check-in;Botón central de la barra
+nav.menu;Menú;Menu;Botón central de la barra
+notifications.action.support;Ver recursos;See resources;Botón
+notifications.action.who5;Completar;Complete;Botón
+notifications.empty;Aquí verás tus recompensas y avisos;Your rewards and alerts will appear here;
+notifications.error.delete;No se pudo borrar la notificación;The notification could not be deleted;
+notifications.error.load;No se pudieron cargar las notificaciones;Your notifications could not be loaded;
+notifications.group.date;{date:d 'de' MMMM};{date:d MMMM};Fecha
+notifications.group.date_year;{date:d 'de' MMMM 'de' yyyy};{date:d MMMM yyyy};Fecha
+notifications.group.today;Hoy;Today;
+notifications.group.week;Esta semana;This week;
+notifications.group.yesterday;Ayer;Yesterday;
+notifications.pinned_title;IMPORTANTE;IMPORTANT;Sección de avisos anclados
+notifications.title;NOTIFICACIONES;NOTIFICATIONS;
+onboarding.birth.title;¿Cuándo naciste?;Date of birth;
+onboarding.culture.title;¿Con qué cultura te identificas?;Which culture do you identify with?;
+onboarding.done.title;¡Todo listo! Bienvenido;All set! Welcome;
+onboarding.error.age;Debes tener al menos 13 años;You must be at least 13 years old;
+onboarding.error.date;Introduce una fecha válida;Enter a valid date;
+onboarding.error.hobby;Selecciona al menos una afición;Choose at least one hobby;
+onboarding.error.name;Introduce tu nombre y apellido;Enter your first and last name;
+onboarding.finish;Finalizar;Finish;Botón
+onboarding.hobbies.subtitle;Elige al menos una;Choose at least one;
+onboarding.hobbies.title;¿Cuáles son tus aficiones?;What are your hobbies?;
+onboarding.name.title;¿Cómo te llamas?;What is your name?;
+onboarding.step;Paso {n} de {total};Step {n} of {total};
+postgame.error.mood;No se pudo guardar cómo te sientes;How you feel could not be saved;
+postgame.feeling;¿Cómo te sientes ahora?;How do you feel now?;
+postgame.first;¡Primera partida!;First game!;
+postgame.message.anxiety.1;Respira. Lo estás haciendo muy bien.;Breathe. You are doing really well.;Mensaje al terminar un minijuego
+postgame.message.anxiety.2;Cada momento de calma es un logro.;Every calm moment is an achievement.;Mensaje al terminar un minijuego
+postgame.message.calm.1;La calma es tu superpoder.;Calm is your superpower.;Mensaje al terminar un minijuego
+postgame.message.calm.2;Llevas ese equilibrio contigo.;You carry that balance with you.;Mensaje al terminar un minijuego
+postgame.message.energy.1;¡Imparable! Muy bien.;Unstoppable! Well done.;Mensaje al terminar un minijuego
+postgame.message.energy.2;Esa energía lo mueve todo.;That energy moves everything.;Mensaje al terminar un minijuego
+postgame.message.frustration.1;Has canalizado esa energía de forma increíble.;You channelled that energy amazingly.;Mensaje al terminar un minijuego
+postgame.message.frustration.2;Soltar también es una victoria.;Letting go is a victory too.;Mensaje al terminar un minijuego
+postgame.message.joy.1;¡Qué energía tan bonita!;What lovely energy!;Mensaje al terminar un minijuego
+postgame.message.joy.2;Celebra cada momento así.;Celebrate every moment like this.;Mensaje al terminar un minijuego
+postgame.message.nostalgia.1;Honrar el pasado también es cuidarse.;Honouring the past is self-care too.;Mensaje al terminar un minijuego
+postgame.message.nostalgia.2;Tu historia te hace único/a.;Your story makes you unique.;Mensaje al terminar un minijuego
+postgame.message.overwhelm.1;Un paso a la vez. Ya diste uno hoy.;One step at a time. You already took one today.;Mensaje al terminar un minijuego
+postgame.message.overwhelm.2;Pequeñas pausas, grandes cambios.;Small breaks, big changes.;Mensaje al terminar un minijuego
+postgame.message.sadness.1;Eres más fuerte de lo que crees.;You are stronger than you think.;Mensaje al terminar un minijuego
+postgame.message.sadness.2;Has elegido cuidarte. Eso importa.;You chose to take care of yourself. That matters.;Mensaje al terminar un minijuego
+postgame.message.tiredness.1;Descansar también es avanzar.;Resting is moving forward too.;Mensaje al terminar un minijuego
+postgame.message.tiredness.2;Aun con pocas fuerzas, has sacado un rato para ti.;Even when low on energy, you made time for yourself.;Mensaje al terminar un minijuego
+postgame.new_record;¡Nuevo récord!;New record!;
+postgame.play_again;Jugar otra vez;Play again;Botón
+postgame.previous_record;Récord anterior: {score};Previous record: {score};
+postgame.record;Récord: {score};Record: {score};
+push.channel.description;Notificaciones de check-in y racha;Check-in and streak notifications;Ajustes de Android
+push.channel.name;Recordatorios Lutra;Lutra reminders;Ajustes de Android
+push.daily.body;Lutra te espera para tu check-in diario 🦉;Lutra is waiting for your daily check-in 🦉;Aviso del móvil
+push.daily.title;¿Cómo estás hoy?;How are you today?;Aviso del móvil
+push.streak.body;Entra a Lutra antes de medianoche para mantenerla 🔥;Open Lutra before midnight to keep it 🔥;Aviso del móvil
+push.streak.title;¡Tu racha de {n} días está en peligro!;Your {n}-day streak is at risk!;Aviso del móvil. n es 3 o más
+push.who5.body;5 preguntas, alrededor de 1 minuto. Lo encontrarás en tus notificaciones.;5 questions, about 1 minute. You will find it in your notifications.;Aviso del móvil
+push.who5.title;Tu cuestionario de bienestar está disponible;Your well-being questionnaire is available;Aviso del móvil
+quadrant.calm;Calma;Calm;Grupo de emociones (informe)
+quadrant.enthusiasm;Entusiasmo;Enthusiasm;Grupo de emociones (informe)
+quadrant.lowmood;Decaimiento;Low mood;Grupo de emociones (informe)
+quadrant.mixed;Mixta;Mixed;Grupo de emociones (informe)
+quadrant.tension;Tensión;Tension;Grupo de emociones (informe)
+rarity.common;Común;Common;Rareza de estrella
+rarity.epic;Épica;Epic;Rareza de estrella
+rarity.legendary;Legendaria;Legendary;Rareza de estrella
+rarity.rare;Rara;Rare;Rareza de estrella
+rarity.uncommon;Poco común;Uncommon;Rareza de estrella
+register.error.mismatch;Las contraseñas no coinciden;The passwords don't match;
+register.password_rules;Mínimo 8 caracteres, 1 mayúscula y 1 número;At least 8 characters, 1 capital letter and 1 number;
+register.submit;Registrarse;Sign up;Botón
+register.title;Crear \ncuenta;Create \naccount;
+report.col.better_same_worse;% mejora/igual/peor;% better/same/worse;
+report.col.bpm;Resp./min;Breaths/min;
+report.col.change;Cambio;Change;
+report.col.cv;Variabilidad (CV);Variability (CV);
+report.col.date;Fecha;Date;
+report.col.day;Día;Day;
+report.col.delay;Retraso;Delay;
+report.col.diff;Dif.;Diff.;Columna estrecha
+report.col.emotion;Emoción;Emotion;
+report.col.emotion_before;Emoción antes;Emotion before;
+report.col.entries;Entradas;Entries;
+report.col.first_person;% 1.ª persona;% 1st person;
+report.col.flags;Avisos;Flags;
+report.col.frequent;Emoción frecuente;Frequent emotion;
+report.col.game;Minijuego;Minigame;
+report.col.games;Partidas;Games;
+report.col.index;Índice;Index;
+report.col.indicator;Indicador;Indicator;
+report.col.items;Ítems 1-5;Items 1-5;
+report.col.mean;Media;Mean;
+report.col.mean_change;Cambio de ánimo medio;Average mood change;
+report.col.minutes;Min.;Min.;
+report.col.mood;Ánimo medio;Average mood;
+report.col.mood_change;Cambio ánimo;Mood change;
+report.col.mood_with;Ánimo con;Mood with;Columna estrecha
+report.col.mood_without;Ánimo sin;Mood without;Columna estrecha
+report.col.motive;Motivo;Reason;Columna estrecha
+report.col.negative;% emoción neg.;% neg. emotion;
+report.col.perfect;% perfectas;% perfect;
+report.col.period;Periodo;Period;
+report.col.positive;% emoción pos.;% pos. emotion;
+report.col.previous;Periodo anterior;Previous period;
+report.col.quadrant;Cuadrante (derivado);Quadrant (derived);
+report.col.ratio;Exh./inh.;Exh./inh.;
+report.col.sd;DE;SD;
+report.col.time;Tiempo;Time;
+report.col.valid;Válidas;Valid;
+report.col.valid_games;Partidas válidas;Valid games;
+report.col.week;Semana;Week;
+report.col.words;Palabras;Words;
+report.cover.age;Edad;Age;
+report.cover.disclaimer;Datos autoinformados por el usuario en la app. Lutra no es una herramienta diagnóstica ni un servicio de emergencias. Los indicadores marcados como exploratorios (C) sirven para comparar al usuario consigo mismo, no con normas poblacionales.;Data self-reported by the user in the app. Lutra is not a diagnostic tool or an emergency service. Indicators marked as exploratory (C) are meant to compare the user with themselves, not with population norms.;
+report.cover.generated;Generado;Generated;
+report.cover.levels;Niveles de evidencia: A = instrumento validado · B = autoinforme ecológico (EMA) · C = indicador exploratorio.;Levels of evidence: A = validated instrument · B = ecological self-report (EMA) · C = exploratory indicator.;
+report.cover.patient;Paciente;Patient;
+report.cover.period;Periodo analizado;Period covered;
+report.cover.range;{from:dd/MM/yyyy} – {to:dd/MM/yyyy} ({days});{from:dd/MM/yyyy} – {to:dd/MM/yyyy} ({days});
+report.cover.since;Usa Lutra desde;Using Lutra since;
+report.diary.empty;Sin entradas de diario en el periodo.;No diary entries in this period.;
+report.diary.note;"Calculado en el dispositivo con un diccionario propio (solo cifras; el texto no se comparte salvo autorización). Mínimo 50 palabras por semana. No detecta negaciones y el español omite el sujeto, por lo que la primera persona queda infraestimada (Rude et al., 2004; Ramírez-Esparza et al., 2007).";"Calculated on the device with our own dictionary (figures only; the text is not shared unless authorised). Minimum 50 words per week. It does not detect negations, and Spanish omits the subject, so the first person is underestimated in entries written in Spanish (Rude et al., 2004; Ramírez-Esparza et al., 2007).";
+report.diary.off;El usuario ha desactivado el análisis de escritura: no se incluyen indicadores de lenguaje.;The user has turned off writing analysis: language indicators are not included.;
+report.diary.total;{entries} entradas · {words} palabras · {per_entry:0.0} palabras por entrada · {per_week:0.0} entradas por semana.;Entries: {entries} · Words: {words} · {per_entry:0.0} words per entry · {per_week:0.0} entries per week.;
+report.dynamics.inertia;Inercia (autocorrelación lag-1);Inertia (lag-1 autocorrelation);
+report.dynamics.mssd;Inestabilidad (MSSD);Instability (MSSD);
+report.dynamics.note;"Calculados solo con pares de días consecutivos (mínimo 14 pares). Mayor inestabilidad e inercia del afecto se asocian a peor bienestar (Houben et al., 2015; Kuppens et al., 2010; Jahng et al., 2008).";"Calculated only from pairs of consecutive days (at least 14 pairs). Greater affect instability and inertia are associated with poorer well-being (Houben et al., 2015; Kuppens et al., 2010; Jahng et al., 2008).";
+report.dynamics.pairs;Pares de días consecutivos;Pairs of consecutive days;
+report.emotions.distinct;Emociones distintas;Different emotions;
+report.emotions.distinct_value;{n} de {total};{n} of {total};
+report.emotions.diversity;Emodiversidad (0-1);Emodiversity (0-1);
+report.emotions.empty;Sin registros emocionales en el periodo.;No emotion entries in this period.;
+report.emotions.min_10;— (mín. 10 registros);— (min. 10 entries);
+report.emotions.min_5;— (mín. 5 registros);— (min. 5 entries);
+report.emotions.note;Valencia y activación derivadas de la emoción (modelo circumplejo, Russell, 1980): aproximación teórica, no medida. Emodiversidad: entropía de Shannon normalizada (Quoidbach et al., 2014).;Valence and arousal derived from the emotion (circumplex model, Russell, 1980): a theoretical approximation, not measured. Emodiversity: normalised Shannon entropy (Quoidbach et al., 2014).;
+report.emotions.valence;Valencia;Valence;
+report.emotions.valence_value;agradable {pleasant} · desagradable {unpleasant} · mixta {mixed};pleasant {pleasant} · unpleasant {unpleasant} · mixed {mixed};
+report.flags.low_mood;{n} días seguidos con ánimo ≤ 2 desde el {date:dd/MM/yyyy}.;{n} days in a row with mood ≤ 2 from {date:dd/MM/yyyy}.;
+report.flags.none;Ningún indicador de atención en el periodo.;No points of attention in this period.;
+report.flags.support;Protocolo de apoyo activado el {date:dd/MM/yyyy} ({reason}).;Support protocol activated on {date:dd/MM/yyyy} ({reason}).;
+report.flags.title;Indicadores de atención;Points of attention;
+report.flags.who5_28;WHO-5 = {score} el {date:dd/MM/yyyy} (≤ 28: se recomienda valorar depresión).;WHO-5 = {score} on {date:dd/MM/yyyy} (≤ 28: assessment for depression is recommended).;
+report.flags.who5_50;WHO-5 = {score} el {date:dd/MM/yyyy} (≤ 50: bienestar bajo).;WHO-5 = {score} on {date:dd/MM/yyyy} (≤ 50: poor well-being).;
+report.flags.who5_change;Cambio relevante del WHO-5 ({change} puntos) el {date:dd/MM/yyyy}.;Relevant change in WHO-5 ({change} points) on {date:dd/MM/yyyy}.;
+report.footer;Generado por Lutra el {date:dd/MM/yyyy} · Datos autoinformados · No diagnóstico;Generated by Lutra on {date:dd/MM/yyyy} · Self-reported data · Not a diagnosis;
+report.games.breathing;Respiración en {game} (C);Breathing in {game} (C);
+report.games.breathing_note;"Objetivo de relajación ≈ 6 respiraciones/min con espiración más larga que la inspiración (Lehrer y Gevirtz, 2014; Zaccaro et al., 2018; Van Diest et al., 2014).";"Relaxation target ≈ 6 breaths/min with the out-breath longer than the in-breath (Lehrer and Gevirtz, 2014; Zaccaro et al., 2018; Van Diest et al., 2014).";
+report.games.by_emotion;Efecto según la emoción de partida;Effect by starting emotion;
+report.games.empty;Sin partidas en el periodo.;No games in this period.;
+report.games.note;Efecto = ánimo después − ánimo antes (1-5), solo en partidas con valoración final y ánimo previo de ≤ 3 h. Sin grupo control: puede reflejar el paso del tiempo o la regresión a la media.;Effect = mood after − mood before (1-5), only in games with a final rating and a previous mood from ≤ 3 h earlier. No control group: it may reflect the passage of time or regression to the mean.;
+report.games.total;"{n} partidas terminadas, {minutes} minutos en total; {valid} válidas para medir el efecto en el ánimo.";"Games completed: {n}, {minutes} minutes in total; {valid} valid for measuring the effect on mood.";
+report.glossary.checkin.term;Check-in del día / de momento;Daily / moment check-in;
+report.glossary.checkin.text;Registro diario principal (uno por día) / registros puntuales adicionales.;Main daily entry (one per day) / additional entries at specific moments.;
+report.glossary.ema.term;EMA;EMA;
+report.glossary.ema.text;Evaluación ecológica momentánea: registrar el estado en el momento y en el entorno natural, reduciendo el sesgo de recuerdo.;Ecological momentary assessment: recording how someone feels in the moment and in their natural environment, reducing recall bias.;
+report.glossary.emodiversity.term;Emodiversidad;Emodiversity;
+report.glossary.emodiversity.text;Variedad y equilibrio de las emociones registradas (0 = siempre la misma, 1 = todas por igual).;Variety and balance of the emotions logged (0 = always the same one, 1 = all equally).;
+report.glossary.inertia.term;Inercia emocional;Emotional inertia;
+report.glossary.inertia.text;Cuánto se parece el ánimo de un día al del anterior (resistencia al cambio).;How similar one day's mood is to the previous day's (resistance to change).;
+report.glossary.mssd.term;MSSD;MSSD;
+report.glossary.mssd.text;Mean squared successive differences: inestabilidad del ánimo de un día a otro.;Mean squared successive differences: mood instability from one day to the next.;
+report.glossary.valid.term;Partida válida;Valid game;
+report.glossary.valid.text;Partida con ánimo antes (≤ 3 h) y después, utilizable para estimar el efecto.;Game with a mood before (≤ 3 h) and after, usable to estimate the effect.;
+report.glossary.who5.term;WHO-5;WHO-5;
+report.glossary.who5.text;Índice de Bienestar de la OMS: 5 ítems sobre las dos últimas semanas, 0-100.;WHO Well-Being Index: 5 items about the last two weeks, 0-100.;
+report.h.diary;9. Diario;9. Diary;
+report.h.dynamics;3. Dinámica emocional;3. Emotional dynamics;
+report.h.emotions;4. Perfil emocional;4. Emotional profile;
+report.h.games;8. Regulación emocional — minijuegos;8. Emotion regulation — minigames;
+report.h.glossary;Anexo B. Glosario;Appendix B. Glossary;
+report.h.habits;10. Constancia y hábitos;10. Consistency and habits;
+report.h.method;Anexo A. Metodología;Appendix A. Methodology;
+report.h.mood;2. Evolución del ánimo;2. Mood over time;
+report.h.motives;5. Contexto y motivos;5. Context and reasons;
+report.h.notes;11. Notas del usuario;11. User notes;
+report.h.patterns;6. Patrones temporales;6. Time patterns;
+report.h.summary;1. Resumen;1. Summary;
+report.h.who5;7. Bienestar — WHO-5;7. Well-being — WHO-5;
+report.habits.days;Días con check-in;Days with a check-in;
+report.habits.days_value;{done} de {total} ({pct});{done} of {total} ({pct});
+report.habits.gaps;Huecos de 2 días o más;Gaps of 2 days or more;
+report.habits.mood_before_gap;Ánimo el día previo a un hueco;Mood on the day before a gap;
+report.habits.mood_before_gap_value;{mood:0.00} (media del periodo: {mean});{mood:0.00} (period average: {mean});
+report.habits.no_gaps;Ninguno;None;
+report.habits.note;Los días sin registro no son aleatorios: pueden coincidir con peores momentos. Interpretar las medias junto a la constancia.;Days without entries are not random: they may coincide with harder times. Interpret averages together with consistency.;
+report.habits.streak;Racha actual / máxima;Current / longest streak;
+report.habits.streak_value;{current} / {longest} días;{current} / {longest} days;
+report.habits.who5;WHO-5 completados;WHO-5 completed;
+report.habits.who5_value;{n} (retraso medio {delay:0.0} días);{n} (average delay {delay:0.0} days);
+report.level;Nivel {level};Level {level};
+report.method.daily;Serie diaria: ánimo del check-in del día (uno por día). Los registros de Momento se analizan como variación intradía.;Daily series: mood in the daily check-in (one per day). Moment entries are analysed as within-day change.;
+report.method.emodiversity;Emodiversidad: entropía de Shannon normalizada, -suma(p·ln p) / ln {total}, sobre la frecuencia de las {total} emociones.;Emodiversity: normalised Shannon entropy, -sum(p·ln p) / ln {total}, over the frequency of the {total} emotions.;
+report.method.exclusions;Exclusiones: {n} registros de relleno creados al restaurar datos desde la nube (no son del usuario).;Exclusions: {n} filler entries created when restoring data from the cloud (they are not the user's).;
+report.method.minimums;"Mínimos: media 3 días; desviación típica y tendencia 7 días; dinámica 14 pares de días consecutivos; emodiversidad 10 registros; motivos 3 apariciones; efecto de minijuegos 3 partidas válidas; lenguaje 50 palabras/semana.";"Minimums: average 3 days; standard deviation and trend 7 days; dynamics 14 pairs of consecutive days; emodiversity 10 entries; reasons 3 occurrences; minigame effect 3 valid games; language 50 words/week.";
+report.method.mssd;MSSD: media de los cuadrados de las diferencias entre días consecutivos. Inercia: correlación de Pearson entre el ánimo de un día y el del anterior.;MSSD: mean of the squared differences between consecutive days. Inertia: Pearson correlation between one day's mood and the previous day's.;
+report.method.previous;Periodo anterior: misma duración, justo antes del inicio del periodo.;Previous period: same length, immediately before the start of the period.;
+report.method.references;"Bibliografía: Gross (1998); Houben et al. (2015); Jahng et al. (2008); Kuppens et al. (2010); Lehrer y Gevirtz (2014); Pennebaker (1997); Quoidbach et al. (2014); Ramírez-Esparza et al. (2007); Rude et al. (2004); Russell (1980); Shiffman et al. (2008); Topp et al. (2015); Van Diest et al. (2014); Zaccaro et al. (2018).";"References: Gross (1998); Houben et al. (2015); Jahng et al. (2008); Kuppens et al. (2010); Lehrer and Gevirtz (2014); Pennebaker (1997); Quoidbach et al. (2014); Ramírez-Esparza et al. (2007); Rude et al. (2004); Russell (1980); Shiffman et al. (2008); Topp et al. (2015); Van Diest et al. (2014); Zaccaro et al. (2018).";
+report.method.trend;Tendencia: pendiente de la recta de mínimos cuadrados del ánimo diario, en puntos por semana.;Trend: slope of the least-squares line of daily mood, in points per week.;
+report.method.valid;Partida válida: con valoración final y ánimo previo (último registro o valoración anterior) de como mucho 3 horas antes.;Valid game: with a final rating and a previous mood (latest entry or previous rating) from at most 3 hours before.;
+report.min_7_days;— (mín. 7 días);— (min. 7 days);
+report.mood.chart;Ánimo diario (puntos) y media de 7 días (línea clara). Escala 1-5.;Daily mood (dots) and 7-day average (light line). Scale 1-5.;
+report.mood.empty;Sin check-ins del día en el periodo.;No daily check-ins in this period.;
+report.mood.intraday;Variación intradía (Momento − Día);Within-day change (Moment − Day);
+report.mood.intraday_min;— (n = {n}, mín. 5);— (n = {n}, min. 5);
+report.mood.previous;Ánimo medio del periodo anterior;Previous period average mood;
+report.mood.sd;Desviación típica;Standard deviation;
+report.mood.trend;Tendencia;Trend;
+report.mood.trend_value;{change} puntos por semana;{change} points per week;
+report.motives.empty;Ningún motivo con al menos 3 apariciones en el periodo.;No reason appears at least 3 times in this period.;
+report.motives.note;"Asociación, no causalidad. Los motivos escritos a mano se agrupan como ""Otros"".";"Association, not causation. Reasons typed by the user are grouped as ""Others"".";
+report.no_data;Datos insuficientes;Not enough data;
+report.no_data_n;Datos insuficientes (n = {n});Not enough data (n = {n});
+report.notes.checkins;Notas de los check-ins;Check-in notes;
+report.notes.diary;Diario;Diary;
+report.notes.intro;Incluidas por decisión del usuario al exportar.;Included by the user's choice when exporting.;
+report.notes.line;{date:dd/MM/yyyy HH:mm} · {emotion} · ánimo {mood}: {note};{date:dd/MM/yyyy HH:mm} · {emotion} · mood {mood}: {note};
+report.notes.no_entries;Sin entradas.;No entries.;
+report.notes.none;Sin notas.;No notes.;
+report.page;Página {n} de {total};Page {n} of {total};
+report.patterns.moments;Registros de Momento: mañana (6-12 h) {morning} · tarde (12-20 h) {afternoon} · noche (20-6 h) {night}.;Moment entries: morning (6:00-12:00) {morning} · afternoon (12:00-20:00) {afternoon} · night (20:00-6:00) {night}.;
+report.pct;{v} %;{v}%;
+report.subtitle;Lutra · bienestar emocional;Lutra · emotional well-being;
+report.summary.best_game;Minijuego con mejor efecto;Minigame with the best effect;
+report.summary.best_value;{game}: {change} puntos de ánimo (n = {n} partidas válidas);{game}: {change} mood points (n = {n} valid games);
+report.summary.consistency;Constancia;Consistency;
+report.summary.consistency_value;{done} de {days} con check-in ({pct});{done} of {days} with a check-in ({pct});"days = ""30 días"""
+report.summary.emotion;Emoción predominante;Predominant emotion;
+report.summary.emotion_value;{emotion} ({n} de {total} registros);{emotion} ({n} of {total} entries);
+report.summary.good_bad;Días buenos / malos;Good / bad days;
+report.summary.last_who5;Último WHO-5;Latest WHO-5;
+report.summary.mean;Ánimo medio (1-5);Average mood (1-5);
+report.summary.mean_change;cambio vs periodo anterior: {change};change vs previous period: {change};
+report.summary.mean_value;{mean:0.0} (n = {days});{mean:0.0} (n = {days});
+report.summary.no_who5;Sin aplicaciones en el periodo;Not completed in this period;
+report.summary.who5_change;cambio {change};change {change};
+report.title;Informe de seguimiento emocional;Emotional tracking report;
+report.trigger.low_mood;3 días seguidos con ánimo ≤ 2;3 days in a row with mood ≤ 2;
+report.week_of;Semana del {date:dd/MM/yyyy};Week of {date:dd/MM/yyyy};
+report.who5.chart;Índice WHO-5 (0-100). Líneas guía en 28 y 50.;WHO-5 index (0-100). Guide lines at 28 and 50.;
+report.who5.empty;Sin aplicaciones del WHO-5 en el periodo.;The WHO-5 was not completed in this period.;
+report.who5.flag_change;cambio ≥ 10;change ≥ 10;
+report.who5.note;"Topp et al. (2015): ≤ 50 bienestar bajo (cribado de depresión recomendado); ≤ 28 probable depresión; cambio ≥ 10 puntos relevante. Retraso: días entre la disponibilidad y la respuesta.";"Topp et al. (2015): ≤ 50 poor well-being (screening for depression recommended); ≤ 28 likely depression; change ≥ 10 points relevant. Delay: days between availability and completion.";
+reward.checkin.title;Check-in del día;Daily check-in;
+reward.coins_and_item;+{n} monedas y un objeto nuevo para tu Zona Segura;+{n} coins and a new object for your Safe Zone;
+reward.diary.title;Has escrito en tu diario;You wrote in your diary;
+reward.item;Un objeto nuevo para tu Zona Segura;A new object for your Safe Zone;
+reward.minigame.record;· ¡Nuevo récord!;· New record!;"Va detrás de ""+5 monedas"""
+reward.minigame.title;{game} completado;{game} completed;
+reward.new.title;¡Nueva recompensa!;New reward!;
+reward.stars.body;Mira por el telescopio de tu Zona Segura: la constelación Lutra te espera;Look through the telescope in your Safe Zone: the Lutra constellation is waiting for you;
+reward.stars.title;¡Has registrado todas las estrellas!;You have recorded every star!;
+reward.streak.title;¡Racha de {n} días!;{n}-day streak!;n es 7 o más
+reward.who5.title;Cuestionario de bienestar completado;Well-being questionnaire completed;
+safezone.buy;Comprar;Buy;Botón
+safezone.category.accessories;Accesorios;Accessories;Pestaña
+safezone.category.decoration;Decoración;Decoration;Pestaña
+safezone.coming_soon;PRÓXIMAMENTE;COMING SOON;
+safezone.free;Gratis;Free;Diálogo de compra
+safezone.have;Tienes;You have;Diálogo de compra
+safezone.inventory.title;INVENTARIO;INVENTORY;
+safezone.left;Te quedan;You will have;Diálogo de compra: monedas después de comprar
+safezone.locked;Bloqueado;Locked;Botón
+safezone.need_streak;Necesitas {n} días de racha;You need a {n}-day streak;
+safezone.no_refund;Sin reembolso;No refund;
+safezone.no_slot;No queda ningún hueco libre donde quepa ({size:lower});There is no free spot where it fits ({size:lower});
+safezone.no_wall;No queda pared libre: guarda un cuadro para hacer sitio;There is no free wall space: store a picture to make room;
+safezone.not_enough_coins;No tienes \nsuficientes monedas;You don't have \nenough coins;
+safezone.objects;Objetos\n{n};Objects\n{n};Botón del inventario
+safezone.place;Colocar;Place;Botón: poner el objeto en la habitación
+safezone.place_hint;Arrastra el objeto a un punto disponible;Drag the object to an available spot;
+safezone.price;Precio;Price;Diálogo de compra
+safezone.refund.one;Recibirás: {n} moneda;You will get: {n} coin;
+safezone.refund.other;Recibirás: {n} monedas;You will get: {n} coins;
+safezone.sell;Vender;Sell;Botón
+safezone.sell_confirm;Sí, vender;Yes, sell;Botón
+safezone.sell_question;¿Vender {item}?;Sell {item}?;
+safezone.shop.title;TIENDA;SHOP;
+safezone.store;Guardar en inventario;Store in inventory;Botón
+safezone.streak_price;{n} días de racha;{n}-day streak;Precio de un objeto de racha
+safezone.tab.room;Habitación;Room;Pestaña
+safezone.tab.shop;Tienda;Shop;Pestaña
+safezone.telescope_ready;¡Has registrado todas las estrellas! Ya puedes usar el telescopio;You have recorded every star! You can now use the telescope;
+settings.account.change_password;Cambiar contraseña;Change password;
+settings.account.delete;Borrar cuenta;Delete account;Botón
+settings.account.delete_final;Sí, eliminar definitivamente;Yes, delete permanently;Botón
+settings.account.delete_message;Esta acción eliminará todos tus datos permanentemente;This will permanently delete all your data;
+settings.account.delete_message2;No podrás recuperar tu cuenta ni tus datos. Esta acción es irreversible;You will not be able to recover your account or your data. This can't be undone;
+settings.account.delete_title;¿Eliminar cuenta?;Delete account?;
+settings.account.delete_title2;¿Estás completamente seguro?;Are you completely sure?;
+settings.account.title;Cuenta;Account;
+settings.appearance.haptics;Vibración;Vibration;
+settings.appearance.title;Apariencia;Appearance;
+settings.audio.music;Música;Music;
+settings.audio.sfx;Efectos;Effects;Efectos de sonido
+settings.audio.title;Audio;Audio;
+settings.colorblind.deuteranopia;Deuteranopia;Deuteranopia;
+settings.colorblind.none;Ninguno;None;
+settings.colorblind.protanopia;Protanopia;Protanopia;
+settings.colorblind.title;Daltonismo;Colour filter;
+settings.colorblind.tritanopia;Tritanopia;Tritanopia;
+settings.data.delete;Borrar datos;Delete data;Botón
+settings.data.delete_error;No se han podido borrar los datos. Comprueba tu conexión e inténtalo de nuevo.;Your data could not be deleted. Check your connection and try again.;
+settings.data.delete_message;Se borrarán todos tus datos y empezarás de cero. Solo se conservarán tu correo y tu contraseña.;All your data will be deleted and you will start from scratch. Only your email and password will be kept.;
+settings.data.delete_title;¿Borrar datos?;Delete data?;
+settings.data.deleting;Borrando datos...;Deleting data...;
+settings.data.export;Exportar datos;Export data;Botón
+settings.data.export_error;Error al exportar los datos.;The data could not be exported.;
+settings.data.exported;Datos exportados correctamente.;Data exported.;
+settings.data.exporting;Exportando datos...;Exporting data...;
+settings.data.share_subject;Mis datos de Lutra;My Lutra data;
+settings.data.share_text;Copia de todos mis datos de Lutra.;A copy of all my Lutra data.;
+settings.data.title;Mis datos;My data;
+settings.error.save;No se pudo guardar el cambio.;The change could not be saved.;
+settings.language.title;Idioma;Language;
+settings.notifications.enable;Activar notificaciones;Enable notifications;
+settings.notifications.hour;Hora del recordatorio;Reminder time;
+settings.notifications.streak;Aviso de racha en peligro;Streak at risk alert;
+settings.notifications.title;Notificaciones;Notifications;
+settings.password.changed;Contraseña actualizada correctamente.;Password updated.;
+settings.password.changing;Cambiando contraseña...;Changing password...;
+settings.password.length_error;La contraseña debe tener al menos 8 caracteres.;The password must be at least 8 characters long.;
+settings.password.mismatch;Las contraseñas nuevas no coinciden.;The new passwords don't match.;
+settings.privacy.analysis_off;Análisis de escritura desactivado: no aparecerá en tus informes.;Writing analysis turned off: it will not appear in your reports.;
+settings.privacy.analysis_on;Análisis de escritura activado.;Writing analysis turned on.;
+settings.privacy.diary_analysis;Análisis de escritura para el informe;Writing analysis for the report;
+settings.privacy.help;Recursos de ayuda;Help resources;Botón
+settings.privacy.title;Ayuda y privacidad;Help and privacy;
+settings.profile.date_error;La fecha de nacimiento no es válida.;The date of birth is not valid.;
+settings.profile.date_format_error;Fecha de nacimiento no válida (usa dd/MM/yyyy).;Invalid date of birth (use dd/MM/yyyy).;
+settings.profile.day_error;El día debe estar entre 1 y 31.;The day must be between 1 and 31.;
+settings.profile.month_error;El mes debe estar entre 1 y 12.;The month must be between 1 and 12.;
+settings.profile.save;Guardar perfil;Save profile;Botón
+settings.profile.saved;Perfil guardado correctamente.;Profile saved.;
+settings.profile.title;Perfil;Profile;
+settings.profile.year_error;El año debe estar entre {min} y {max}.;The year must be between {min} and {max}.;
+settings.title;AJUSTES;SETTINGS;
+size.large;Grande;Large;Tamaño de objeto
+size.medium;Mediano;Medium;Tamaño de objeto
+size.small;Pequeño;Small;Tamaño de objeto
+size.wall;Pared;Wall;Tamaño de objeto
+star.1.age;5200M años;5.2 billion years;
+star.1.description;Lumi es esa estrella que siempre está ahí cuando lo necesitas. No le interesa ser la más brillante, sino que se conforma con dar calor y luz a los planetas que la rodean.;"Lumi is that star who is always there when you need her. She has no interest in being the brightest; she is happy just to give warmth and light to the planets around her.";
+star.1.name;Lumi;Lumi;Nombre propio: igual en todos los idiomas
+star.1.phrase;Mi luz es más brillante cuando veo brillar a los demás.;My light shines brighter when I see others shine.;
+star.1.weight;0,9 masas solares;0.9 solar masses;
+star.10.age;1000M años;1 billion years;
+star.10.description;Chispa estuvo a punto de no ser estrella. Cuando lo consiguió, se asustó de lo pequeña que era al lado de las demás, pero ella brilla con todas sus fuerzas cada día.;Chispa came close to not being a star at all. When she finally made it, she was startled by how small she was next to the others, but she shines with all her might every day.;
+star.10.name;Chispa;Chispa;Nombre propio: igual en todos los idiomas
+star.10.phrase;Los pequeños logros también son logros.;Small achievements are achievements too.;
+star.10.weight;0,08 masas solares;0.08 solar masses;
+star.11.age;3900M años;3.9 billion years;
+star.11.description;Vela parpadea. Tiene manchas oscuras que a veces le apagan parte de la luz, y durante años creyó que se estaba rompiendo. Está aprendiendo a aceptar que parpadear forma parte de ser una estrella.;Vela flickers. She has dark spots that sometimes dim part of her light, and for years she believed she was breaking. She is learning to accept that flickering is part of being a star.;
+star.11.name;Vela;Vela;Nombre propio: igual en todos los idiomas
+star.11.phrase;Supongo que tener altibajos no significa que esté perdiendo mi luz...;I suppose having ups and downs doesn't mean I am losing my light...;
+star.11.weight;1,05 masas solares;1.05 solar masses;
+star.12.age;2000M años;2 billion years;
+star.12.description;Sereno nunca supo que era especial. Durante siglos los marineros lo buscaban en el cielo para volver a casa, y él simplemente estaba ahí cada noche. Un día escuchó la canción de un navegante que le daba las gracias, y desde entonces brilla con un poco más de orgullo.;Sereno never knew he was special. For centuries, sailors looked for him in the sky to find their way home, and he was simply there every night. One day he heard the song of a sailor thanking him, and ever since he has shone with a little more pride.;
+star.12.name;Sereno;Sereno;Nombre propio: igual en todos los idiomas
+star.12.phrase;Tu presencia tiene valor por sí misma.;Your presence has value in itself.;
+star.12.weight;1,3 masas solares;1.3 solar masses;
+star.13.age;4000M años;4 billion years;
+star.13.description;Ámbar recuerda cuando era pequeña y amarilla, y a veces echa de menos esa época. Le cuesta aceptar que las estrellas cambian, pero siguen siendo estrellas.;Ámbar remembers when she was small and yellow, and sometimes she misses that time. She finds it hard to accept that stars change, yet they are still stars.;
+star.13.name;Ámbar;Ámbar;Nombre propio: igual en todos los idiomas
+star.13.phrase;Echo de menos quién era antes, más brillante, más joven...;I miss who I used to be: brighter, younger...;
+star.13.weight;1,4 masas solares;1.4 solar masses;
+star.14.age;600M años;600 million years;
+star.14.description;Céfiro siempre estaba cargada: guardaba gas, polvo y todo lo que pasaba cerca. Hasta que aprendió a soltar. Ahora su viento estelar lleva al espacio lo que ya no necesita.;Céfiro was always weighed down: she held on to gas, dust and everything that passed nearby. Until she learned to let go. Now her stellar wind carries what she no longer needs out into space.;
+star.14.name;Céfiro;Céfiro;Nombre propio: igual en todos los idiomas
+star.14.phrase;No tienes que cargar con todo. Deja ir lo que te pesa.;You don't have to carry everything. Let go of what weighs you down.;
+star.14.weight;2 masas solares;2 solar masses;
+star.15.age;3000M años;3 billion years;
+star.15.description;Nana canta para el universo. A veces tiene miedo de hacer lo que quiere, pero luego piensa que, si no lo hace, nadie lo va a hacer por ella.;Nana sings to the universe. Sometimes she is afraid to do what she wants, but then she thinks that, if she doesn't do it, nobody will do it for her.;
+star.15.name;Nana;Nana;Nombre propio: igual en todos los idiomas
+star.15.phrase;Tu forma de sentir y de ser tiene su propia melodía.;Your way of feeling and being has its own melody.;
+star.15.weight;1,2 masas solares;1.2 solar masses;
+star.16.age;1000M años;1 billion years;
+star.16.description;Faro respira. Se hincha despacio, brilla más, y luego se encoge con suavidad, una y otra vez. Cuando una estrella cercana está nerviosa, Faro respira a su lado hasta que la otra se contagia de su ritmo y se calma.;Faro breathes. She slowly swells, shines brighter, and then gently shrinks back, over and over again. When a nearby star is nervous, Faro breathes beside her until the other star picks up her rhythm and calms down.;
+star.16.name;Faro;Faro;Nombre propio: igual en todos los idiomas
+star.16.phrase;Cuando todo se acelera, vuelve a tu respiración.;When everything speeds up, come back to your breath.;
+star.16.weight;1,8 masas solares;1.8 solar masses;
+star.17.age;400M años;400 million years;
+star.17.description;Lirio gira de una forma tan peculiar que ha hecho que su forma se haya achatado. Y así, girando a su manera, las demás estrellas dicen que es de las estrellas más bonitas del cielo.;Lirio spins in such a peculiar way that her shape has flattened. And so, spinning in her own way, the other stars say she is one of the most beautiful in the sky.;
+star.17.name;Lirio;Lirio;Nombre propio: igual en todos los idiomas
+star.17.phrase;Lo que te hace diferente también te hace bonita, tal y como eres.;What makes you different also makes you beautiful, just as you are.;
+star.17.weight;2,1 masas solares;2.1 solar masses;
+star.18.age;2500M años;2.5 billion years;
+star.18.description;Gemela son dos estrellas que nacieron juntas, en la misma nube. Con el tiempo se alejaron tanto que tardan siglos en verse de cerca. Aun así, nunca han dejado de girar la una alrededor de la otra. Cada vez que se cruzan brillan un poquito más.;Gemela is two stars that were born together, in the same cloud. Over time they drifted so far apart that it takes them centuries to see each other up close. Even so, they have never stopped circling each other. Every time they cross paths they shine a little brighter.;
+star.18.name;Gemela;Gemela;Nombre propio: igual en todos los idiomas
+star.18.phrase;Las personas que quieres siguen contigo aunque estén lejos.;The people you love are still with you even when they are far away.;
+star.18.weight;1,1+0,9 masas solares;1.1+0.9 solar masses;
+star.19.age;800M años;800 million years;
+star.19.description;A Errante la expulsaron de su cúmulo cuando era joven, y desde entonces viaja sola por la galaxia. Con los años ha visto nebulosas, cúmulos y rincones que le han hecho sentir que su propio camino es su casa.;Errante was cast out of her cluster when she was young, and since then she has travelled the galaxy alone. Over the years she has seen nebulae, clusters and corners that have made her feel that her own path is her home.;
+star.19.name;Errante;Errante;Nombre propio: igual en todos los idiomas
+star.19.phrase;Los cambios que no elegimos dan miedo. También pueden llevarte a lugares y personas que todavía no imaginas.;Changes we don't choose are scary. They can also lead you to places and people you can't yet imagine.;
+star.19.weight;1,6 masas solares;1.6 solar masses;
+star.2.age;8000M años;8 billion years;
+star.2.description;Tilo se toma las cosas con calma. Mientras otras estrellas se consumen a toda prisa, él disfruta de cada millón de años como si fuera una tarde de domingo.;Tilo takes things slowly. While other stars burn themselves out in a hurry, he enjoys every million years as if it were a Sunday afternoon.;
+star.2.name;Tilo;Tilo;Nombre propio: igual en todos los idiomas
+star.2.phrase;Compararte con el ritmo de los demás solo te quita energía.;Comparing yourself to other people's pace only drains your energy.;
+star.2.weight;0,2 masas solares;0.2 solar masses;
+star.20.age;30M años;30 million years;
+star.20.description;A Rocío la rodea un disco de polvo y piedras que a primera vista parece un desorden. Ella lo cuida con paciencia, esperando que ese polvo se junte y algún día forme planetas.;Rocío is surrounded by a disc of dust and rocks that looks like a mess at first glance. She tends to it patiently, hoping that the dust will come together and one day form planets.;
+star.20.name;Rocío;Rocío;Nombre propio: igual en todos los idiomas
+star.20.phrase;Aunque ahora todo parezca un caos, se está construyendo algo. Lo valioso tarda en tomar forma.;Even if everything seems like chaos now, something is being built. Valuable things take time to take shape.;
+star.20.weight;1,5 masas solares;1.5 solar masses;
+star.21.age;10000M años;10 billion years;
+star.21.description;Aurora es la abuela del vecindario. Se ha hecho enorme, roja y lenta. Le encanta contar historias de estrellas que conoció y que ya no están.;Aurora is the grandmother of the neighbourhood. She has grown huge, red and slow. She loves telling stories about stars she once knew who are no longer here.;
+star.21.name;Aurora;Aurora;Nombre propio: igual en todos los idiomas
+star.21.phrase;Tus experiencias, también las difíciles, forman parte de tu luz.;Your experiences, even the difficult ones, are part of your light.;
+star.21.weight;1 masa solar;1 solar mass;
+star.22.age;9000M años;9 billion years;
+star.22.description;Perla fue una vez una estrella grande, pero pasó una época muy dura en la que perdió todas sus capas exteriores. Lo que quedó fue su núcleo.;Perla was once a big star, but she went through a very hard time in which she lost all her outer layers. What remained was her core.;
+star.22.name;Perla;Perla;Nombre propio: igual en todos los idiomas
+star.22.phrase;Aunque sientas que lo has perdido todo, hay una parte esencial de ti que permanece. Desde ahí siempre se puede volver a empezar.;Even if you feel you have lost everything, there is an essential part of you that remains. From there you can always start again.;
+star.22.weight;0,6 masas solares;0.6 solar masses;
+star.23.age;10M años;10 million years;
+star.23.description;Zafiro lo vive todo a lo grande. Brilla como decenas de miles de soles y, aunque algunas estrellas intenten desprestigiarla, su intensidad es lo que la hace tan increíble.;Zafiro lives everything to the full. She shines like tens of thousands of suns and, although some stars try to put her down, her intensity is what makes her so incredible.;
+star.23.name;Zafiro;Zafiro;Nombre propio: igual en todos los idiomas
+star.23.phrase;Sentir mucho es una forma profunda de vivir.;Feeling a lot is a profound way of living.;
+star.23.weight;15 masas solares;15 solar masses;
+star.24.age;80M años;80 million years;
+star.24.description;Eco pulsa con un ritmo perfecto, pero no lo hace a propósito. Eco es fiel a sí misma, lo que hace que otras estrellas vean su rumbo en base a la seguridad que transmite.;Eco pulses with a perfect rhythm, but not on purpose. Eco is true to herself, and the confidence she gives off helps other stars find their course.;
+star.24.name;Eco;Eco;Nombre propio: igual en todos los idiomas
+star.24.phrase;Cuando eres fiel a ti, das a otros un punto de referencia.;When you are true to yourself, you give others a point of reference.;
+star.24.weight;6 masas solares;6 solar masses;
+star.25.age;100000 años;100,000 years;
+star.25.description;Crisálida aún no ha salido de su nebulosa. Desde fuera parece que no pasa nada, pero dentro está ocurriendo todo: se calienta, se ordena y se prepara. Le gusta el silencio de su capullo, aunque le da miedo salir.;Crisálida has not left her nebula yet. From the outside it looks as if nothing is happening, but inside everything is: she is warming up, settling and getting ready. She likes the silence of her cocoon, although she is afraid to come out.;
+star.25.name;Crisálida;Crisálida;Nombre propio: igual en todos los idiomas
+star.25.phrase;Tengo miedo de salir. Todo es perfecto.;I am afraid to come out. Everything is perfect.;
+star.25.weight;3 masas solares;3 solar masses;
+star.26.age;5000M años;5 billion years;
+star.26.description;Fénix se ha apagado muchas veces, y cada pocas décadas vuelve a encenderse de golpe, miles de veces más brillante. Dice que cada vez que renace lo hace un poquito más sabia.;Fénix has gone dark many times, and every few decades she suddenly lights up again, thousands of times brighter. She says that each time she is reborn she is a little bit wiser.;
+star.26.name;Fénix;Fénix;Nombre propio: igual en todos los idiomas
+star.26.phrase;Caer no es el final. Cada vez que vuelves a levantarte demuestras una fuerza que quizá ni sabías que tenías.;Falling is not the end. Every time you get back up, you show a strength you may not even have known you had.;
+star.26.weight;1,3 masas solares;1.3 solar masses;
+star.27.age;1M años;1 million years;
+star.27.description;Latido es pequeña, pero gira cientos de veces por segundo y lanza haces de luz que cruzan la galaxia. Nadie diría que tanta fuerza cabe en algo tan pequeño.;Latido is small, but she spins hundreds of times per second and sends out beams of light that cross the galaxy. Nobody would guess that so much strength fits into something so small.;
+star.27.name;Latido;Latido;Nombre propio: igual en todos los idiomas
+star.27.phrase;Tu fuerza no se mide por cómo te ves por fuera. Dentro de ti hay más capacidad de la que imaginas.;Your strength is not measured by how you look on the outside. There is more ability inside you than you imagine.;
+star.27.weight;1,4 masas solares;1.4 solar masses;
+star.28.age;9M años;9 million years;
+star.28.description;Rubí es enorme. Hace poco pasó por una época en la que se oscureció tanto que todos pensaron que iba a desaparecer. Ella solo necesitaba tiempo.;Rubí is enormous. Not long ago she went through a time when she grew so dark that everyone thought she was going to disappear. She only needed time.;
+star.28.name;Rubí;Rubí;Nombre propio: igual en todos los idiomas
+star.28.phrase;Todos atravesamos épocas oscuras. Pasan, aunque desde dentro no lo parezca, y tu luz vuelve.;We all go through dark times. They pass, even if it doesn't seem so from the inside, and your light comes back.;
+star.28.weight;18 masas solares;18 solar masses;
+star.29.age;13000M años;13 billion years;
+star.29.description;Matusalén nació cuando el universo era un bebé. Ha visto formarse galaxias, nacer y morir miles de estrellas... Las estrellas jóvenes van a escucharla cuando sienten que no pueden más.;Matusalén was born when the universe was a baby. She has seen galaxies take shape and thousands of stars be born and die... Young stars go to listen to her when they feel they can't go on.;
+star.29.name;Matusalén;Matusalén;Nombre propio: igual en todos los idiomas
+star.29.phrase;Si miras atrás, puedes ver que has superado días que creías imposibles. Esa misma fuerza sigue en ti para lo que venga.;If you look back, you can see that you have got through days you thought impossible. That same strength is still in you for whatever comes.;
+star.29.weight;0,8 masas solares;0.8 solar masses;
+star.3.age;3000M años;3 billion years;
+star.3.description;Brasa tiene genio. A veces algo le remueve por dentro y suelta una llamarada que ilumina medio sistema. Luego se queda callada y un poco avergonzada. Lo que nadie sabe es que, después de cada estallido, Brasa siempre vuelve a su luz tranquila de siempre. Está aprendiendo a escucharse antes de explotar.;Brasa has a temper. Sometimes something stirs inside her and she lets out a flare that lights up half the system. Then she goes quiet, a little embarrassed. What nobody knows is that, after every outburst, Brasa always returns to her usual calm light. She is learning to listen to herself before she explodes.;
+star.3.name;Brasa;Brasa;Nombre propio: igual en todos los idiomas
+star.3.phrase;Lo importante de enfadarse es ver qué hay detrás del fuego sin castigarte.;What matters about getting angry is seeing what lies behind the fire, without punishing yourself.;
+star.3.weight;0,4 masas solares;0.4 solar masses;
+star.30.age;2M años;2 million years;
+star.30.description;Magna brilla como millones de soles a la vez. Su luz es tan poderosa que da forma a las nebulosas de su alrededor y ayuda a nacer a nuevas estrellas.;Magna shines like millions of suns at once. Her light is so powerful that it shapes the nebulae around her and helps new stars to be born.;
+star.30.name;Magna;Magna;Nombre propio: igual en todos los idiomas
+star.30.phrase;Lo que eres en lo más profundo no depende de lo que pase fuera. Reconoce tu luz y ayuda a otros.;What you are deep down doesn't depend on what happens outside. Recognise your light and help others.;
+star.30.weight;100 masas solares;100 solar masses;
+star.31.age;70M años;70 million years;
+star.31.description;Mientras todo el cielo gira, Polar se queda en su sitio, fiel, noche tras noche. Por eso es la estrella que te guía cuando te pierdes. Solo se deja ver por quienes vuelven día tras día, porque reconoce en ellos su misma constancia.;While the whole sky turns, Polar stays in place, faithful, night after night. That is why she is the star that guides you when you are lost. She only shows herself to those who come back day after day, because she recognises her own constancy in them.;
+star.31.name;Polar;Polar;Nombre propio: igual en todos los idiomas
+star.31.phrase;Cada día que te cuidas, tu luz se vuelve un poco más fácil de encontrar.;Every day you take care of yourself, your light becomes a little easier to find.;
+star.31.weight;5,4 masas solares;5.4 solar masses;
+star.4.age;2M años;2 million years;
+star.4.description;Mimo todavía lleva puesto el gas del que nació, como una manta que no quiere soltar. Su brillo tiembla, cambia y a veces se apaga un poco, porque aún está aprendiendo a ser estrella.;Mimo still wears the gas she was born from, like a blanket she doesn't want to let go of. Her glow trembles, changes and sometimes dims a little, because she is still learning to be a star.;
+star.4.name;Mimo;Mimo;Nombre propio: igual en todos los idiomas
+star.4.phrase;La luz de mi mami me protege de la oscuridad.;My mummy's light protects me from the dark.;
+star.4.weight;0,7 masas solares;0.7 solar masses;
+star.5.age;900M años;900 million years;
+star.5.description;Leo vive detrás de una cortina de polvo que la esconde del resto del universo. Algunos días se siente invisible y piensa que nadie sabe que existe, pero detrás del polvo sigue brillando igual.;Leo lives behind a curtain of dust that hides her from the rest of the universe. Some days she feels invisible and thinks nobody knows she exists, but behind the dust she keeps shining just the same.;
+star.5.name;Leo;Leo;Nombre propio: igual en todos los idiomas
+star.5.phrase;Tu valor no depende de que los demás lo noten.;Your worth doesn't depend on others noticing it.;
+star.5.weight;1,1 masas solares;1.1 solar masses;
+star.6.age;6000M años;6 billion years;
+star.6.description;Pipa nunca ha bailado sola. Desde que nació gira alrededor de su compañera, una estrellita más pequeña con la que se equilibra. Al principio creía que necesitar ayuda era ser débil. Con el tiempo descubrió que las dos brillan mejor juntas.;Pipa has never danced alone. Since she was born she has circled her companion, a smaller star who keeps her in balance. At first she thought that needing help meant being weak. In time she discovered that the two of them shine better together.;
+star.6.name;Pipa;Pipa;Nombre propio: igual en todos los idiomas
+star.6.phrase;Compartir el peso lo hace más ligero.;Sharing the weight makes it lighter.;
+star.6.weight;0,8 masas solares;0.8 solar masses;
+star.7.age;4600M años;4.6 billion years;
+star.7.description;Candela es insegura y cree que no destaca lo suficiente, a pesar de que hace que en los planetas a su alrededor haya vida.;Candela is insecure and believes she doesn't stand out enough, even though she makes life possible on the planets around her.;
+star.7.name;Candela;Candela;Nombre propio: igual en todos los idiomas
+star.7.phrase;No encuentro mi lugar en el universo aunque los planetas agradezcan mi luz.;I can't find my place in the universe, even though the planets are grateful for my light.;
+star.7.weight;1 masa solar;1 solar mass;
+star.8.age;11000M años;11 billion years;
+star.8.description;Noa vive en el borde de la galaxia, donde casi no hay nadie. Se siente sola, aunque sabe que su luz viaja a miles de años ayudando a los planetas más próximos.;Noa lives at the edge of the galaxy, where there is hardly anyone. She feels lonely, although she knows that her light travels for thousands of years, helping the nearest planets.;
+star.8.name;Noa;Noa;Nombre propio: igual en todos los idiomas
+star.8.phrase;Me gustaría sentir el calor de otra estrella.;I would like to feel the warmth of another star.;
+star.8.weight;0,6 masas solares;0.6 solar masses;
+star.9.age;7500M años;7.5 billion years;
+star.9.description;Rumor es la estrella refugio. Sus planetas la adoran porque con ella todo es estable y seguro. Muchos creen que alrededor de estrellas como Rumor podría haber vida, y a ella eso la hace sonreír.;Rumor is the shelter star. Her planets adore her because with her everything is stable and safe. Many believe there could be life around stars like Rumor, and that makes her smile.;
+star.9.name;Rumor;Rumor;Nombre propio: igual en todos los idiomas
+star.9.phrase;Ofrecer calma y seguridad a quien lo necesita también es un don.;Offering calm and safety to those who need it is a gift too.;
+star.9.weight;0,75 masas solares;0.75 solar masses;
+starfisher.card.age;EDAD;AGE;
+starfisher.card.caught.one;<color=#5A6066>Pescada </color><color=#{accent}><b>{n}</b> vez</color>;<color=#5A6066>Caught </color><color=#{accent}><b>{n}</b> time</color>;
+starfisher.card.caught.other;<color=#5A6066>Pescada </color><color=#{accent}><b>{n}</b> veces</color>;<color=#5A6066>Caught </color><color=#{accent}><b>{n}</b> times</color>;
+starfisher.card.streak;ESTRELLA DE RACHA;STREAK STAR;
+starfisher.card.weight;PESO;WEIGHT;
+starfisher.casts;Lanzamiento {n} de {total};Cast {n} of {total};
+starfisher.collection_done;¡Has registrado todas las estrellas! Mira por el telescopio de tu Zona Segura;You have recorded every star! Look through the telescope in your Safe Zone;
+starfisher.end;¡Buena pesca! {caught} de {total} estrellas;Good fishing! {caught} of {total} stars;
+starfisher.end_perfect;¡Pesca perfecta! Has pescado todas las estrellas;Perfect fishing! You caught every star;
+starfisher.exit.message;¿Salir? Perderás el progreso de la partida (las estrellas pescadas se quedan en tu colección);Leave and lose your progress in this game? (The stars you caught stay in your collection);
+starfisher.hint.bite;¡Ha picado! Toca la pantalla;A bite! Tap the screen;
+starfisher.hint.cast;Mantén pulsado y suelta para lanzar;Hold and release to cast;
+starfisher.hint.move;Mueve el dedo para llevar el anzuelo a las zonas brillantes;Move your finger to guide the hook to the bright areas;
+starfisher.hint.reel;¡Toca rápido para tirar de ella!;Tap quickly to reel it in!;
+starfisher.hint.release;Suelta para lanzar;Release to cast;
+starfisher.lost_bite;La estrella se ha ido... No pasa nada, habrá más.;The star is gone... It's okay, there will be more.;
+starfisher.lost_reel;Se ha escapado... No pasa nada, habrá más.;It got away... It's okay, there will be more.;
+starfisher.perfect_cast;¡Lanzamiento perfecto!;Perfect cast!;
+starfisher.release;Soltar;Release;Botón: devolver la estrella al cielo
+starfisher.release_hint;Arrastra hacia arriba para soltarla;Drag up to release it;
+stars.age;Edad: {value};Age: {value};
+stars.book.title;Colección de estrellas;Star collection;
+stars.caught.one;Pescada {n} vez;Caught {n} time;
+stars.caught.other;Pescada {n} veces;Caught {n} times;
+stars.counter;{found}/{total} descubiertas;{found}/{total} discovered;
+stars.new;¡Nueva estrella! \nAñadida a tu colección;New star! \nAdded to your collection;
+stars.sky.constellation;Constelación Lutra;Lutra constellation;
+stars.sky.empty;Todavía no has pescado ninguna estrella;You have not caught any stars yet;
+stars.sky.subtitle;Todas las estrellas que has pescado, juntas en el cielo;Every star you have caught, together in the sky;
+stars.sky.title;Tus estrellas;Your stars;
+stars.streak.hint;{n} días seguidos;{n} days in a row;
+stars.streak.title;Estrella de racha;Streak star;
+stars.streak_unlock;Se desbloquea al llegar a {n} días de racha;Unlocked at a {n}-day streak;
+stars.undiscovered;Sin descubrir;Undiscovered;
+stars.weight;Peso: {value};Weight: {value};
+stats.adherence.empty;Aún no hay días que contar en este periodo.;There are no days to count in this period yet.;
+stats.adherence.one;Has hecho tu check-in {done} de {n} día ({pct:0} %).;You did your check-in on {done} of {n} day ({pct:0}%).;
+stats.adherence.other;Has hecho tu check-in {done} de {n} días ({pct:0} %).;You did your check-in on {done} of {n} days ({pct:0}%).;
+stats.axis_today;Hoy;Today;
+stats.breathing.change;<b>{game}:</b> tu ritmo pasó de {first:0.0} a {rate:0.0} respiraciones por minuto (lo ideal para relajarse, unas 6).;<b>{game}:</b> your pace went from {first:0.0} to {rate:0.0} breaths per minute (about 6 is ideal for relaxing).;
+stats.breathing.single;<b>{game}:</b> respiraste a {rate:0.0} respiraciones por minuto (lo ideal para relajarse, unas 6).;<b>{game}:</b> you breathed at {rate:0.0} breaths per minute (about 6 is ideal for relaxing).;
+stats.calendar.title;Tu calendario;Your calendar;
+stats.diary.empty;Aún no has escrito en tu diario en este periodo.;You have not written in your diary in this period yet.;
+stats.diary.entries.one;{n} entrada;{n} entry;
+stats.diary.entries.other;{n} entradas;{n} entries;
+stats.diary.line;{entries} en tu diario · {words}.;{entries} in your diary · {words}.;
+stats.diary.words.one;{n} palabra;{n} word;
+stats.diary.words.other;{n:N0} palabras;{n:N0} words;
+stats.emotions.count.one;Has registrado {n} emoción.;You have logged {n} emotion.;
+stats.emotions.count.other;Has registrado {n} emociones distintas.;You have logged {n} different emotions.;
+stats.emotions.empty;Cuando registres cómo te sientes, aquí verás tus emociones.;When you log how you feel, you will see your emotions here.;
+stats.emotions.frequent;"Has registrado {n} emociones distintas; la más frecuente, {emotion:lower}.";"You have logged {n} different emotions; the most frequent one, {emotion:lower}.";
+stats.emotions.title;Tus emociones;Your emotions;
+stats.habits.title;Tus hábitos;Your habits;
+stats.help.empty;Juega a los minijuegos para descubrir cuáles te ayudan más.;Play the minigames to discover which ones help you most.;
+stats.help.line;<b>{game}:</b> tu ánimo mejora {points:0.0} puntos de media ({n} partidas).;<b>{game}:</b> your mood improves by {points:0.0} points on average ({n} games).;n es 3 o más
+stats.help.need_mood;Elige cómo te sientes al terminar cada partida para ver qué te ayuda (hacen falta al menos {n} partidas de un mismo juego).;Choose how you feel after each game to see what helps you (you need at least {n} games of the same minigame).;
+stats.help.title;Qué te ayuda;What helps you;
+stats.legend.no_record;Sin registro;No check-in;
+stats.mood.caption;Cada punto es un día, del color de la emoción que registraste. La línea gruesa es tu media de 7 días. Los huecos son días sin registro.;Each dot is a day, in the colour of the emotion you logged. The thick line is your 7-day average. Gaps are days without a check-in.;
+stats.mood.empty;Aún no hay check-ins del día en este periodo.;There are no daily check-ins in this period yet.;
+stats.mood.title;Tu ánimo;Your mood;
+stats.motives.empty;Añade motivos a tus check-ins para descubrir qué influye en cómo te sientes.;Add reasons to your check-ins to discover what influences how you feel.;
+stats.motives.higher;<b>{motive}:</b> cuando aparece, tu ánimo suele ser más alto ({with:0.0} frente a {without:0.0}).;<b>{motive}:</b> when it comes up, your mood is usually higher ({with:0.0} versus {without:0.0}).;
+stats.motives.lower;<b>{motive}:</b> cuando aparece, tu ánimo suele ser más bajo ({with:0.0} frente a {without:0.0}).;<b>{motive}:</b> when it comes up, your mood is usually lower ({with:0.0} versus {without:0.0}).;
+stats.motives.no_difference;Por ahora ningún motivo marca una diferencia clara en tu ánimo.;For now, no reason makes a clear difference to your mood.;
+stats.motives.title;Qué influye en ti;What influences you;
+stats.period.all;Todo;All;Todo el tiempo
+stats.period.month;Mes;Month;
+stats.period.week;Semana;Week;
+stats.stability.daily;De un día a otro, tu ánimo cambia de media unos {points:0.0} puntos.;From one day to the next, your mood changes by about {points:0.0} points on average.;
+stats.stability.month.less;Tu ánimo ha tenido más altibajos que los 30 días anteriores.;Your mood has had more ups and downs than the previous 30 days.;
+stats.stability.month.more;Tu ánimo ha estado más estable que los 30 días anteriores.;Your mood has been steadier than the previous 30 days.;
+stats.stability.month.same;Tu ánimo se ha mantenido tan estable como los 30 días anteriores.;Your mood has been as steady as the previous 30 days.;
+stats.stability.title;Estabilidad emocional;Emotional stability;
+stats.stability.week.less;Tu ánimo ha tenido más altibajos que la semana anterior.;Your mood has had more ups and downs than the week before.;
+stats.stability.week.more;Tu ánimo ha estado más estable que la semana anterior.;Your mood has been steadier than the week before.;
+stats.stability.week.same;Tu ánimo se ha mantenido tan estable como la semana anterior.;Your mood has been as steady as the week before.;
+stats.streak.best;Mejor racha;Best streak;
+stats.streak.current;Racha actual;Current streak;
+stats.summary.alltime.none;Tu ánimo medio desde que empezaste ha sido {mean:0.0} de 5.;Your average mood since you started was {mean:0.0} out of 5.;
+stats.summary.missing.one;Te falta {n} check-in del día para ver tu resumen.;You need {n} more daily check-in to see your summary.;
+stats.summary.missing.other;Te faltan {n} check-ins del día para ver tu resumen.;You need {n} more daily check-ins to see your summary.;
+stats.summary.month.better;Tu ánimo medio estos 30 días ha sido {mean:0.0} de 5, mejor que los 30 días anteriores.;Your average mood over these 30 days was {mean:0.0} out of 5, better than the previous 30 days.;
+stats.summary.month.lower;Tu ánimo medio estos 30 días ha sido {mean:0.0} de 5, algo más bajo que los 30 días anteriores.;Your average mood over these 30 days was {mean:0.0} out of 5, a little lower than the previous 30 days.;
+stats.summary.month.none;Tu ánimo medio estos 30 días ha sido {mean:0.0} de 5.;Your average mood over these 30 days was {mean:0.0} out of 5.;
+stats.summary.month.similar;Tu ánimo medio estos 30 días ha sido {mean:0.0} de 5, parecido a los 30 días anteriores.;Your average mood over these 30 days was {mean:0.0} out of 5, similar to the previous 30 days.;
+stats.summary.week.better;Tu ánimo medio esta semana ha sido {mean:0.0} de 5, mejor que la semana anterior.;Your average mood this week was {mean:0.0} out of 5, better than the week before.;
+stats.summary.week.lower;Tu ánimo medio esta semana ha sido {mean:0.0} de 5, algo más bajo que la semana anterior.;Your average mood this week was {mean:0.0} out of 5, a little lower than the week before.;
+stats.summary.week.none;Tu ánimo medio esta semana ha sido {mean:0.0} de 5.;Your average mood this week was {mean:0.0} out of 5.;
+stats.summary.week.similar;Tu ánimo medio esta semana ha sido {mean:0.0} de 5, parecido a la semana anterior.;Your average mood this week was {mean:0.0} out of 5, similar to the week before.;
+stats.title;Estadísticas;Statistics;
+stats.weekday.fri;V;F;Inicial del viernes
+stats.weekday.mon;L;M;Inicial del lunes
+stats.weekday.sat;S;S;Inicial del sábado
+stats.weekday.sun;D;S;Inicial del domingo
+stats.weekday.thu;J;T;Inicial del jueves
+stats.weekday.tue;M;T;Inicial del martes
+stats.weekday.wed;X;W;Inicial del miércoles
+stats.who5.empty;Completa el cuestionario de bienestar cuando aparezca en tus notificaciones.;Complete the well-being questionnaire when it appears in your notifications.;
+stats.who5.score;Tu último índice de bienestar: {score} / 100.;Your latest well-being index: {score} / 100.;
+stats.who5.score_change;"Tu último índice de bienestar: {score} / 100 ({change:+0;-0} respecto al anterior).";"Your latest well-being index: {score} / 100 ({change:+0;-0} compared with the previous one).";
+stats.who5.title;Tu bienestar (WHO-5);Your well-being (WHO-5);
+support.alert.close;Ahora no;Not now;Botón
+support.alert.message;Parece que estos días están siendo difíciles. No tienes que pasarlo solo/a.\n\nSi necesitas hablar con alguien ahora, en España el 024 te atiende gratis, de forma confidencial y a cualquier hora. En otro país, llama a su línea de ayuda o a emergencias.\n\nTambién puedes compartir cómo te sientes con tu profesional.;It looks like these days have been difficult. You don't have to go through it alone.\n\nIf you need to talk to someone now, in Spain you can call 024: free, confidential and available at any time. In another country, call its helpline or the emergency services.\n\nYou can also share how you feel with your health professional.;
+support.alert.title;Estamos contigo;We are with you;
+support.call_024;Llamar al 024;Call 024;Botón. Teléfono de España
+support.call_112;Llamar al 112;Call 112;Botón
+support.notification.body;Si lo necesitas, en España el 024 te atiende gratis y a cualquier hora. En emergencias, llama al 112.;If you need it, in Spain you can call 024 for free at any time. In an emergency, call 112.;
+support.notification.title;Recursos de apoyo;Support resources;
+support.resources.message;024 · Línea de atención a la conducta suicida en España: gratuita, confidencial, 24 horas.\n\n112 · Emergencias.\n\nEn otro país, busca su línea de ayuda o llama a emergencias.\n\nLutra no es un servicio de emergencias ni una herramienta de diagnóstico. Si lo necesitas, habla con tu profesional.;024 · Suicide prevention helpline in Spain: free, confidential, 24 hours.\n\n112 · Emergencies.\n\nIn another country, find its helpline or call the emergency services.\n\nLutra is not an emergency service or a diagnostic tool. If you need to, talk to your health professional.;
+support.resources.title;Recursos de ayuda;Help resources;
+tag.calma;Calma;Calm;Etiqueta de minijuego
+tag.contemplacion;Contemplación;Contemplation;Etiqueta de minijuego
+tag.descarga;Descarga;Release;Etiqueta de minijuego
+tag.energia;Energía;Energy;Etiqueta de minijuego
+tag.flujo;Flujo;Flow;Etiqueta de minijuego
+tag.foco;Foco;Focus;Etiqueta de minijuego
+tag.logica;Lógica;Logic;Etiqueta de minijuego
+tag.orden;Orden;Order;Etiqueta de minijuego
+tag.relax;Relax;Relax;Etiqueta de minijuego
+tag.respiracion;Respiración;Breathing;Etiqueta de minijuego
+tag.ritmo;Ritmo;Rhythm;Etiqueta de minijuego
+tag.tierra;Tierra;Grounding;Etiqueta de minijuego
+units.coins.one;{n} moneda;{n} coin;Monedas de la Zona Segura
+units.coins.other;{n} monedas;{n} coins;Monedas de la Zona Segura
+units.coins_plus.one;+{n} moneda;+{n} coin;Recompensa
+units.coins_plus.other;+{n} monedas;+{n} coins;Recompensa
+units.days.one;{n} día;{n} day;
+units.days.other;{n} días;{n} days;
+units.min;min;min;Minutos, junto a la cifra
+units.sec;seg;sec;Segundos, junto a la cifra
+units.years.one;{n} año;{n} year;
+units.years.other;{n} años;{n} years;
+weekly.emotion;La emoción que más registraste fue {emotion:lower}.;The emotion you logged most was {emotion:lower}.;
+weekly.helped;Lo que más te ayudó: {game}.;What helped you most: {game}.;
+weekly.mood.better;Semana del {from:short} al {to:short}: tu ánimo medio fue {mean:0.0} de 5, mejor que la semana anterior.;Week from {from:short} to {to:short}: your average mood was {mean:0.0} out of 5, better than the week before.;
+weekly.mood.lower;Semana del {from:short} al {to:short}: tu ánimo medio fue {mean:0.0} de 5, algo más bajo que la semana anterior.;Week from {from:short} to {to:short}: your average mood was {mean:0.0} out of 5, a little lower than the week before.;
+weekly.mood.none;Semana del {from:short} al {to:short}: tu ánimo medio fue {mean:0.0} de 5.;Week from {from:short} to {to:short}: your average mood was {mean:0.0} out of 5.;
+weekly.mood.similar;Semana del {from:short} al {to:short}: tu ánimo medio fue {mean:0.0} de 5, parecido a la semana anterior.;Week from {from:short} to {to:short}: your average mood was {mean:0.0} out of 5, similar to the week before.;
+weekly.most_played;Tu minijuego más jugado: {game}.;Your most played minigame: {game}.;
+weekly.title;Tu resumen semanal;Your weekly summary;
+who5.done;Listo;Done;Botón
+who5.error.save;No se pudo guardar el cuestionario, inténtalo de nuevo;The questionnaire could not be saved, please try again;
+who5.citation;WHO-5 © OMS, 2024 · CC BY-NC-SA 3.0 IGO;WHO-5 © WHO, 2024 · CC BY-NC-SA 3.0 IGO;Cita obligatoria por la licencia, en la introducción del cuestionario
+who5.instructions;Piensa en cómo te has sentido durante las últimas dos semanas. Para cada frase, elige la opción que mejor lo describa.;Please indicate for each of the five statements which is closest to how you have been feeling over the last two weeks.;Texto oficial de la OMS: no reescribir
+who5.item.1;Me he sentido alegre y de buen humor.;I have felt cheerful and in good spirits.;Texto oficial de la OMS: no reescribir
+who5.item.2;Me he sentido tranquilo/a y relajado/a.;I have felt calm and relaxed.;Texto oficial de la OMS: no reescribir
+who5.item.3;Me he sentido activo/a y enérgico/a.;I have felt active and vigorous.;Texto oficial de la OMS: no reescribir
+who5.item.4;Me he despertado fresco/a y descansado/a.;I woke up feeling fresh and rested.;Texto oficial de la OMS: no reescribir
+who5.item.5;Mi vida cotidiana ha estado llena de cosas que me interesan.;My daily life has been filled with things that interest me.;Texto oficial de la OMS: no reescribir
+who5.item_prefix;Durante las últimas dos semanas...;Over the last two weeks...;Texto oficial de la OMS: no reescribir
+who5.next_date;Volverá a estar disponible el {date:d 'de' MMMM}.;It will be available again on {date:d MMMM}.;
+who5.notification.body;Ya puedes responder tu cuestionario de bienestar: 5 preguntas, alrededor de 1 minuto.;You can now answer your well-being questionnaire: 5 questions, about 1 minute.;
+who5.notification.title;Cuestionario de bienestar;Well-being questionnaire;
+who5.option.0;Nunca;At no time;Texto oficial de la OMS: no reescribir
+who5.option.1;De vez en cuando;Some of the time;Texto oficial de la OMS: no reescribir
+who5.option.2;Menos de la mitad del tiempo;Less than half of the time;Texto oficial de la OMS: no reescribir
+who5.option.3;Más de la mitad del tiempo;More than half of the time;Texto oficial de la OMS: no reescribir
+who5.option.4;La mayor parte del tiempo;Most of the time;Texto oficial de la OMS: no reescribir
+who5.option.5;Todo el tiempo;All of the time;Texto oficial de la OMS: no reescribir
+who5.progress;Pregunta {n} de {total};Question {n} of {total};
+who5.score;Tu índice de bienestar: {score} / 100;Your well-being index: {score} / 100;
+who5.send;Enviar;Submit;Botón
+who5.start;Empezar;Start;Botón
+who5.title;CUESTIONARIO WHO-5;WHO-5 QUESTIONNAIRE;

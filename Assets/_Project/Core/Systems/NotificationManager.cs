@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 using Lutra.Core.Architecture;
+using Lutra.Core.Events;
+using Lutra.Core.Localization;
 
 // Notificaciones reales requieren el paquete "Mobile Notifications"
 // (com.unity.mobile.notifications) instalado vía Package Manager.
@@ -38,6 +40,9 @@ namespace Lutra.Core.Systems
             _initializeChannel();
         }
 
+        private void OnEnable()  => EventBus.OnLanguageChanged += _onLanguageChanged;
+        private void OnDisable() => EventBus.OnLanguageChanged -= _onLanguageChanged;
+
         private void Start()
         {
             LoadSavedPreferences();
@@ -56,8 +61,8 @@ namespace Lutra.Core.Systems
             var  fireTime = _getNextOccurrence(hour, minute);
             _scheduleNotification(
                 DAILY_REMINDER_ID,
-                "¿Cómo estás hoy?",
-                "Lutra te espera para tu check-in diario 🦉",
+                Loc.T("push.daily.title"),
+                Loc.T("push.daily.body"),
                 fireTime);
 
             PlayerPrefs.SetInt("notif_hour",   hour);
@@ -87,8 +92,8 @@ namespace Lutra.Core.Systems
             var fireTime = _getNextOccurrence(21, 0);
             _scheduleNotification(
                 STREAK_WARNING_ID,
-                $"¡Tu racha de {currentStreak} días está en peligro!",
-                "Entra a Lutra antes de medianoche para mantenerla 🔥",
+                Loc.T("push.streak.title", ("n", currentStreak)),
+                Loc.T("push.streak.body"),
                 fireTime);
 
             Debug.Log($"[NotificationManager] Aviso de racha ({currentStreak}d) → {fireTime:HH:mm}");
@@ -116,11 +121,19 @@ namespace Lutra.Core.Systems
 
             _scheduleNotification(
                 WHO5_REMINDER_ID,
-                "Tu cuestionario de bienestar está disponible",
-                "5 preguntas, alrededor de 1 minuto. Lo encontrarás en tus notificaciones.",
+                Loc.T("push.who5.title"),
+                Loc.T("push.who5.body"),
                 fireTime);
 
             Debug.Log($"[NotificationManager] Aviso de WHO-5 → {fireTime:HH:mm dd/MM/yyyy}");
+        }
+
+        /// <summary>Cancela todos los avisos programados (al borrar los datos del usuario).</summary>
+        public void CancelAll()
+        {
+            CancelDailyReminder();
+            CancelStreakWarning();
+            _cancelNotification(WHO5_REMINDER_ID);
         }
 
         /// <summary>
@@ -198,6 +211,9 @@ namespace Lutra.Core.Systems
 #endif
         }
 
+        // Registrar otra vez el mismo canal solo cambia su nombre y su descripción
+        private void _onLanguageChanged(string language) => _initializeChannel();
+
         /// <summary>
         /// Crea el canal de notificaciones de Android (solo en dispositivo).
         /// Debe llamarse antes de enviar la primera notificación.
@@ -208,8 +224,8 @@ namespace Lutra.Core.Systems
             var channel = new AndroidNotificationChannel
             {
                 Id          = "owlet_channel",
-                Name        = "Recordatorios Lutra",
-                Description = "Notificaciones de check-in y racha",
+                Name        = Loc.T("push.channel.name"),
+                Description = Loc.T("push.channel.description"),
                 Importance  = Importance.Default
             };
             AndroidNotificationCenter.RegisterNotificationChannel(channel);

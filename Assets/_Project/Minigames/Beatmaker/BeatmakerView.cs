@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.ScriptableObjects;
+using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Minigames
 {
@@ -148,7 +150,7 @@ namespace Lutra.Minigames
         {
             _setButtonColor(_metronomeButton, enabled ? _padActiveColor : _padInactiveColor);
             if (_metronomeLabel != null)
-                _metronomeLabel.text = enabled ? "Metrónomo: ON" : "Metrónomo: OFF";
+                _metronomeLabel.text = Loc.T(enabled ? "beatmaker.metronome_on" : "beatmaker.metronome_off");
         }
 
         /// <summary>Puntuación 0-100; solo reescribe el texto si cambia.</summary>
@@ -156,7 +158,7 @@ namespace Lutra.Minigames
         {
             if (_scoreLabel == null || score == _lastScore) return;
             _lastScore = score;
-            _scoreLabel.text = $"Puntuación: {score}";
+            _scoreLabel.text = Loc.T("game.score", ("score", score));
         }
 
         /// <summary>
@@ -190,7 +192,7 @@ namespace Lutra.Minigames
 
         private void _buildTrackRows()
         {
-            _clearContainer(_tracksContainer);
+            UIContainer.Clear(_tracksContainer);
             _rows.Clear();
 
             if (_trackRowPrefab == null || _tracksContainer == null)
@@ -213,17 +215,6 @@ namespace Lutra.Minigames
             LayoutRebuilder.ForceRebuildLayoutImmediate(_tracksContainer);
             if (_tracksContainer.parent is RectTransform parentRt)
                 LayoutRebuilder.ForceRebuildLayoutImmediate(parentRt);
-        }
-
-        private void _clearContainer(Transform container)
-        {
-            if (container == null) return;
-            for (int i = container.childCount - 1; i >= 0; i--)
-            {
-                var child = container.GetChild(i);
-                child.gameObject.SetActive(false);  // síncrono; LayoutGroup ignora inactivos inmediatamente
-                Destroy(child.gameObject);
-            }
         }
 
         private static string _trackName(int track)

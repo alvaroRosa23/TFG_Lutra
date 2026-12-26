@@ -1,5 +1,6 @@
 using UnityEngine;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Core.Data.ScriptableObjects
 {
@@ -35,5 +36,16 @@ namespace Lutra.Core.Data.ScriptableObjects
         [TextArea(2, 4)]
         [Tooltip("Frase con la que el jugador puede identificarse")]
         public string phrase;
+
+        // ── Textos en el idioma actual ─────────────────────────────────
+        // Mandan los de la tabla (star.{starId}.*); los de arriba son la reserva si falta la fila.
+
+        public string Name        => _text("name",        displayName);
+        public string Weight      => _text("weight",      weight);
+        public string Age         => _text("age",         age);
+        public string Description => _text("description", description);
+        public string Phrase      => _text("phrase",      phrase);
+
+        private string _text(string field, string assetText) => Loc.Asset($"star.{starId}.{field}", assetText);
     }
 }

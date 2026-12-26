@@ -5,6 +5,7 @@ using UnityEngine;
 using Firebase;
 using Firebase.Auth;
 using Lutra.Core.Architecture;
+using Lutra.Core.Localization;
 
 namespace Lutra.Core.Systems
 {
@@ -92,7 +93,7 @@ namespace Lutra.Core.Systems
         {
             // Validaciones locales antes de llamar a Firebase
             if (string.IsNullOrWhiteSpace(email))
-                return (false, "El email no puede estar vacío");
+                return (false, Loc.T("auth.error.email_empty"));
 
             string passwordError = _validatePassword(password);
             if (passwordError != null)
@@ -158,7 +159,7 @@ namespace Lutra.Core.Systems
         // ── Recuperación de contraseña ─────────────────────────────────
 
         /// <summary>
-        /// Envía un email de recuperación de contraseña a la dirección indicada.
+        /// Envía un email de recuperación de contraseña a la dirección indicada, en el idioma de la app.
         /// </summary>
         /// <returns>
         /// Tupla (true, null) si el envío fue correcto,
@@ -168,6 +169,7 @@ namespace Lutra.Core.Systems
         {
             try
             {
+                _auth.LanguageCode = Loc.Language == Languages.English ? Languages.English : Languages.Spanish;
                 await _auth.SendPasswordResetEmailAsync(email);
                 Debug.Log($"[AuthManager] Email de recuperación enviado a {email}");
                 return (true, null);
@@ -190,7 +192,7 @@ namespace Lutra.Core.Systems
         /// </summary>
         public async Task RefreshCurrentUser()
         {
-            if (_currentUser == null) throw new Exception("No hay usuario activo");
+            if (_currentUser == null) throw new Exception(Loc.T("auth.error.no_user"));
             await _currentUser.ReloadAsync();
         }
 
@@ -219,7 +221,7 @@ namespace Lutra.Core.Systems
         public async Task ChangePassword(string oldPassword, string newPassword)
         {
             if (_currentUser == null)
-                throw new Exception("No hay usuario activo");
+                throw new Exception(Loc.T("auth.error.no_user"));
 
             string passwordError = _validatePassword(newPassword);
             if (passwordError != null)
@@ -251,7 +253,7 @@ namespace Lutra.Core.Systems
         public async Task DeleteAccount()
         {
             if (_currentUser == null)
-                throw new Exception("No hay usuario activo");
+                throw new Exception(Loc.T("auth.error.no_user"));
 
             try
             {
@@ -284,23 +286,23 @@ namespace Lutra.Core.Systems
         /// <summary>
         /// Valida los requisitos mínimos de la contraseña.
         /// </summary>
-        /// <returns>null si la contraseña es válida; mensaje de error en español si no lo es.</returns>
+        /// <returns>null si la contraseña es válida; mensaje de error (idioma actual) si no lo es.</returns>
         private string _validatePassword(string password)
         {
             if (string.IsNullOrEmpty(password) || password.Length < 8)
-                return "La contraseña debe tener al menos 8 caracteres";
+                return Loc.T("auth.error.password_length");
 
             if (!Regex.IsMatch(password, "[A-Z]"))
-                return "La contraseña debe incluir al menos una letra mayúscula";
+                return Loc.T("auth.error.password_uppercase");
 
             if (!Regex.IsMatch(password, "[0-9]"))
-                return "La contraseña debe incluir al menos un número";
+                return Loc.T("auth.error.password_number");
 
             return null;
         }
 
         /// <summary>
-        /// Traduce una excepción de Firebase a un mensaje de error en español.
+        /// Traduce una excepción de Firebase a un mensaje de error en el idioma actual.
         /// </summary>
         private string _getFirebaseErrorMessage(Exception ex)
         {
@@ -313,25 +315,25 @@ namespace Lutra.Core.Systems
 
                 return code switch
                 {
-                    AuthError.EmailAlreadyInUse    => "Este email ya está registrado",
-                    AuthError.WrongPassword        => "Contraseña incorrecta",
-                    AuthError.UserNotFound         => "No existe cuenta con este email",
-                    AuthError.InvalidEmail         => "El formato del email no es válido",
-                    AuthError.WeakPassword         => "La contraseña es demasiado débil",
-                    AuthError.NetworkRequestFailed => "Sin conexión. Comprueba tu internet",
-                    AuthError.TooManyRequests      => "Demasiados intentos. Espera un momento",
-                    AuthError.UserDisabled         => "Esta cuenta ha sido desactivada",
-                    AuthError.InvalidCredential    => "Email o contraseña incorrectos",
-                    AuthError.SessionExpired       => "Sesión expirada. Inicia sesión de nuevo",
+                    AuthError.EmailAlreadyInUse    => Loc.T("auth.error.email_in_use"),
+                    AuthError.WrongPassword        => Loc.T("auth.error.wrong_password"),
+                    AuthError.UserNotFound         => Loc.T("auth.error.user_not_found"),
+                    AuthError.InvalidEmail         => Loc.T("auth.error.invalid_email"),
+                    AuthError.WeakPassword         => Loc.T("auth.error.weak_password"),
+                    AuthError.NetworkRequestFailed => Loc.T("auth.error.network"),
+                    AuthError.TooManyRequests      => Loc.T("auth.error.too_many"),
+                    AuthError.UserDisabled         => Loc.T("auth.error.disabled"),
+                    AuthError.InvalidCredential    => Loc.T("auth.error.credentials"),
+                    AuthError.SessionExpired       => Loc.T("auth.error.session_expired"),
                     // Con la protección contra enumeración de emails, Firebase devuelve
                     // INVALID_LOGIN_CREDENTIALS (sin distinguir email y contraseña) y el SDK lo trae como Failure
-                    AuthError.Failure when _isInvalidCredentials(fbEx.Message) => "Email o contraseña incorrectos",
-                    AuthError.Failure              => $"Error ({code}). Inténtalo de nuevo",
-                    _                              => $"Error ({code}). Inténtalo de nuevo"
+                    AuthError.Failure when _isInvalidCredentials(fbEx.Message) => Loc.T("auth.error.credentials"),
+                    AuthError.Failure              => Loc.T("auth.error.code", ("code", code)),
+                    _                              => Loc.T("auth.error.code", ("code", code))
                 };
             }
 
-            return $"Error de conexión: {ex.Message}";
+            return Loc.T("auth.error.connection", ("detail", ex.Message));
         }
 
         private static bool _isInvalidCredentials(string message)

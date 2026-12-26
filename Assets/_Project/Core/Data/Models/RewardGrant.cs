@@ -10,8 +10,8 @@ namespace Lutra.Core.Data.Models
         public RewardSource Source    { get; set; }
         public int          Coins     { get; set; }
         public string       ItemId    { get; set; }   // nullable
-        public string       Title     { get; set; }   // "¡Racha de 7 días!"
-        public string       Body      { get; set; }   // "+20 monedas"
+        public string       Title     { get; set; }   // StoredText: "¡Racha de 7 días!"
+        public string       Body      { get; set; }   // StoredText: "+20 monedas"
         public string       SourceRef { get; set; }   // nullable: MinigameType, rewardId…
     }
 }

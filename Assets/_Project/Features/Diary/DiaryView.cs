@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Diary
 {
@@ -118,8 +118,7 @@ namespace Lutra.Features.Diary
 
             if (_editorDateLabel != null)
             {
-                string dateStr = entry.Date.ToString("dddd, dd MMMM yyyy",
-                    new CultureInfo("es-ES"));
+                string dateStr = Loc.T("diary.date_year", ("date", entry.Date));
                 if (!string.IsNullOrEmpty(dateStr))
                     dateStr = char.ToUpper(dateStr[0]) + dateStr.Substring(1);
                 _editorDateLabel.text = dateStr;
@@ -160,10 +159,9 @@ namespace Lutra.Features.Diary
         public void ShowDeleteConfirm(DiaryEntry entry)
         {
             if (_deleteConfirmLabel != null)
-            {
-                string title = string.IsNullOrEmpty(entry.Title) ? "esta entrada" : $"«{entry.Title}»";
-                _deleteConfirmLabel.text = $"¿Seguro que quieres borrar {title}? No se podrá recuperar.";
-            }
+                _deleteConfirmLabel.text = string.IsNullOrEmpty(entry.Title)
+                    ? Loc.T("diary.delete.message")
+                    : Loc.T("diary.delete.message_title", ("title", entry.Title));
 
             _deleteConfirmPanel?.SetActive(true);
         }

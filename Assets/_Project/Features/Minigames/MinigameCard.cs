@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Minigames
 {
@@ -32,7 +33,7 @@ namespace Lutra.Features.Minigames
                 _logoImage.sprite = logo;
 
             if (_nameLabel != null)
-                _nameLabel.text = definition.displayName;
+                _nameLabel.text = definition.Name;
 
             _applyTime(definition.estimatedTimeSeconds);
 
@@ -79,7 +80,7 @@ namespace Lutra.Features.Minigames
             if (_timeNumberLabel != null)
                 _timeNumberLabel.text = inMinutes ? (seconds / 60).ToString() : seconds.ToString();
             if (_timeUnitLabel != null)
-                _timeUnitLabel.text = inMinutes ? "min" : "seg";
+                _timeUnitLabel.text = Loc.T(inMinutes ? "units.min" : "units.sec");
         }
     }
 }

@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Charts
 {
@@ -15,6 +15,8 @@ namespace Lutra.Features.Charts
         public bool      IncludeNotes;
         public DateTime  GeneratedAt = DateTime.Now;
         public string    AppVersion  = "";
+        /// <summary>Idioma del informe; null = el de la app.</summary>
+        public Localizer Texts;
     }
 
     /// <summary>
@@ -36,12 +38,13 @@ namespace Lutra.Features.Charts
         private const float BodySize  = 9.5f;
         private const float SmallSize = 8f;
 
-        private static readonly CultureInfo Es = new CultureInfo("es-ES");
+        private static readonly int EmotionCount = Enum.GetValues(typeof(EmotionType)).Length;
 
         private readonly PdfDocumentWriter _pdf = new PdfDocumentWriter();
         private readonly ReportInput       _input;
         private readonly ReportData        _data;
         private readonly ReportPdfOptions  _options;
+        private readonly Localizer         _l;   // idioma del informe, que puede no ser el de la app
         private float _y;
 
         private ReportPdfBuilder(ReportInput input, ReportData data, ReportPdfOptions options)
@@ -49,13 +52,14 @@ namespace Lutra.Features.Charts
             _input   = input;
             _data    = data;
             _options = options ?? new ReportPdfOptions();
+            _l       = _options.Texts ?? Loc.For(Loc.Language);
         }
 
         public static byte[] Build(ReportInput input, ReportData data, ReportPdfOptions options)
         {
             var builder = new ReportPdfBuilder(input, data, options);
             builder._build();
-            return builder._pdf.ToBytes("Informe de seguimiento emocional");
+            return builder._pdf.ToBytes(builder._t("report.title"));
         }
 
         // ══════════════════════════════════════════════════════════════
@@ -86,56 +90,59 @@ namespace Lutra.Features.Charts
         {
             _pdf.FillRect(Left, _y, Width, 4f, PdfColor.Accent);
             _y += 30f;
-            _text("Informe de seguimiento emocional", 20f, true);
+            _text(_t("report.title"), 20f, true);
             _y += 8f;
-            _text("Lutra · bienestar emocional", 11f, false, PdfColor.Gray);
+            _text(_t("report.subtitle"), 11f, false, PdfColor.Gray);
             _y += 14f;
 
             var rows = new List<(string, string)>
             {
-                ("Paciente", string.IsNullOrWhiteSpace(_options.PatientName) ? "—" : _options.PatientName),
-                ("Edad", _age()),
-                ("Periodo analizado", $"{_date(_data.From)} – {_date(_data.To)} ({_data.DaysInRange} días)"),
-                ("Usa Lutra desde", _options.ProfileCreatedAt.HasValue && _options.ProfileCreatedAt.Value.Year >= 2000
+                (_t("report.cover.patient"), string.IsNullOrWhiteSpace(_options.PatientName) ? "—" : _options.PatientName),
+                (_t("report.cover.age"), _age()),
+                (_t("report.cover.period"), _t("report.cover.range", ("from", _data.From), ("to", _data.To), ("days", _days(_data.DaysInRange)))),
+                (_t("report.cover.since"), _options.ProfileCreatedAt.HasValue && _options.ProfileCreatedAt.Value.Year >= 2000
                                     ? _date(_options.ProfileCreatedAt.Value) : "—"),
-                ("Generado", _options.GeneratedAt.ToString("dd/MM/yyyy HH:mm", Es))
+                (_t("report.cover.generated"), _options.GeneratedAt.ToString("dd/MM/yyyy HH:mm", _l.Culture))
             };
             _keyValues(rows);
 
             _y += 6f;
-            _box("Datos autoinformados por el usuario en la app. Lutra no es una herramienta diagnóstica ni un " +
-                 "servicio de emergencias. Los indicadores marcados como exploratorios (C) sirven para comparar al " +
-                 "usuario consigo mismo, no con normas poblacionales.");
-            _note("Niveles de evidencia: A = instrumento validado · B = autoinforme ecológico (EMA) · C = indicador exploratorio.");
+            _box(_t("report.cover.disclaimer"));
+            _note(_t("report.cover.levels"));
         }
 
         // ── 1. Resumen ─────────────────────────────────────────────────
 
         private void _summary()
         {
-            _heading("1. Resumen");
+            _heading(_t("report.h.summary"));
             var m = _data.Mood;
             var lastWho5 = _data.Who5.LastOrDefault();
             var best = _data.Minigames.ByGame.Where(g => g.MeanDelta.HasValue).OrderByDescending(g => g.MeanDelta.Value).FirstOrDefault();
 
             _keyValues(new List<(string, string)>
             {
-                ("Constancia", _data.Adherence.Pct.HasValue
-                    ? $"{_data.Adherence.DaysWithCheckIn} de {_data.Adherence.DaysInRange} días con check-in ({_n0(_data.Adherence.Pct.Value)} %)" : "—"),
-                ("Ánimo medio (1-5)", m.Mean.HasValue
-                    ? $"{_n1(m.Mean.Value)} (n = {m.N} días){(m.ChangeVsPrevious.HasValue ? $" · cambio vs periodo anterior: {_signed(m.ChangeVsPrevious.Value)}" : "")}" : $"Datos insuficientes (n = {m.N})"),
-                ("Días buenos / malos", m.PctGoodDays.HasValue ? $"{_n0(m.PctGoodDays.Value)} % (≥ 4) · {_n0(m.PctBadDays.Value)} % (≤ 2)" : "—"),
-                ("Emoción predominante", _data.Emotions.MostFrequent.HasValue
-                    ? $"{_data.Emotions.MostFrequent.Value.ToDisplayName()} ({_data.Emotions.Counts[_data.Emotions.MostFrequent.Value]} de {_data.Emotions.Total} registros)" : "—"),
-                ("Último WHO-5", lastWho5 != null
-                    ? $"{lastWho5.Score} / 100 ({_date(lastWho5.CompletedAt)}){(lastWho5.ChangeVsPrevious.HasValue ? $" · cambio {_signedInt(lastWho5.ChangeVsPrevious.Value)}" : "")}" : "Sin aplicaciones en el periodo"),
-                ("Minijuego con mejor efecto", best != null
-                    ? $"{best.Type.ToDisplayName()}: {_signed(best.MeanDelta.Value)} puntos de ánimo (n = {best.ValidSessions} partidas válidas)" : "Datos insuficientes")
+                (_t("report.summary.consistency"), _data.Adherence.Pct.HasValue
+                    ? _t("report.summary.consistency_value", ("done", _data.Adherence.DaysWithCheckIn), ("days", _days(_data.Adherence.DaysInRange)), ("pct", _pct(_n0(_data.Adherence.Pct.Value)))) : "—"),
+                (_t("report.summary.mean"), m.Mean.HasValue
+                    ? _t("report.summary.mean_value", ("mean", m.Mean.Value), ("days", _days(m.N))) +
+                      (m.ChangeVsPrevious.HasValue ? " · " + _t("report.summary.mean_change", ("change", _signed(m.ChangeVsPrevious.Value))) : "")
+                    : _t("report.no_data_n", ("n", m.N))),
+                (_t("report.summary.good_bad"), m.PctGoodDays.HasValue ? $"{_pct(_n0(m.PctGoodDays.Value))} (≥ 4) · {_pct(_n0(m.PctBadDays.Value))} (≤ 2)" : "—"),
+                (_t("report.summary.emotion"), _data.Emotions.MostFrequent.HasValue
+                    ? _t("report.summary.emotion_value", ("emotion", _name(_data.Emotions.MostFrequent.Value)),
+                         ("n", _data.Emotions.Counts[_data.Emotions.MostFrequent.Value]), ("total", _data.Emotions.Total)) : "—"),
+                (_t("report.summary.last_who5"), lastWho5 != null
+                    ? $"{lastWho5.Score} / 100 ({_date(lastWho5.CompletedAt)})" +
+                      (lastWho5.ChangeVsPrevious.HasValue ? " · " + _t("report.summary.who5_change", ("change", _signedInt(lastWho5.ChangeVsPrevious.Value))) : "") : _t("report.summary.no_who5")),
+                (_t("report.summary.best_game"), best != null
+                    ? _t("report.summary.best_value", ("game", _name(best.Type)), ("change", _signed(best.MeanDelta.Value)), ("n", best.ValidSessions))
+                    : _t("report.no_data"))
             });
 
-            _subheading("Indicadores de atención");
+            _subheading(_t("report.flags.title"));
             var flags = _attentionFlags();
-            if (flags.Count == 0) _paragraph("Ningún indicador de atención en el periodo.");
+            if (flags.Count == 0) _paragraph(_t("report.flags.none"));
             else foreach (string flag in flags) _bullet(flag, PdfColor.Warning);
         }
 
@@ -143,15 +150,15 @@ namespace Lutra.Features.Charts
         {
             var flags = new List<string>();
             foreach (var run in _lowMoodRuns())
-                flags.Add($"{run.days} días seguidos con ánimo ≤ 2 desde el {_date(run.start)}.");
+                flags.Add(_t("report.flags.low_mood", ("n", run.days), ("date", run.start)));
             foreach (var p in _data.Who5)
             {
-                if (p.ProbableDepression) flags.Add($"WHO-5 = {p.Score} el {_date(p.CompletedAt)} (≤ 28: se recomienda valorar depresión).");
-                else if (p.LowWellBeing)  flags.Add($"WHO-5 = {p.Score} el {_date(p.CompletedAt)} (≤ 50: bienestar bajo).");
-                if (p.RelevantChange)     flags.Add($"Cambio relevante del WHO-5 ({_signedInt(p.ChangeVsPrevious.Value)} puntos) el {_date(p.CompletedAt)}.");
+                if (p.ProbableDepression) flags.Add(_t("report.flags.who5_28", ("score", p.Score), ("date", p.CompletedAt)));
+                else if (p.LowWellBeing)  flags.Add(_t("report.flags.who5_50", ("score", p.Score), ("date", p.CompletedAt)));
+                if (p.RelevantChange)     flags.Add(_t("report.flags.who5_change", ("change", _signedInt(p.ChangeVsPrevious.Value)), ("date", p.CompletedAt)));
             }
             foreach (var a in _data.SupportActivations)
-                flags.Add($"Protocolo de apoyo activado el {_date(a.At)} ({_triggerText(a.Trigger)}).");
+                flags.Add(_t("report.flags.support", ("date", a.At), ("reason", _triggerText(a.Trigger))));
             return flags;
         }
 
@@ -180,23 +187,23 @@ namespace Lutra.Features.Charts
 
         private void _moodEvolution()
         {
-            _heading("2. Evolución del ánimo", "B");
+            _heading(_t("report.h.mood"), "B");
             var m = _data.Mood;
-            if (m.N == 0) { _paragraph("Sin check-ins del día en el periodo."); return; }
+            if (m.N == 0) { _paragraph(_t("report.mood.empty")); return; }
 
             DateTime first = _data.From;
             var points  = m.Daily.Select(d => ((float)(d.Date - first).TotalDays, (float)d.Mood)).ToList();
             var average = m.Daily.Select(d => ((float)(d.Date - first).TotalDays, d.MovingAverage7)).ToList();
             _chart(points, average, Math.Max(1f, (float)(_data.To - first).TotalDays), 1f, 5f,
                    new[] { 1f, 2f, 3f, 4f, 5f }, _date(_data.From), _date(_data.To),
-                   "Ánimo diario (puntos) y media de 7 días (línea clara). Escala 1-5.");
+                   _t("report.mood.chart"));
 
             _keyValues(new List<(string, string)>
             {
-                ("Desviación típica", m.StdDev.HasValue ? _n2(m.StdDev.Value) : "— (mín. 7 días)"),
-                ("Tendencia", m.SlopePerWeek.HasValue ? $"{_signed(m.SlopePerWeek.Value)} puntos por semana" : "— (mín. 7 días)"),
-                ("Ánimo medio del periodo anterior", m.PreviousMean.HasValue ? _n2(m.PreviousMean.Value) : "—"),
-                ("Variación intradía (Momento − Día)", m.IntradayDelta.HasValue ? $"{_signed(m.IntradayDelta.Value)} (n = {m.IntradayPairs})" : $"— (n = {m.IntradayPairs}, mín. 5)")
+                (_t("report.mood.sd"), m.StdDev.HasValue ? _n2(m.StdDev.Value) : _t("report.min_7_days")),
+                (_t("report.mood.trend"), m.SlopePerWeek.HasValue ? _t("report.mood.trend_value", ("change", _signed(m.SlopePerWeek.Value))) : _t("report.min_7_days")),
+                (_t("report.mood.previous"), m.PreviousMean.HasValue ? _n2(m.PreviousMean.Value) : "—"),
+                (_t("report.mood.intraday"), m.IntradayDelta.HasValue ? $"{_signed(m.IntradayDelta.Value)} (n = {m.IntradayPairs})" : _t("report.mood.intraday_min", ("n", m.IntradayPairs)))
             });
 
             var weeks = m.Daily.GroupBy(d => ReportCalculator.WeekStart(d.Date)).OrderBy(g => g.Key)
@@ -205,101 +212,101 @@ namespace Lutra.Features.Charts
                     var values = g.Select(d => (double)d.Mood).ToList();
                     double mean = values.Average();
                     string sd = values.Count > 1 ? _n2((float)Math.Sqrt(values.Sum(v => (v - mean) * (v - mean)) / (values.Count - 1))) : "—";
-                    return new[] { $"Semana del {_date(g.Key)}", _n2((float)mean), sd, values.Count.ToString() };
+                    return new[] { _t("report.week_of", ("date", g.Key)), _n2((float)mean), sd, values.Count.ToString() };
                 }).ToList();
-            _table(new[] { "Semana", "Media", "DE", "n" }, new[] { 0.55f, 0.15f, 0.15f, 0.15f }, weeks);
+            _table(new[] { _t("report.col.week"), _t("report.col.mean"), _t("report.col.sd"), "n" }, new[] { 0.55f, 0.15f, 0.15f, 0.15f }, weeks);
         }
 
         // ── 3. Dinámica ────────────────────────────────────────────────
 
         private void _dynamics()
         {
-            _heading("3. Dinámica emocional", "B");
+            _heading(_t("report.h.dynamics"), "B");
             var d = _data.Dynamics;
-            _table(new[] { "Indicador", "Periodo", "Periodo anterior" }, new[] { 0.5f, 0.25f, 0.25f }, new List<string[]>
+            _table(new[] { _t("report.col.indicator"), _t("report.col.period"), _t("report.col.previous") }, new[] { 0.5f, 0.25f, 0.25f }, new List<string[]>
             {
-                new[] { "Inestabilidad (MSSD)", _opt2(d.Mssd), _opt2(d.PreviousMssd) },
-                new[] { "Inercia (autocorrelación lag-1)", _opt2(d.Inertia), _opt2(d.PreviousInertia) },
-                new[] { "Pares de días consecutivos", d.ConsecutivePairs.ToString(), d.PreviousConsecutivePairs.ToString() }
+                new[] { _t("report.dynamics.mssd"), _opt2(d.Mssd), _opt2(d.PreviousMssd) },
+                new[] { _t("report.dynamics.inertia"), _opt2(d.Inertia), _opt2(d.PreviousInertia) },
+                new[] { _t("report.dynamics.pairs"), d.ConsecutivePairs.ToString(), d.PreviousConsecutivePairs.ToString() }
             });
-            _note("Calculados solo con pares de días consecutivos (mínimo 14 pares). Mayor inestabilidad e inercia del afecto " +
-                  "se asocian a peor bienestar (Houben et al., 2015; Kuppens et al., 2010; Jahng et al., 2008).");
+            _note(_t("report.dynamics.note"));
         }
 
         // ── 4. Perfil emocional ────────────────────────────────────────
 
         private void _emotionProfile()
         {
-            _heading("4. Perfil emocional", "B");
+            _heading(_t("report.h.emotions"), "B");
             var e = _data.Emotions;
-            if (e.Total == 0) { _paragraph("Sin registros emocionales en el periodo."); return; }
+            if (e.Total == 0) { _paragraph(_t("report.emotions.empty")); return; }
 
             var rows = e.Counts.OrderByDescending(kv => kv.Value)
-                .Select(kv => new[] { kv.Key.ToDisplayName(), kv.Value.ToString(), _n0(100f * kv.Value / e.Total) + " %",
-                                      kv.Key.QuadrantOf().ToDisplayName() }).ToList();
-            _table(new[] { "Emoción", "n", "%", "Cuadrante (derivado)" }, new[] { 0.35f, 0.15f, 0.15f, 0.35f }, rows);
+                .Select(kv => new[] { _name(kv.Key), kv.Value.ToString(), _pct(_n0(100f * kv.Value / e.Total)),
+                                      _t(kv.Key.QuadrantOf().LocKey()) }).ToList();
+            _table(new[] { _t("report.col.emotion"), "n", "%", _t("report.col.quadrant") }, new[] { 0.35f, 0.15f, 0.15f, 0.35f }, rows);
 
             _keyValues(new List<(string, string)>
             {
-                ("Valencia", e.PctPleasant.HasValue
-                    ? $"agradable {_n0(e.PctPleasant.Value)} % · desagradable {_n0(e.PctUnpleasant.Value)} % · mixta {_n0(e.PctMixed.Value)} %" : "— (mín. 5 registros)"),
-                ("Emodiversidad (0-1)", e.Emodiversity.HasValue ? _n2(e.Emodiversity.Value) : "— (mín. 10 registros)"),
-                ("Emociones distintas", $"{e.DistinctEmotions} de 8")
+                (_t("report.emotions.valence"), e.PctPleasant.HasValue
+                    ? _t("report.emotions.valence_value", ("pleasant", _pct(_n0(e.PctPleasant.Value))),
+                         ("unpleasant", _pct(_n0(e.PctUnpleasant.Value))), ("mixed", _pct(_n0(e.PctMixed.Value)))) : _t("report.emotions.min_5")),
+                (_t("report.emotions.diversity"), e.Emodiversity.HasValue ? _n2(e.Emodiversity.Value) : _t("report.emotions.min_10")),
+                (_t("report.emotions.distinct"), _t("report.emotions.distinct_value", ("n", e.DistinctEmotions), ("total", EmotionCount)))
             });
-            _note("Valencia y activación derivadas de la emoción (modelo circumplejo, Russell, 1980): aproximación teórica, no medida. " +
-                  "Emodiversidad: entropía de Shannon normalizada (Quoidbach et al., 2014).");
+            _note(_t("report.emotions.note"));
         }
 
         // ── 5. Motivos ─────────────────────────────────────────────────
 
         private void _motives()
         {
-            _heading("5. Contexto y motivos", "B");
-            if (_data.Motives.Count == 0) { _paragraph("Ningún motivo con al menos 3 apariciones en el periodo."); return; }
+            _heading(_t("report.h.motives"), "B");
+            if (_data.Motives.Count == 0) { _paragraph(_t("report.motives.empty")); return; }
 
             var rows = _data.Motives.Select(m => new[]
             {
-                m.DisplayName, m.Count.ToString(), _n0(m.Pct) + " %", _n2(m.MeanMoodWith),
+                MotiveTags.DisplayName(m.Key, _l), m.Count.ToString(), _pct(_n0(m.Pct)), _n2(m.MeanMoodWith),
                 _opt2(m.MeanMoodWithout), m.Difference.HasValue ? _signed(m.Difference.Value) : "—",
-                m.MostFrequentEmotion.ToDisplayName()
+                _name(m.MostFrequentEmotion)
             }).ToList();
-            _table(new[] { "Motivo", "n", "%", "Ánimo con", "Ánimo sin", "Dif.", "Emoción frecuente" },
+            _table(new[] { _t("report.col.motive"), "n", "%", _t("report.col.mood_with"), _t("report.col.mood_without"),
+                          _t("report.col.diff"), _t("report.col.frequent") },
                    new[] { 0.2f, 0.08f, 0.1f, 0.13f, 0.13f, 0.1f, 0.26f }, rows);
-            _note("Asociación, no causalidad. Los motivos escritos a mano se agrupan como \"Otros\".");
+            _note(_t("report.motives.note"));
         }
 
         // ── 6. Patrones temporales ─────────────────────────────────────
 
         private void _patterns()
         {
-            _heading("6. Patrones temporales", "B");
-            string[] days = { "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo" };
+            _heading(_t("report.h.patterns"), "B");
+            string[] days = _t("format.weekdays").Split(',');
             var p = _data.Patterns;
             var rows = Enumerable.Range(0, 7).Select(i => new[]
             {
                 days[i], p.MeanMoodByWeekday[i].HasValue ? _n2(p.MeanMoodByWeekday[i].Value) : "—", p.DayCheckInsByWeekday[i].ToString()
             }).ToList();
-            _table(new[] { "Día", "Ánimo medio", "n" }, new[] { 0.5f, 0.25f, 0.25f }, rows);
+            _table(new[] { _t("report.col.day"), _t("report.col.mood"), "n" }, new[] { 0.5f, 0.25f, 0.25f }, rows);
 
             int morning = Enumerable.Range(6, 6).Sum(h => p.MomentRecordsByHour[h]);
             int afternoon = Enumerable.Range(12, 8).Sum(h => p.MomentRecordsByHour[h]);
             int night = p.MomentRecordsByHour.Sum() - morning - afternoon;
-            _paragraph($"Registros de Momento: mañana (6-12 h) {morning} · tarde (12-20 h) {afternoon} · noche (20-6 h) {night}.");
+            _paragraph(_t("report.patterns.moments", ("morning", morning), ("afternoon", afternoon), ("night", night)));
         }
 
         // ── 7. WHO-5 ───────────────────────────────────────────────────
 
         private void _who5()
         {
-            _heading("7. Bienestar — WHO-5", "A");
-            if (_data.Who5.Count == 0) { _paragraph("Sin aplicaciones del WHO-5 en el periodo."); return; }
+            _heading(_t("report.h.who5"), "A");
+            if (_data.Who5.Count == 0) { _paragraph(_t("report.who5.empty")); return; }
 
             if (_data.Who5.Count >= 2)
             {
                 DateTime first = _data.Who5[0].CompletedAt.Date;
                 var points = _data.Who5.Select(w => ((float)(w.CompletedAt.Date - first).TotalDays, (float)w.Score)).ToList();
                 _chart(points, null, Math.Max(1f, points.Last().Item1), 0f, 100f, new[] { 0f, 28f, 50f, 100f },
-                       _date(first), _date(_data.Who5.Last().CompletedAt), "Índice WHO-5 (0-100). Líneas guía en 28 y 50.",
+                       _date(first), _date(_data.Who5.Last().CompletedAt), _t("report.who5.chart"),
                        maxGap: float.MaxValue);
             }
 
@@ -308,121 +315,119 @@ namespace Lutra.Features.Charts
                 _date(w.CompletedAt), w.Score.ToString(), w.ChangeVsPrevious.HasValue ? _signedInt(w.ChangeVsPrevious.Value) : "—",
                 string.Join(" ", w.Answers), _n0(w.DurationSeconds) + " s", w.DelayDays + " d",
                 string.Join(", ", new[] { w.ProbableDepression ? "≤ 28" : w.LowWellBeing ? "≤ 50" : null,
-                                          w.RelevantChange ? "cambio ≥ 10" : null, w.PossiblyInattentive ? "< 10 s" : null }.Where(s => s != null))
+                                          w.RelevantChange ? _t("report.who5.flag_change") : null, w.PossiblyInattentive ? "< 10 s" : null }.Where(s => s != null))
             }).ToList();
-            _table(new[] { "Fecha", "Índice", "Cambio", "Ítems 1-5", "Tiempo", "Retraso", "Avisos" },
+            _table(new[] { _t("report.col.date"), _t("report.col.index"), _t("report.col.change"), _t("report.col.items"),
+                          _t("report.col.time"), _t("report.col.delay"), _t("report.col.flags") },
                    new[] { 0.15f, 0.1f, 0.1f, 0.17f, 0.11f, 0.11f, 0.26f }, rows);
-            _note("Topp et al. (2015): ≤ 50 bienestar bajo (cribado de depresión recomendado); ≤ 28 probable depresión; " +
-                  "cambio ≥ 10 puntos relevante. Retraso: días entre la disponibilidad y la respuesta.");
+            _note(_t("report.who5.note"));
         }
 
         // ── 8. Minijuegos ──────────────────────────────────────────────
 
         private void _minigames()
         {
-            _heading("8. Regulación emocional — minijuegos", "B/C");
+            _heading(_t("report.h.games"), "B/C");
             var mg = _data.Minigames;
-            if (mg.Sessions == 0) { _paragraph("Sin partidas en el periodo."); return; }
+            if (mg.Sessions == 0) { _paragraph(_t("report.games.empty")); return; }
 
-            _paragraph($"{mg.Sessions} partidas terminadas, {_n0(mg.TotalMinutes)} minutos en total; {mg.ValidSessions} válidas para medir el efecto en el ánimo.");
+            _paragraph(_t("report.games.total", ("n", mg.Sessions), ("minutes", _n0(mg.TotalMinutes)), ("valid", mg.ValidSessions)));
 
             var rows = mg.ByGame.Select(g => new[]
             {
-                g.Type.ToDisplayName(), g.Sessions.ToString(), _n0(g.Minutes), g.ValidSessions.ToString(),
+                _name(g.Type), g.Sessions.ToString(), _n0(g.Minutes), g.ValidSessions.ToString(),
                 g.MeanDelta.HasValue ? _signed(g.MeanDelta.Value) : "—",
                 g.PctImproved.HasValue ? $"{_n0(g.PctImproved.Value)}/{_n0(g.PctSame.Value)}/{_n0(g.PctWorse.Value)}" : "—"
             }).ToList();
-            _table(new[] { "Minijuego", "Partidas", "Min.", "Válidas", "Cambio ánimo", "% mejora/igual/peor" },
+            _table(new[] { _t("report.col.game"), _t("report.col.games"), _t("report.col.minutes"), _t("report.col.valid"),
+                          _t("report.col.mood_change"), _t("report.col.better_same_worse") },
                    new[] { 0.26f, 0.12f, 0.1f, 0.12f, 0.14f, 0.26f }, rows);
 
             if (mg.ByEmotionBefore.Count > 0)
             {
-                _subheading("Efecto según la emoción de partida");
-                _table(new[] { "Emoción antes", "Partidas válidas", "Cambio de ánimo medio" }, new[] { 0.4f, 0.3f, 0.3f },
-                       mg.ByEmotionBefore.Select(e => new[] { e.EmotionBefore.ToDisplayName(), e.ValidSessions.ToString(),
+                _subheading(_t("report.games.by_emotion"));
+                _table(new[] { _t("report.col.emotion_before"), _t("report.col.valid_games"), _t("report.col.mean_change") }, new[] { 0.4f, 0.3f, 0.3f },
+                       mg.ByEmotionBefore.Select(e => new[] { _name(e.EmotionBefore), e.ValidSessions.ToString(),
                                                               e.MeanDelta.HasValue ? _signed(e.MeanDelta.Value) : "—" }).ToList());
             }
 
             if (mg.Breathing.Count > 0)
             {
-                _subheading($"Respiración en {MinigameType.BreathJump.ToDisplayName()} (C)");
-                _table(new[] { "Fecha", "Resp./min", "Exh./inh.", "Variabilidad (CV)", "% perfectas" },
+                _subheading(_t("report.games.breathing", ("game", _name(MinigameType.BreathJump))));
+                _table(new[] { _t("report.col.date"), _t("report.col.bpm"), _t("report.col.ratio"), _t("report.col.cv"), _t("report.col.perfect") },
                        new[] { 0.24f, 0.18f, 0.18f, 0.2f, 0.2f },
                        mg.Breathing.Select(b => new[] { _date(b.Date), _n1(b.BreathsPerMinute), _n2(b.ExhaleInhaleRatio),
-                                                        _n2(b.BreathCv), _n0(b.PctPerfect) + " %" }).ToList());
-                _note("Objetivo de relajación ≈ 6 respiraciones/min con espiración más larga que la inspiración " +
-                      "(Lehrer y Gevirtz, 2014; Zaccaro et al., 2018; Van Diest et al., 2014).");
+                                                        _n2(b.BreathCv), _pct(_n0(b.PctPerfect)) }).ToList());
+                _note(_t("report.games.breathing_note"));
             }
-            _note("Efecto = ánimo después − ánimo antes (1-5), solo en partidas con valoración final y ánimo previo de ≤ 3 h. " +
-                  "Sin grupo control: puede reflejar el paso del tiempo o la regresión a la media.");
+            _note(_t("report.games.note"));
         }
 
         // ── 9. Diario ──────────────────────────────────────────────────
 
         private void _diary()
         {
-            _heading("9. Diario", "C");
+            _heading(_t("report.h.diary"), "C");
             var d = _data.Diary;
-            if (d.Entries == 0) { _paragraph("Sin entradas de diario en el periodo."); return; }
+            if (d.Entries == 0) { _paragraph(_t("report.diary.empty")); return; }
 
-            _paragraph($"{d.Entries} entradas · {d.TotalWords} palabras · {_n1(d.WordsPerEntry ?? 0f)} palabras por entrada · " +
-                       $"{_n1(d.EntriesPerWeek)} entradas por semana.");
+            _paragraph(_t("report.diary.total", ("entries", d.Entries), ("words", d.TotalWords),
+                          ("per_entry", d.WordsPerEntry ?? 0f), ("per_week", d.EntriesPerWeek)));
 
             if (!d.LanguageAnalysisEnabled)
             {
-                _note("El usuario ha desactivado el análisis de escritura: no se incluyen indicadores de lenguaje.");
+                _note(_t("report.diary.off"));
                 return;
             }
 
-            _table(new[] { "Semana", "Entradas", "Palabras", "% 1.ª persona", "% emoción neg.", "% emoción pos." },
+            _table(new[] { _t("report.col.week"), _t("report.col.entries"), _t("report.col.words"), _t("report.col.first_person"),
+                          _t("report.col.negative"), _t("report.col.positive") },
                    new[] { 0.24f, 0.12f, 0.12f, 0.17f, 0.17f, 0.18f },
                    d.Weeks.Select(w => new[] { _date(w.WeekStart), w.Entries.ToString(), w.Words.ToString(),
                                                _optPct(w.PctFirstPerson), _optPct(w.PctNegative), _optPct(w.PctPositive) }).ToList());
-            _note("Calculado en el dispositivo con un diccionario propio (solo cifras; el texto no se comparte salvo autorización). " +
-                  "Mínimo 50 palabras por semana. No detecta negaciones y el español omite el sujeto, por lo que la primera " +
-                  "persona queda infraestimada (Rude et al., 2004; Ramírez-Esparza et al., 2007).");
+            _note(_t("report.diary.note"));
         }
 
         // ── 10. Adherencia ─────────────────────────────────────────────
 
         private void _adherence()
         {
-            _heading("10. Constancia y hábitos");
+            _heading(_t("report.h.habits"));
             var a = _data.Adherence;
             _keyValues(new List<(string, string)>
             {
-                ("Días con check-in", a.Pct.HasValue ? $"{a.DaysWithCheckIn} de {a.DaysInRange} ({_n0(a.Pct.Value)} %)" : "—"),
-                ("Racha actual / máxima", $"{a.CurrentStreak?.ToString() ?? "—"} / {a.LongestStreak?.ToString() ?? "—"} días"),
-                ("Huecos de 2 días o más", a.Gaps.Count == 0 ? "Ninguno" : string.Join("; ", a.Gaps.Select(g => $"{_date(g.Start)} ({g.Days} d)"))),
-                ("Ánimo el día previo a un hueco", a.MeanMoodBeforeGaps.HasValue
-                    ? $"{_n2(a.MeanMoodBeforeGaps.Value)} (media del periodo: {_opt2(_data.Mood.Mean)})" : "—"),
-                ("WHO-5 completados", a.Who5MeanDelayDays.HasValue ? $"{a.Who5Completed} (retraso medio {_n1(a.Who5MeanDelayDays.Value)} días)" : a.Who5Completed.ToString())
+                (_t("report.habits.days"), a.Pct.HasValue ? _t("report.habits.days_value", ("done", a.DaysWithCheckIn), ("total", a.DaysInRange), ("pct", _pct(_n0(a.Pct.Value)))) : "—"),
+                (_t("report.habits.streak"), _t("report.habits.streak_value", ("current", a.CurrentStreak?.ToString() ?? "—"), ("longest", a.LongestStreak?.ToString() ?? "—"))),
+                (_t("report.habits.gaps"), a.Gaps.Count == 0 ? _t("report.habits.no_gaps") : string.Join("; ", a.Gaps.Select(g => $"{_date(g.Start)} ({g.Days} d)"))),
+                (_t("report.habits.mood_before_gap"), a.MeanMoodBeforeGaps.HasValue
+                    ? _t("report.habits.mood_before_gap_value", ("mood", a.MeanMoodBeforeGaps.Value), ("mean", _opt2(_data.Mood.Mean))) : "—"),
+                (_t("report.habits.who5"), a.Who5MeanDelayDays.HasValue ? _t("report.habits.who5_value", ("n", a.Who5Completed), ("delay", a.Who5MeanDelayDays.Value)) : a.Who5Completed.ToString())
             });
-            _note("Los días sin registro no son aleatorios: pueden coincidir con peores momentos. Interpretar las medias junto a la constancia.");
+            _note(_t("report.habits.note"));
         }
 
         // ── 11. Notas del usuario ──────────────────────────────────────
 
         private void _notes()
         {
-            _heading("11. Notas del usuario");
-            _note("Incluidas por decisión del usuario al exportar.");
+            _heading(_t("report.h.notes"));
+            _note(_t("report.notes.intro"));
 
             var notes = (_input.Records ?? new List<EmotionRecord>())
                 .Where(r => r.Source == RecordSource.User && !string.IsNullOrWhiteSpace(r.Notes))
                 .OrderBy(r => r.Timestamp).ToList();
-            _subheading("Notas de los check-ins");
-            if (notes.Count == 0) _paragraph("Sin notas.");
+            _subheading(_t("report.notes.checkins"));
+            if (notes.Count == 0) _paragraph(_t("report.notes.none"));
             foreach (var r in notes)
-                _paragraph($"{r.Timestamp.ToString("dd/MM/yyyy HH:mm", Es)} · {r.EmotionType.ToDisplayName()} · ánimo {r.MoodLevel}: {r.Notes}");
+                _paragraph(_t("report.notes.line", ("date", r.Timestamp), ("emotion", _name(r.EmotionType)), ("mood", r.MoodLevel), ("note", r.Notes)));
 
-            _subheading("Diario");
+            _subheading(_t("report.notes.diary"));
             var entries = (_input.DiaryEntries ?? new List<DiaryEntry>()).OrderBy(e => e.Date).ToList();
-            if (entries.Count == 0) _paragraph("Sin entradas.");
+            if (entries.Count == 0) _paragraph(_t("report.notes.no_entries"));
             foreach (var e in entries)
             {
                 _ensure(30f);
-                _text($"{e.Date.ToString("dd/MM/yyyy", Es)} — {(string.IsNullOrWhiteSpace(e.Title) ? "Sin título" : e.Title)}", BodySize, true);
+                _text($"{_date(e.Date)} — {(string.IsNullOrWhiteSpace(e.Title) ? _t("diary.untitled") : e.Title)}", BodySize, true);
                 _y += 4f;
                 _paragraph(e.Content ?? string.Empty);
             }
@@ -432,42 +437,30 @@ namespace Lutra.Features.Charts
 
         private void _methodology()
         {
-            _heading("Anexo A. Metodología");
+            _heading(_t("report.h.method"));
             foreach (string line in new[]
             {
-                $"Exclusiones: {_data.ExcludedPlaceholders} registros de relleno creados al restaurar datos desde la nube (no son del usuario).",
-                "Serie diaria: ánimo del check-in del día (uno por día). Los registros de Momento se analizan como variación intradía.",
-                "Mínimos: media 3 días; desviación típica y tendencia 7 días; dinámica 14 pares de días consecutivos; " +
-                "emodiversidad 10 registros; motivos 3 apariciones; efecto de minijuegos 3 partidas válidas; lenguaje 50 palabras/semana.",
-                "Periodo anterior: misma duración, justo antes del inicio del periodo.",
-                "Tendencia: pendiente de la recta de mínimos cuadrados del ánimo diario, en puntos por semana.",
-                "MSSD: media de los cuadrados de las diferencias entre días consecutivos. Inercia: correlación de Pearson entre el ánimo de un día y el del anterior.",
-                "Emodiversidad: entropía de Shannon normalizada, -suma(p·ln p) / ln 8, sobre la frecuencia de las 8 emociones.",
-                "Partida válida: con valoración final y ánimo previo (último registro o valoración anterior) de como mucho 3 horas antes.",
-                "Bibliografía: Gross (1998); Houben et al. (2015); Jahng et al. (2008); Kuppens et al. (2010); Lehrer y Gevirtz (2014); " +
-                "Pennebaker (1997); Quoidbach et al. (2014); Ramírez-Esparza et al. (2007); Rude et al. (2004); Russell (1980); " +
-                "Shiffman et al. (2008); Topp et al. (2015); Van Diest et al. (2014); Zaccaro et al. (2018)."
+                _t("report.method.exclusions", ("n", _data.ExcludedPlaceholders)),
+                _t("report.method.daily"),
+                _t("report.method.minimums"),
+                _t("report.method.previous"),
+                _t("report.method.trend"),
+                _t("report.method.mssd"),
+                _t("report.method.emodiversity", ("total", EmotionCount)),
+                _t("report.method.valid"),
+                _t("report.method.references")
             }) _bullet(line, PdfColor.Black);
         }
 
         private void _glossary()
         {
-            _heading("Anexo B. Glosario");
-            foreach (var (term, definition) in new[]
-            {
-                ("EMA", "Evaluación ecológica momentánea: registrar el estado en el momento y en el entorno natural, reduciendo el sesgo de recuerdo."),
-                ("Check-in del día / de momento", "Registro diario principal (uno por día) / registros puntuales adicionales."),
-                ("MSSD", "Mean squared successive differences: inestabilidad del ánimo de un día a otro."),
-                ("Inercia emocional", "Cuánto se parece el ánimo de un día al del anterior (resistencia al cambio)."),
-                ("Emodiversidad", "Variedad y equilibrio de las emociones registradas (0 = siempre la misma, 1 = todas por igual)."),
-                ("WHO-5", "Índice de Bienestar de la OMS: 5 ítems sobre las dos últimas semanas, 0-100."),
-                ("Partida válida", "Partida con ánimo antes (≤ 3 h) y después, utilizable para estimar el efecto.")
-            })
+            _heading(_t("report.h.glossary"));
+            foreach (string entry in new[] { "ema", "checkin", "mssd", "inertia", "emodiversity", "who5", "valid" })
             {
                 _ensure(24f);
-                _text(term, BodySize, true);
+                _text(_t($"report.glossary.{entry}.term"), BodySize, true);
                 _y += 3f;
-                _paragraph(definition);
+                _paragraph(_t($"report.glossary.{entry}.text"));
             }
         }
 
@@ -479,9 +472,9 @@ namespace Lutra.Features.Charts
                 _pdf.CurrentPage = i;
                 float y = PdfDocumentWriter.PageHeight - 30f;
                 _pdf.Line(Left, y - 12f, Right, y - 12f, 0.5f, PdfColor.LightGray);
-                _pdf.Text(Left, y, $"Generado por Lutra el {_options.GeneratedAt.ToString("dd/MM/yyyy", Es)} · Datos autoinformados · No diagnóstico",
+                _pdf.Text(Left, y, _t("report.footer", ("date", _options.GeneratedAt)),
                           SmallSize, false, PdfColor.Gray);
-                string page = $"Página {i + 1} de {total}";
+                string page = _t("report.page", ("n", i + 1), ("total", total));
                 _pdf.Text(Right - PdfDocumentWriter.TextWidth(page, SmallSize), y, page, SmallSize, false, PdfColor.Gray);
             }
             _pdf.CurrentPage = -1;
@@ -518,7 +511,7 @@ namespace Lutra.Features.Charts
             _pdf.Text(Left, _y, text, 13f, true, PdfColor.Accent);
             if (level != null)
             {
-                string badge = $"Nivel {level}";
+                string badge = _t("report.level", ("level", level));
                 _pdf.Text(Right - PdfDocumentWriter.TextWidth(badge, SmallSize, true), _y, badge, SmallSize, true, PdfColor.Gray);
             }
             _y += 5f;
@@ -642,7 +635,7 @@ namespace Lutra.Features.Charts
             {
                 var (_, gy) = map(0, g);
                 _pdf.Line(left, gy, left + width, gy, 0.4f, PdfColor.LightGray);
-                string label = g.ToString("0", Es);
+                string label = g.ToString("0", _l.Culture);
                 _pdf.Text(left - 4f - PdfDocumentWriter.TextWidth(label, SmallSize), gy + 3f, label, SmallSize, false, PdfColor.Gray);
             }
 
@@ -689,6 +682,15 @@ namespace Lutra.Features.Charts
 
         // ── Formato ────────────────────────────────────────────────────
 
+        private string _t(string key, params (string name, object value)[] args) => _l.T(key, args);
+
+        private string _name(EmotionType emotion) => _t(emotion.LocKey());
+        private string _name(MinigameType game)   => _t(game.LocKey());
+        private string _days(int n)               => _l.Plural("units.days", n);
+
+        /// <summary>"12 %" en español, "12%" en inglés.</summary>
+        private string _pct(string number) => _t("report.pct", ("v", number));
+
         private static string _fit(string text, float size, float maxWidth, bool bold = false)
         {
             if (PdfDocumentWriter.TextWidth(text, size, bold) <= maxWidth) return text;
@@ -703,19 +705,19 @@ namespace Lutra.Features.Charts
             DateTime dob = _options.DateOfBirth.Value.Date, today = _options.GeneratedAt.Date;
             int age = today.Year - dob.Year;
             if (dob > today.AddYears(-age)) age--;
-            return $"{age} años";
+            return _l.Plural("units.years", age);
         }
 
-        private static string _triggerText(string trigger)
-            => trigger == "who5_bajo" ? "WHO-5 ≤ 28" : trigger == "animo_bajo_3_dias" ? "3 días seguidos con ánimo ≤ 2" : trigger;
+        private string _triggerText(string trigger)
+            => trigger == "who5_bajo" ? "WHO-5 ≤ 28" : trigger == "animo_bajo_3_dias" ? _t("report.trigger.low_mood") : trigger;
 
-        private static string _date(DateTime d) => d.ToString("dd/MM/yyyy", Es);
-        private static string _n0(float v) => v.ToString("0", Es);
-        private static string _n1(float v) => v.ToString("0.0", Es);
-        private static string _n2(float v) => v.ToString("0.00", Es);
-        private static string _opt2(float? v) => v.HasValue ? _n2(v.Value) : "—";
-        private static string _optPct(float? v) => v.HasValue ? _n1(v.Value) + " %" : "—";
-        private static string _signed(float v) => (v > 0 ? "+" : "") + _n2(v);
+        private string _date(DateTime d) => d.ToString("dd/MM/yyyy", _l.Culture);
+        private string _n0(float v) => v.ToString("0", _l.Culture);
+        private string _n1(float v) => v.ToString("0.0", _l.Culture);
+        private string _n2(float v) => v.ToString("0.00", _l.Culture);
+        private string _opt2(float? v) => v.HasValue ? _n2(v.Value) : "—";
+        private string _optPct(float? v) => v.HasValue ? _pct(_n1(v.Value)) : "—";
+        private string _signed(float v) => (v > 0 ? "+" : "") + _n2(v);
         private static string _signedInt(int v) => (v > 0 ? "+" : "") + v;
     }
 }

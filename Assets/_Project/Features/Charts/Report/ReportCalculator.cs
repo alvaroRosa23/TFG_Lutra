@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Charts
 {
@@ -421,7 +422,11 @@ namespace Lutra.Features.Charts
             var weeks = new SortedDictionary<DateTime, (int entries, DiaryLanguageCounts counts)>();
             foreach (var entry in entries)
             {
-                var counts = DiaryLanguageAnalyzer.Analyze($"{entry.Title} {entry.Content}", enabled ? input.Lexicon : null);
+                string text    = $"{entry.Title} {entry.Content}";
+                bool   english = input.LexiconEn != null && DiaryLanguageDetector.Detect(text) == Languages.English;
+                var    lexicon = english ? input.LexiconEn : input.Lexicon;
+                var    counts  = DiaryLanguageAnalyzer.Analyze(text, enabled ? lexicon : null,
+                                                               english ? Languages.English : Languages.Spanish);
                 diary.TotalWords += counts.Words;
 
                 DateTime week = WeekStart(entry.Date);

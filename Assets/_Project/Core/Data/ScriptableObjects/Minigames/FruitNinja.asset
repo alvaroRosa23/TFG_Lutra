@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: LutraCore::Lutra.Core.Data.ScriptableObjects.MinigameDefinition
   minigameType: 1
   displayName: Pompa va
-  description: Corta la mayor cantidad de frutas posible antes de que se acabe el
+  description: Corta la mayor cantidad de pompas posible antes de que se acabe el
     tiempo.
   logo: {fileID: 2205459669090717740, guid: 9ca3ae9a3f672194aaf39f6e7efb818d, type: 3}
   previewImage: {fileID: 95539205438398134, guid: d12a2c7f341c6334f9268c8f7479df1e, type: 3}

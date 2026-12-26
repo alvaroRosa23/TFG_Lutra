@@ -4,6 +4,7 @@ using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.Core.Systems;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Consent
 {
@@ -63,7 +64,7 @@ namespace Lutra.Features.Consent
             catch (Exception ex)
             {
                 Debug.LogError($"[ConsentController] _safeAccept: {ex.Message}");
-                ToastNotification.ShowError("No se pudo guardar, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.save"));
                 _view?.SetBusy(false);
             }
             finally

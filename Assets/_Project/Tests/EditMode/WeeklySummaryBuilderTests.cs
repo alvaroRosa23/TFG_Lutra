@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using Lutra.Core.Data.Models;
-using Lutra.Features.Charts;
+using Lutra.Core.Localization;
+using Lutra.Core.Systems;
 
 namespace Lutra.Tests
 {
@@ -56,7 +57,7 @@ namespace Lutra.Tests
         [Test]
         public void AnimoMedioYTendenciaMejor()
         {
-            string body = WeeklySummaryBuilder.BuildBody(Monday, _week(4, 4, 4), _week(2, 3, 2), null);
+            string body = StoredText.Render(WeeklySummaryBuilder.BuildBody(Monday, _week(4, 4, 4), _week(2, 3, 2), null));
             StringAssert.Contains("4,0 de 5", body);
             StringAssert.Contains("mejor que la semana anterior", body);
         }
@@ -64,14 +65,14 @@ namespace Lutra.Tests
         [Test]
         public void TendenciaParecida()
         {
-            string body = WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), _week(2, 3, 4), null);
+            string body = StoredText.Render(WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), _week(2, 3, 4), null));
             StringAssert.Contains("parecido a la semana anterior", body);
         }
 
         [Test]
         public void SinTendencia_SiLaSemanaAnteriorNoTieneDatos()
         {
-            string body = WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), _week(5), null);
+            string body = StoredText.Render(WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), _week(5), null));
             StringAssert.DoesNotContain("semana anterior", body);
         }
 
@@ -88,7 +89,7 @@ namespace Lutra.Tests
                 new MinigameSession { MinigameId = MinigameType.FruitNinja, StartTime = start }
             };
 
-            string body = WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), null, sessions);
+            string body = StoredText.Render(WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), null, sessions));
             StringAssert.Contains("Lo que más te ayudó: Lutra Voladora", body);
         }
 
@@ -103,7 +104,7 @@ namespace Lutra.Tests
                 new MinigameSession { MinigameId = MinigameType.Beatmaker,  StartTime = start }
             };
 
-            string body = WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), null, sessions);
+            string body = StoredText.Render(WeeklySummaryBuilder.BuildBody(Monday, _week(3, 3, 3), null, sessions));
             StringAssert.Contains("Tu minijuego más jugado: Pompa va", body);
         }
     }

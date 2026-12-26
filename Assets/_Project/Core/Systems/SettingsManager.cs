@@ -8,6 +8,7 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
+using Lutra.Core.Localization;
 using Lutra.UI.Theme;
 
 namespace Lutra.Core.Systems
@@ -43,6 +44,15 @@ namespace Lutra.Core.Systems
 
         /// <summary>Clave de UserProfile.Preferences con los ajustes del usuario (JSON de AppSettings).</summary>
         public const string ProfilePreferenceKey = "appSettings";
+
+        /// <summary>Exportaciones, en temporaryCachePath.</summary>
+        public const string ReportExportFolder = "LutraExport";
+        private const string DataExportFile    = "lutra_datos.json";
+
+#if UNITY_EDITOR
+        /// <summary>Clave de SessionState con el idioma de la vista previa (menú Lutra > Localización).</summary>
+        public const string LanguagePreviewKey = "Lutra.LanguagePreview";
+#endif
 
         /// <summary>null hasta la primera pantalla; true en pantallas sin usuario (login, onboarding…).</summary>
         private bool? _guestMode;
@@ -116,11 +126,11 @@ namespace Lutra.Core.Systems
                     DiaryEntries     = await Repository.GetAllDiaryEntries(),
                     MinigameSessions = await Repository.GetAllMinigameSessions(),
                     ScaleResponses   = await Repository.GetAllScaleResponses(),
-                    Notifications    = await Repository.GetAllNotifications()
+                    Notifications    = await _exportNotifications()
                 };
 
                 string json = JsonConvert.SerializeObject(exportPayload, Formatting.Indented);
-                string path = Path.Combine(Application.temporaryCachePath, "lutra_datos.json");
+                string path = Path.Combine(Application.temporaryCachePath, DataExportFile);
 
                 await File.WriteAllTextAsync(path, json);
 
@@ -135,15 +145,24 @@ namespace Lutra.Core.Systems
         }
 
         /// <summary>
-        /// Elimina todos los datos del usuario de la BD y PlayerPrefs,
-        /// y reinicia la app al flujo de Onboarding.
+        /// Deja la cuenta como recién creada: borra todos los datos del usuario en Firestore y en el
+        /// dispositivo y vuelve al onboarding. Solo se conservan el email y la contraseña (Firebase Auth).
+        /// Primero va Firestore: si falla (p. ej. sin conexión) lanza sin tocar los datos locales; al
+        /// revés, la sincronización restauraría lo borrado.
         /// </summary>
         public async Task DeleteAllData()
         {
             try
             {
+                string userId = Auth.CurrentUserId;
+                await Firestore.EnsureServerReachable(userId);
+                await CloudSync.WhenIdle(); // una sincronización a medias volvería a subir datos
+                await Firestore.DeleteUserData(userId);
+
                 await Repository.DeleteAllData();
+                NotificationManagerService.CancelAll();
                 AppSettings.DeleteAll();
+                _deleteExportedFiles();
 
                 Debug.Log("[SettingsManager] Todos los datos eliminados. Volviendo a Onboarding.");
 
@@ -153,6 +172,33 @@ namespace Lutra.Core.Systems
             {
                 Debug.LogError($"[SettingsManager] DeleteAllData: {ex.Message}\n{ex.StackTrace}");
                 throw;
+            }
+        }
+
+        /// <summary>Notificaciones con su texto ya escrito (en la base de datos van como clave + datos).</summary>
+        private async Task<List<AppNotification>> _exportNotifications()
+        {
+            var notifications = await Repository.GetAllNotifications();
+            foreach (var notification in notifications)
+            {
+                notification.Title = StoredText.Render(notification.Title);
+                notification.Body  = StoredText.Render(notification.Body);
+            }
+            return notifications;
+        }
+
+        /// <summary>Copias temporales de las exportaciones (datos e informes): también son datos del usuario.</summary>
+        private static void _deleteExportedFiles()
+        {
+            try
+            {
+                File.Delete(Path.Combine(Application.temporaryCachePath, DataExportFile));
+                string reports = Path.Combine(Application.temporaryCachePath, ReportExportFolder);
+                if (Directory.Exists(reports)) Directory.Delete(reports, recursive: true);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[SettingsManager] Exportaciones no eliminadas: {ex.Message}");
             }
         }
 
@@ -174,13 +220,39 @@ namespace Lutra.Core.Systems
             EventBus.EmitSettingsChanged(_currentSettings);
         }
 
-        /// <summary>Actualiza el idioma de la interfaz (solo almacena, sin lógica de localización).</summary>
+        /// <summary>Guarda el idioma elegido por el usuario y lo aplica.</summary>
         public void UpdateLanguage(string languageCode)
         {
             if (string.IsNullOrWhiteSpace(languageCode)) return;
             _currentSettings.Language = languageCode;
             _persist();
+            ApplyLanguage();
+            _ = _refreshScheduledTexts();
             EventBus.EmitSettingsChanged(_currentSettings);
+        }
+
+        /// <summary>
+        /// Pone el idioma del usuario antes de abrir su primera pantalla (SessionFlow). El resto de
+        /// ajustes se cargan al cambiar de pantalla, cuando los textos ya estarían pintados.
+        /// </summary>
+        public async Task ApplyUserLanguageAsync()
+        {
+            var    profile = await Repository.GetUserProfile();
+            string json    = null;
+            profile?.Preferences?.TryGetValue(ProfilePreferenceKey, out json);
+            _currentSettings.Language = AppSettings.FromJson(json)?.Language ?? string.Empty;
+            ApplyLanguage();
+        }
+
+        /// <summary>Muestra el idioma que toca: el elegido o el del móvil, entre los publicados
+        /// (Languages.Released). En el editor manda la vista previa de Lutra > Localización.</summary>
+        public void ApplyLanguage()
+        {
+#if UNITY_EDITOR
+            string preview = UnityEditor.SessionState.GetString(LanguagePreviewKey, string.Empty);
+            if (preview.Length > 0) { Loc.SetLanguage(preview); return; }
+#endif
+            Loc.SetLanguage(Languages.Resolve(_currentSettings.Language, Loc.DeviceLanguage(), Languages.Released));
         }
 
         /// <summary>
@@ -325,6 +397,19 @@ namespace Lutra.Core.Systems
             await Repository.SaveUserProfile(profile);   // DataRepository lo sube a Firestore
         }
 
+        /// <summary>Los avisos del móvil ya programados llevan el texto en el idioma anterior.</summary>
+        private async Task _refreshScheduledTexts()
+        {
+            try
+            {
+                _applyReminder();
+                await Who5Scheduler.RefreshReminder();
+                var streakWarning = FindAnyObjectByType<StreakWarningChecker>();
+                if (streakWarning != null) await streakWarning.RefreshWarning();
+            }
+            catch (Exception ex) { Debug.LogError($"[SettingsManager] _refreshScheduledTexts: {ex.Message}"); }
+        }
+
         /// <summary>El recordatorio diario sigue los ajustes del usuario que entra.</summary>
         private void _applyReminder()
         {
@@ -372,6 +457,7 @@ namespace Lutra.Core.Systems
         private void _applySettings()
         {
             ColorblindFeature.CurrentMode = _currentSettings.Colorblind;
+            ApplyLanguage();
             EventBus.EmitSettingsChanged(_currentSettings);
         }
     }

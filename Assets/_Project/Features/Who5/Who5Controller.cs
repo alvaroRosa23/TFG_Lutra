@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -8,9 +7,9 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
-using Lutra.Core.Events;
 using Lutra.Core.Systems;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Who5
 {
@@ -34,7 +33,6 @@ namespace Lutra.Features.Who5
         private NotificationCenter _center;
         private NotificationCenter Center => _center ??= ServiceLocator.Get<NotificationCenter>();
 
-        private static readonly CultureInfo _es = new CultureInfo("es-ES");
 
         // ── Estado ─────────────────────────────────────────────────────
 
@@ -133,7 +131,7 @@ namespace Lutra.Features.Who5
 
             DiscardAnswers();
             _submitted = false;
-            _view.ShowIntro(Who5Questionnaire.Instructions);
+            _view.ShowIntro(Who5Questionnaire.Instructions, Who5Questionnaire.Citation);
 
             try
             {
@@ -218,12 +216,12 @@ namespace Lutra.Features.Who5
                 AudioManager.Play(SoundId.Who5Completed);
                 DateTime next = Who5Questionnaire.NextAvailableDate(now);
                 _view.ShowThanks(score, Who5Questionnaire.CoinReward,
-                                 $"Volverá a estar disponible el {next.ToString("d 'de' MMMM", _es)}.");
+                                 Loc.T("who5.next_date", ("date", next)));
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[Who5Controller] _safeSubmit: {ex.Message}");
-                ToastNotification.ShowError("No se pudo guardar el cuestionario, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("who5.error.save"));
                 if (!_submitted)
                 {
                     _view.SetSubmitting(false);
@@ -244,16 +242,12 @@ namespace Lutra.Features.Who5
 
         private async Task _grantReward()
         {
-            await Repo.AddCoins(Who5Questionnaire.CoinReward);
-            var profile = await Repo.GetUserProfile();
-            EventBus.EmitCoinsChanged(profile?.Coins ?? 0);
-
-            EventBus.EmitRewardGranted(new RewardGrant
+            await RewardSystem.GrantAsync(new RewardGrant
             {
                 Source = RewardSource.Who5,
                 Coins  = Who5Questionnaire.CoinReward,
-                Title  = "Cuestionario de bienestar completado",
-                Body   = $"+{Who5Questionnaire.CoinReward} monedas"
+                Title  = StoredText.Of("reward.who5.title"),
+                Body   = StoredText.Plural("units.coins_plus", Who5Questionnaire.CoinReward)
             });
         }
     }

@@ -5,6 +5,7 @@ using TMPro;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
 using Lutra.Features.StarCollection;
+using Lutra.Core.Localization;
 
 namespace Lutra.Minigames
 {
@@ -125,7 +126,6 @@ namespace Lutra.Minigames
         // Tarjeta abierta desde el libro de colección (el botón de soltar pasa a "Cerrar")
         private bool   _cardFromBook;
         private int    _revealSiblingIndex = -1;
-        private string _releaseLabelText;
 
         private Color _vignetteColor;
         private float _vignetteBase;
@@ -209,7 +209,7 @@ namespace Lutra.Minigames
 
         public void SetCasts(int current, int total)
         {
-            if (_castsLabel != null) _castsLabel.text = $"Lanzamiento {current} de {total}";
+            if (_castsLabel != null) _castsLabel.text = Loc.T("starfisher.casts", ("n", current), ("total", total));
         }
 
         public void SetHint(string text)
@@ -367,22 +367,23 @@ namespace Lutra.Minigames
             string accent = ColorUtility.ToHtmlStringRGB(_readableOnLight(data.RarityColor));
             string soft   = ColorUtility.ToHtmlStringRGB(data.RarityColor) + "40";
 
-            _setText(_revealName, $"<cspace=0.03em>{star.displayName}</cspace>");
+            _setText(_revealName, $"<cspace=0.03em>{star.Name}</cspace>");
             if (_revealRarity != null)
             {
                 string rarity = star.rarity.ToDisplayName().ToUpperInvariant();
-                if (star.isStreakSpecial) rarity += " · ESTRELLA DE RACHA";
+                if (star.isStreakSpecial) rarity += " · " + Loc.T("starfisher.card.streak");
                 _revealRarity.text  = $"<mark=#{soft} padding=\"24,24,6,6\"><b><cspace=0.12em>{rarity}</cspace></b></mark>";
                 _revealRarity.color = _readableOnLight(data.RarityColor);
             }
-            _setText(_revealWeight, string.IsNullOrEmpty(star.weight) ? string.Empty : _statLine("PESO", star.weight, accent));
-            _setText(_revealAge,    string.IsNullOrEmpty(star.age)    ? string.Empty : _statLine("EDAD", star.age, accent));
-            _setText(_revealDescription, star.description);
-            _setText(_revealPhrase, string.IsNullOrEmpty(star.phrase)
+            _setText(_revealWeight, string.IsNullOrEmpty(star.Weight) ? string.Empty : _statLine(Loc.T("starfisher.card.weight"), star.Weight, accent));
+            _setText(_revealAge,    string.IsNullOrEmpty(star.Age)    ? string.Empty : _statLine(Loc.T("starfisher.card.age"), star.Age, accent));
+            _setText(_revealDescription, star.Description);
+            _setText(_revealPhrase, string.IsNullOrEmpty(star.Phrase)
                 ? string.Empty
-                : $"<color=#{accent}><size=115%>“{star.phrase}”</size></color>");
-            string times = data.TimesCaught <= 1 ? "<b>1</b> vez" : $"<b>{data.TimesCaught}</b> veces";
-            _setText(_revealTimesCaught, $"<size=85%><color=#5A6066>Pescada </color><color=#{accent}>{times}</color></size>");
+                : $"<color=#{accent}><size=115%>“{star.Phrase}”</size></color>");
+            string times = Loc.Plural("starfisher.card.caught", Mathf.Max(1, data.TimesCaught), ("accent", accent));
+            _setText(_revealTimesCaught, $"<size=85%>{times}</size>");
+            _setReleaseLabel(Loc.T("starfisher.release"));
             if (_revealNewBadge != null) _revealNewBadge.SetActive(data.IsNew);
 
             _revealPanel.SetActive(true);
@@ -410,12 +411,13 @@ namespace Lutra.Minigames
             _revealSiblingIndex = panel.GetSiblingIndex();
             panel.SetAsLastSibling();
 
+            _setReleaseLabel(Loc.T("common.close"));
+        }
+
+        private void _setReleaseLabel(string text)
+        {
             var label = _releaseButton != null ? _releaseButton.GetComponentInChildren<TextMeshProUGUI>(true) : null;
-            if (label != null)
-            {
-                _releaseLabelText ??= label.text;
-                label.text = "Cerrar";
-            }
+            if (label != null) label.text = text;
         }
 
         public void HideCollectionCard()
@@ -429,9 +431,6 @@ namespace Lutra.Minigames
                 _revealPanel.SetActive(false);
             }
             _revealSiblingIndex = -1;
-
-            var label = _releaseButton != null ? _releaseButton.GetComponentInChildren<TextMeshProUGUI>(true) : null;
-            if (label != null && _releaseLabelText != null) label.text = _releaseLabelText;
         }
 
         /// <summary>
@@ -447,7 +446,7 @@ namespace Lutra.Minigames
             _setStarImage(_releaseStar, star);
             if (_releaseHint != null)
             {
-                _releaseHint.text = "Arrastra hacia arriba para soltarla";
+                _releaseHint.text = Loc.T("starfisher.release_hint");
                 _releaseHint.gameObject.SetActive(true);
             }
 

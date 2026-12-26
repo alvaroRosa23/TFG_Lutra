@@ -1,5 +1,6 @@
 using System.IO;
 using NUnit.Framework;
+using Lutra.Core.Localization;
 using Lutra.Features.Charts;
 
 namespace Lutra.Tests
@@ -40,6 +41,38 @@ namespace Lutra.Tests
             var c = DiaryLanguageAnalyzer.Analyze("Estoy triste", null);
             Assert.AreEqual(2, c.Words);
             Assert.AreEqual(0, c.Negative);
+        }
+
+        [Test]
+        public void Ingles_PrimeraPersonaYContracciones()
+        {
+            var lexicon = DiaryLexicon.Parse("[negativo]\nsad\n[positivo]\nhappy\n");
+            var c = DiaryLanguageAnalyzer.Analyze("I'm sad, but my sister didn't leave me.", lexicon, Languages.English);
+            Assert.AreEqual(8, c.Words);         // I, sad, but, my, sister, didn, leave, me
+            Assert.AreEqual(3, c.FirstPerson);   // I, my, me
+            Assert.AreEqual(1, c.Negative);
+        }
+
+        [Test]
+        public void DetectaElIdiomaDeCadaEntrada()
+        {
+            Assert.AreEqual(Languages.English, DiaryLanguageDetector.Detect("Today I felt really tired but the evening was nice"));
+            Assert.AreEqual(Languages.Spanish, DiaryLanguageDetector.Detect("Hoy me he sentido cansada pero la tarde ha ido bien"));
+            Assert.AreEqual(Languages.Spanish, DiaryLanguageDetector.Detect("Hoy he visto The Crown con mi hermana y me ha gustado"));
+            Assert.AreEqual(Languages.Spanish, DiaryLanguageDetector.Detect(""));
+        }
+
+        [Test]
+        public void DiccionarioIngles_SeCargaYEvitaFalsosPositivos()
+        {
+            string path = Path.Combine(Directory.GetCurrentDirectory(), "Assets", "Resources", "DiaryLexicon_en.txt");
+            var lexicon = DiaryLexicon.Parse(File.ReadAllText(path));
+            Assert.Greater(lexicon.EntryCount, 150);
+
+            var c = DiaryLanguageAnalyzer.Analyze(
+                "I put the saddle on and hoped for content weather. I feel hopeless and anxious, but grateful.", lexicon, Languages.English);
+            Assert.AreEqual(2, c.Negative);   // hopeless, anxious (no "saddle")
+            Assert.AreEqual(1, c.Positive);   // grateful
         }
 
         [Test]

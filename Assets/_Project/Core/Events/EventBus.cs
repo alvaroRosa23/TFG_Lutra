@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Architecture;
-using Lutra.Features.Charts;
 
 namespace Lutra.Core.Events
 {
@@ -26,12 +25,6 @@ namespace Lutra.Core.Events
         // ── Racha ──────────────────────────────────────────────────────
 
         public static event Action<int> OnStreakUpdated;
-        public static event Action      OnStreakBroken;
-
-        // ── Minijuegos ─────────────────────────────────────────────────
-
-        public static event Action<MinigameType>    OnMinigameStarted;
-        public static event Action<MinigameSession> OnMinigameCompleted;
 
         // ── Navegación ─────────────────────────────────────────────────
 
@@ -41,22 +34,15 @@ namespace Lutra.Core.Events
 
         public static event Action<DiaryEntry> OnDiaryEntrySaved;
 
-        // ── Economía ───────────────────────────────────────────────────
-
-        public static event Action<int> OnCoinsChanged;
-
-        // ── Informes ───────────────────────────────────────────────────
-
-        public static event Action<ChartPeriod> OnChartPeriodChanged;
-
         // ── Ajustes ────────────────────────────────────────────────────
 
         public static event Action<AppSettings> OnSettingsChanged;
 
-        // ── Recompensas ────────────────────────────────────────────────
+        /// <summary>Idioma mostrado (código): lo emite Loc.SetLanguage. LocalizedText se refresca solo;
+        /// quien pinte textos con Loc.T y pueda estar visible al cambiarlo debe repintarlos.</summary>
+        public static event Action<string> OnLanguageChanged;
 
-        public static event Action<string, RewardType> OnRewardEarned;
-        public static event Action<RewardDefinition>   OnRewardUnlocked;
+        // ── Recompensas ────────────────────────────────────────────────
 
         /// <summary>
         /// Recompensa entregada (monedas y/o ítem). Toda entrega nueva debe emitirlo para que
@@ -94,16 +80,10 @@ namespace Lutra.Core.Events
         public static void EmitEmotionRegistered(EmotionRecord record)     => _safeInvoke(OnEmotionRegistered, record, nameof(OnEmotionRegistered));
         public static void EmitCurrentEmotionChanged(EmotionType emotion)  => _safeInvoke(OnCurrentEmotionChanged, emotion, nameof(OnCurrentEmotionChanged));
         public static void EmitStreakUpdated(int days)                      => _safeInvoke(OnStreakUpdated, days, nameof(OnStreakUpdated));
-        public static void EmitStreakBroken()                               => _safeInvoke(OnStreakBroken, nameof(OnStreakBroken));
-        public static void EmitMinigameStarted(MinigameType type)           => _safeInvoke(OnMinigameStarted, type, nameof(OnMinigameStarted));
-        public static void EmitMinigameCompleted(MinigameSession session)   => _safeInvoke(OnMinigameCompleted, session, nameof(OnMinigameCompleted));
         public static void EmitScreenChanged(AppState state)                => _safeInvoke(OnScreenChanged, state, nameof(OnScreenChanged));
         public static void EmitDiaryEntrySaved(DiaryEntry entry)            => _safeInvoke(OnDiaryEntrySaved, entry, nameof(OnDiaryEntrySaved));
-        public static void EmitCoinsChanged(int newTotal)                   => _safeInvoke(OnCoinsChanged, newTotal, nameof(OnCoinsChanged));
-        public static void EmitChartPeriodChanged(ChartPeriod period)       => _safeInvoke(OnChartPeriodChanged, period, nameof(OnChartPeriodChanged));
         public static void EmitSettingsChanged(AppSettings settings)        => _safeInvoke(OnSettingsChanged, settings, nameof(OnSettingsChanged));
-        public static void EmitRewardEarned(string itemId, RewardType type) => _safeInvoke(OnRewardEarned, itemId, type, nameof(OnRewardEarned));
-        public static void EmitRewardUnlocked(RewardDefinition reward)      => _safeInvoke(OnRewardUnlocked, reward, nameof(OnRewardUnlocked));
+        public static void EmitLanguageChanged(string language)             => _safeInvoke(OnLanguageChanged, language, nameof(OnLanguageChanged));
         public static void EmitRewardGranted(RewardGrant grant)             => _safeInvoke(OnRewardGranted, grant, nameof(OnRewardGranted));
         public static void EmitNotificationsChanged(bool needsAttention)    => _safeInvoke(OnNotificationsChanged, needsAttention, nameof(OnNotificationsChanged));
         public static void EmitEmotionModalRequested()                       => _safeInvoke(OnEmotionModalRequested, nameof(OnEmotionModalRequested));
@@ -117,16 +97,10 @@ namespace Lutra.Core.Events
             OnEmotionRegistered     = null;
             OnCurrentEmotionChanged = null;
             OnStreakUpdated         = null;
-            OnStreakBroken          = null;
-            OnMinigameStarted       = null;
-            OnMinigameCompleted     = null;
             OnScreenChanged         = null;
             OnDiaryEntrySaved       = null;
-            OnCoinsChanged          = null;
-            OnChartPeriodChanged    = null;
             OnSettingsChanged       = null;
-            OnRewardEarned          = null;
-            OnRewardUnlocked        = null;
+            OnLanguageChanged       = null;
             OnRewardGranted         = null;
             OnNotificationsChanged  = null;
             OnEmotionModalRequested = null;

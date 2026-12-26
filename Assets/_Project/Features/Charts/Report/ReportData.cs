@@ -34,6 +34,9 @@ namespace Lutra.Features.Charts
         public bool         DiaryAnalysisEnabled = true;
         public DiaryLexicon Lexicon;
 
+        /// <summary>Diccionario para las entradas en inglés; null = todas se analizan como español.</summary>
+        public DiaryLexicon LexiconEn;
+
         public int? CurrentStreak;
         public int? LongestStreak;
     }

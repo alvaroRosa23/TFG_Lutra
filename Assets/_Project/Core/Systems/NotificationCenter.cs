@@ -6,7 +6,7 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
-using Lutra.Features.Charts;
+using Lutra.Core.Localization;
 
 namespace Lutra.Core.Systems
 {
@@ -116,8 +116,8 @@ namespace Lutra.Core.Systems
             {
                 CreatedAt = DateTime.Now,
                 Type      = NotificationType.Support,
-                Title     = "Recursos de apoyo",
-                Body      = "Si lo necesitas, el 024 te atiende gratis y a cualquier hora. En emergencias, llama al 112.",
+                Title     = StoredText.Of("support.notification.title"),
+                Body      = StoredText.Of("support.notification.body"),
                 Source    = RewardSource.None,
                 SourceRef = trigger
             });

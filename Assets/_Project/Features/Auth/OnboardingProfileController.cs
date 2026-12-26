@@ -7,6 +7,7 @@ using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Systems;
 using Lutra.UI.Theme;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Auth
 {
@@ -108,7 +109,7 @@ namespace Lutra.Features.Auth
                     if (string.IsNullOrWhiteSpace(_view.GetName()) ||
                         string.IsNullOrWhiteSpace(_view.GetSurname()))
                     {
-                        _view.ShowError("Introduce tu nombre y apellido");
+                        _view.ShowError(Loc.T("onboarding.error.name"));
                         return false;
                     }
                     break;
@@ -117,12 +118,12 @@ namespace Lutra.Features.Auth
                     var dob = _view.GetDateOfBirth();
                     if (dob == DateTime.MinValue)
                     {
-                        _view.ShowError("Introduce una fecha válida");
+                        _view.ShowError(Loc.T("onboarding.error.date"));
                         return false;
                     }
                     if ((DateTime.Now - dob).TotalDays < 13 * 365.25)
                     {
-                        _view.ShowError("Debes tener al menos 13 años");
+                        _view.ShowError(Loc.T("onboarding.error.age"));
                         return false;
                     }
                     break;
@@ -134,7 +135,7 @@ namespace Lutra.Features.Auth
                 case 3:
                     if (_view.GetSelectedHobbies().Count == 0)
                     {
-                        _view.ShowError("Selecciona al menos una afición");
+                        _view.ShowError(Loc.T("onboarding.error.hobby"));
                         return false;
                     }
                     break;
@@ -187,7 +188,7 @@ namespace Lutra.Features.Auth
 
                 // Perfil nuevo en Firestore con el saldo inicial. Sin esperar: sin conexión
                 // Firestore lo encola y la pantalla no se queda bloqueada.
-                _ = _safeUploadNewProfile(profile);
+                CloudSync.PushNewProfile(profile);
 
                 Debug.Log("[OnboardingProfileController] Perfil guardado");
 
@@ -197,18 +198,6 @@ namespace Lutra.Features.Auth
             catch (Exception ex)
             {
                 Debug.LogError($"[OnboardingProfileController] _finishOnboarding: {ex.Message}\n{ex.StackTrace}");
-            }
-        }
-
-        private async Task _safeUploadNewProfile(UserProfile profile)
-        {
-            try
-            {
-                await ServiceLocator.Get<FirestoreManager>().SaveUserProfile(profile, includeCoins: true);
-            }
-            catch (Exception ex)
-            {
-                Debug.LogWarning($"[OnboardingProfileController] Firestore no disponible, perfil solo local: {ex.Message}");
             }
         }
     }

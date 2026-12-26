@@ -5,12 +5,17 @@
 ### GameManager
 Singleton, DontDestroyOnLoad, inicialización async de todos los servicios.
 - Inspector: campo `_authManager` (AuthManager), campo `_firestoreManager` (FirestoreManager), array `_allServices` en este orden: `StreakManager, NotificationManager, SettingsManager, ThemeManager, ScreenManager, RewardSystem, EmotionRecommender, MinigameLoader`
-- Restaura perfil desde Firestore si no hay uno local (y descarta un perfil local de otra cuenta)
+- `StartApp`: comprueba la sesión y entra con `SessionFlow.EnterAsync(alwaysWaitForSync: false)`; si no puede leer el perfil, cierra sesión → Login
+
+### SessionFlow (`Core/Systems`)
+Entrada con sesión iniciada, común a `GameManager` (arranque) y `LoginController` (login).
+- Descarta un perfil local de otra cuenta y restaura el perfil desde Firestore si no hay uno local
+- Si Firestore falla devuelve `false` sin navegar. `FirestoreManager.GetUserProfile` lanza en caso de error y solo devuelve `null` si la cuenta no tiene perfil: así un fallo de red no abre el onboarding, que sobrescribiría el perfil y las monedas
 - Llama a `ThemeManager.SetActiveCulture(profile.Culture)` tras confirmar perfil, antes de cualquier `ApplyTheme`
-- Lanza `CloudSync.SyncAllAsync`: la espera si el perfil se acaba de restaurar o no hay check-in local hoy (pudo hacerse en otro dispositivo); si no, en segundo plano
+- Lanza `CloudSync.SyncAllAsync`: la espera si el perfil se acaba de restaurar o no hay check-in local hoy (pudo hacerse en otro dispositivo); si no, en segundo plano (en el login se espera siempre)
 
 ### AppStateMachine
-Estados, `TransitionTo`, `OnStateChanged(AppState prev, AppState next)`, historial con `Stack<AppState>`, propiedad `PreviousState`.
+Estados y `TransitionTo`: único punto de navegación. Orden: `OnExit` de la pantalla actual → `OnEnter` de la nueva (`Show` + `OnScreenFocused`) → `EventBus.OnScreenChanged` (una vez por transición).
 
 ### ServiceLocator
 `Register`, `Get`, `TryGet` (no lanza si no está registrado; para servicios opcionales), `Unregister`, `RegisterByType`, `UnregisterByType`, `Clear`.
@@ -31,11 +36,8 @@ OnCurrentEmotionChanged(EmotionType)        EmitCurrentEmotionChanged(emotion)
 
 // Racha
 OnStreakUpdated(int days)                   EmitStreakUpdated(days)
-OnStreakBroken()                            EmitStreakBroken()
 
 // Minijuegos
-OnMinigameStarted(MinigameType)             EmitMinigameStarted(type)
-OnMinigameCompleted(MinigameSession)        EmitMinigameCompleted(session)   // ⚠ tipo MinigameSession, no MinigameResult
 
 // Navegación
 OnScreenChanged(AppState)                   EmitScreenChanged(state)
@@ -47,17 +49,13 @@ OnDiaryEntrySaved(DiaryEntry)               EmitDiaryEntrySaved(entry)
 OnNavBarVisibilityRequested(bool)           EmitNavBarVisibilityRequested(visible)
 
 // Economía
-OnCoinsChanged(int)                         EmitCoinsChanged(newTotal)
 
 // Informes
-OnChartPeriodChanged(ChartPeriod)           EmitChartPeriodChanged(period)
 
 // Ajustes
 OnSettingsChanged(AppSettings)              EmitSettingsChanged(settings)    // ⚠ tiene parámetro
 
 // Recompensas
-OnRewardEarned(string itemId, RewardType)   EmitRewardEarned(itemId, type)
-OnRewardUnlocked(RewardDefinition)          EmitRewardUnlocked(reward)
 OnRewardGranted(RewardGrant)                EmitRewardGranted(grant)         // toda recompensa nueva → centro de notificaciones
 
 // Centro de notificaciones
@@ -164,7 +162,7 @@ AudioPath e ImagePath **no** se sincronizan (rutas locales del dispositivo).
 
 ### StreakManager
 `GetCurrentStreak`, `GetLongestStreak`, `RegisterCheckIn`, `HasCheckedInToday`.
-- `RegisterCheckIn` detecta rotura, emite `OnStreakUpdated` y `OnStreakBroken`, revisa hitos 7/14/30 días → `EmitRewardEarned("streak_reward_{n}d", RewardType.RoomDecoration)`
+- `RegisterCheckIn` detecta rotura, emite `OnStreakUpdated` y entrega las monedas del día con `RewardSystem.GrantAsync` (más en los hitos 7/14/30 días)
 
 ### RewardSystem
 `CheckAndGrantRewards`, evalúa rachas y check-ins contra `RewardDefinition[]`.
@@ -205,6 +203,7 @@ Preferencias de usuario: notificaciones, apariencia, audio, daltonismo, idioma, 
 - **Pantallas sin usuario** (Splash, Login, Registro, Onboarding; detectadas con `EventBus.OnScreenChanged`): ajustes por defecto, sin filtro de daltonismo, y se borra la copia del dispositivo (era del usuario que cerró sesión; si no, otra cuenta nueva la heredaría).
 - Al pasar a una pantalla con usuario: `_safeLoadUserSettings` carga los del perfil; si el perfil aún no los tiene (usuarios anteriores a esta sincronización), usa los del dispositivo y los sube.
 - Limitación: si se cambian en otro dispositivo con la app ya abierta aquí, se aplican en el siguiente inicio de sesión o apertura.
+- `DeleteAllData()` ("Borrar datos"): deja la cuenta como recién creada. Comprueba la conexión, espera a `CloudSync.WhenIdle()`, borra Firestore (`DeleteUserData`), después SQLite, avisos programados, `PlayerPrefs` y exportaciones temporales, y vuelve al onboarding. Se conservan solo email y contraseña. Si Firestore falla no se toca lo local. Limitación: otro móvil con la sesión abierta conserva su copia local y la volvería a subir al sincronizar.
 - `ExportUserData()` → `Task<string>`: serializa todos los datos del usuario (perfil, registros, diario, partidas, cuestionarios, notificaciones) a `temporaryCachePath/lutra_datos.json` y devuelve la ruta; `SettingsController` la comparte con `FileSharer` (portabilidad, RGPD art. 20).
 
 ---
@@ -267,21 +266,20 @@ Referencias (verificar antes de la memoria):
 
 **Paletas culturales**: Inspector tiene array `_cultureOverrides` (`CultureColorOverride[]`). `SetActiveCulture` selecciona el override activo. `ApplyTheme` llama a `_resolveColors` antes de animar: si hay override con entrada para esa emoción usa sus colores, si no usa los del `EmotionTheme` base. Solo se sobreescriben `primaryColor` y `backgroundColor`; sprite, audio, partículas y duración vienen siempre del `EmotionTheme`. Las 5 paletas (`Core/Data/ScriptableObjects/Culture Overrides/`) tienen los 8 colores. La cultura se elige en el onboarding y no se puede cambiar en Ajustes.
 
-`SetActiveCulture` debe llamarse en los tres puntos de entrada con sesión activa:
-1. `GameManager.StartApp`
-2. `LoginController._navigateAfterAuth`
-3. `OnboardingProfileController._finishOnboarding`
+`SetActiveCulture` debe llamarse en los puntos de entrada con sesión activa:
+1. `SessionFlow.EnterAsync` (arranque y login)
+2. `OnboardingProfileController._finishOnboarding`
 
 ---
 
 ## UI/Screens
 
 ### UIScreen
-Base abstracta con `FadeCanvasGroup`, `Show/Hide`, `OnScreenFocused/Unfocused`.
-- `Show()` fuerza `_canvasGroup.alpha = 1f` antes de marcar `IsVisible = true` — necesario porque `PlayExitAnimation()` deja el alpha en 0 y Unity no lo resetea al reactivar el GameObject.
+Base abstracta con `Show/Hide`, `OnScreenFocused/Unfocused`.
+- `Show()` fuerza `_canvasGroup.alpha = 1f` antes de marcar `IsVisible = true`.
 
 ### ScreenManager
-`NavigateTo`, `NavigateBack`, historial de pantallas.
+Lista `_screens`: al arrancar registra cada pantalla en `AppStateMachine` y la oculta. No navega.
 
 ### MainMenuScreen
 Saludo, barra de racha semanal (lunes-domingo), panel Día/Momento animado.
@@ -307,13 +305,12 @@ Delega en `ChartsController.OpenCharts()`.
 | `CanvasCameraBinder` | Estático. `BindScene(scene, mainCamera)` (Main.unity) y `BindSceneAbove(scene, mainCamera, belowScene)` (minijuegos): pasa los Canvas raíz a *Screen Space - Camera* (plano a 1 unidad) **siempre con la cámara de `Main`** y añade su capa a la *Culling Mask* (en Overlay daba igual). Los Canvas de un minijuego suben por encima del Canvas más alto de `Main` conservando su orden relativo. Una cámara propia de minijuego (BreathJump) no se usa para la UI: pinta el mundo en una RenderTexture que muestra una `RawImage` de su Canvas. Escribe un log por Canvas. Lo llaman `GameManager.Start` (en `Awake` la escena aún no cuenta como cargada) y `MinigameLoader.LoadMinigame` |
 | `ThemedGraphic` (`UI/Theme/`) | Tiñe su `Graphic` con el color del tema (incluida la paleta cultural) siguiendo la transición. `_slot` (Primary / Background), `_strength` (0 = blanco … 1 = color completo), `_alpha`. Dos usos: **capa teñible** del arte de fondo (diseño entrega esa capa en blanco o tonos claros; strength 1, alpha 1) o **velo** (Image lisa sobre el arte, debajo del contenido, sin Raycast Target; alpha 0,15-0,3). Al activarse aplica el color actual (`ThemeManager.CurrentPrimary`) |
 | `SelectionStyle` (`UI/Theme/`) | Estático. **Único color de "opción elegida" de toda la app**: `Fill` (verde 0,4/0,8/0,6) con texto `Text` (blanco). `ApplyFill(graphic, selected, normalColor)` para botones y píldoras (emociones del check-in y del post-minijuego, opciones del WHO-5, periodos de exportación); `ApplyIcon(image, selected, anySelected)` para iconos con color propio (caritas de ánimo): no se tiñen, la elegida crece (×1,12) y las demás se atenúan (alfa 0,45). Ninguna pantalla guarda su propio color de elegido. Excepción: las pestañas de la Zona Segura (navegación, no opciones) usan `_tabSelectedColor` |
+| `UIContainer` | Estático. `Clear(container, keep)`: vacía un contenedor relleno por código (desactiva antes de destruir) |
 | `HeatmapCell` | Celda del calendario y muestra de leyenda: color, marca X de "sin registro" y texto opcional; `Setup(color, noRecord, label)` |
 | `StatsBarRow` | Fila de barra horizontal (etiqueta, `Image` Filled, valor); `Setup(label, fraction, value, color)` |
 | `FileSharer` | `Share(paths, subject, text)`: menú nativo con NativeShare (`NATIVE_SHARE`); en el editor abre la carpeta |
 | `SupportDialog` | Singleton (GameObject siempre activo, hijo `_panel`); `ShowAlert()` (protocolo de apoyo) y `ShowResources()` (Ajustes, notificación de apoyo); botones 024 / 112 con `tel:` |
 | `ToggleColorChanger` | Cambia color de fondo de un Toggle según su estado |
-| `GreetingAnimator` | Fade in del texto de saludo sobre el color del label |
-| `StreakIconController` | Icono de día con estados: completado/hoy-pendiente (pulso naranja)/inactivo |
 | `StreakIconPrefabSetup` | `SetState(bool completed, bool todayPending)` y `SetMissed()`. Hecho y fallado usan los sprites `_completedSprite` (`YES_ICON`) y `_missedSprite` (`NO_ICON`); hoy pendiente = círculo naranja y vacío = círculo gris. Sin texto (antes "OK", "o", "X") |
 | `PasswordVisibilityToggle` | En un `Button`: muestra u oculta la contraseña de `_inputs` (texto "Ver"/"Ocultar" o icono con dos sprites). `SetVisible(bool)`; empieza oculta |
 | `SpriteFrameAnimator` | Animación por fotogramas en bucle sobre una `Image` (`_frames`, `_framesPerSecond`, `_pauseBetweenLoops`; tiempo sin escalar). Con `_keepPixelScale` (por defecto) los fotogramas recortados de distinto tamaño se pintan a la misma escala y alineados abajo en el centro (en una caja fija los anchos se veían más pequeños). La usa la nutria del menú |

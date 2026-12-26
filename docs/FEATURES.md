@@ -3,7 +3,7 @@
 ## Features/Auth
 
 ### LoginController + LoginScreen + LoginView
-- Tras login correcto con perfil: llama a `ThemeManager.SetActiveCulture(profile.Culture)`, `CloudSync.SyncAllAsync` (todo: diario, emociones, partidas, estrellas, inventario, monedas, preferencias) → comprueba check-in → navega
+- Tras login correcto entra con `SessionFlow.EnterAsync` (si Firestore falla: cierra sesión y avisa, sin abrir el onboarding). Con perfil: llama a `ThemeManager.SetActiveCulture(profile.Culture)`, `CloudSync.SyncAllAsync` (todo: diario, emociones, partidas, estrellas, inventario, monedas, preferencias) → comprueba check-in → navega
 - Perfil local de otra cuenta → `DeleteAllData` antes de restaurar
 - `OpenLogin` → `LoginView.ClearAll()`: email y contraseña vacíos al entrar (nunca se ven los del último usuario) y contraseña oculta.
 - Botón **Ver / Ocultar** dentro del campo de contraseña: `PasswordVisibilityToggle` (`UI/Components`), asignado en `LoginView._passwordToggle`.
@@ -13,7 +13,7 @@ Registro Firebase → navega a OnboardingProfile. `OpenRegister` vacía los camp
 - **Registro a medias** (`RegistrationFlow`): la cuenta de Firebase se crea aquí, pero el registro termina al aceptar el consentimiento. Atrás en el primer paso del onboarding o "No acepto" en el consentimiento → `RegistrationFlow.CancelAsync()` borra la cuenta recién creada (datos locales, perfil de Firestore y usuario de Auth, reautenticando con las credenciales que `AuthManager` guarda solo en memoria) para que el email quede libre. Una cuenta sin perfil que llega por el login o al abrir la app solo cierra sesión (podría tener datos en Firestore que no se han podido leer).
 
 ### OnboardingProfileController + Screen + View
-5 pasos: nombre/apellido, fecha de nacimiento, cultura, hobbies, resumen; guarda en SQLite y crea el perfil en Firestore con el saldo inicial (`SaveUserProfile(profile, includeCoins: true)`, sin esperar).
+5 pasos: nombre/apellido, fecha de nacimiento, cultura, hobbies, resumen; guarda en SQLite y crea el perfil en Firestore con el saldo inicial (`CloudSync.PushNewProfile`, sin esperar).
 - `OpenOnboarding` → `OnboardingProfileView.ResetAll()`: campos vacíos, primera cultura marcada y **ninguna afición marcada** (en la escena estaban todas a `isOn`, por eso "elige al menos una" no frenaba).
 - Aficiones: 18 toggles en `Step3/HobbiesGrid`, en el mismo orden que `_hobbyTypes` (Deporte = `Fitness`, Cine, Videojuegos, Lectura, Música, Pintura, Fotografía, Escritura, Cocina, Manualidades, Jardinería, Idiomas = `Languages`, Baile, Meditación, Viajes, Pasear = `Hiking`, Teatro, Voluntariado). Si se añade o reordena un toggle, actualizar `_hobbyTypes` en el Inspector.
 - `_finishOnboarding`: llama a `ThemeManager.SetActiveCulture(profile.Culture)` tras guardar el perfil, antes de navegar a `EmotionCheck`
@@ -34,7 +34,7 @@ DTO temporal entre pasos del onboarding.
 - `OpenDayCheck()` / `OpenMomentCheck()` — puntos de entrada diferenciados
 - Tras guardar un check-in de Día: `SupportProtocol.CheckLowMoodStreak()` (protocolo de apoyo)
 - `OnConfirmClicked`: si `IsMorningCheck=true` y existe registro de hoy → `UpdateEmotion`; si no → `RegisterCheckIn`; si `IsMorningCheck=false` → `SaveEmotion` sin tocar racha
-- Marca el último check-in en Firestore (`SaveLastCheckIn`, sin esperar; el registro completo lo sube DataRepository) y emite `EmitEmotionRegistered` + `EmitCurrentEmotionChanged` (después de transición a MainMenu para que la pantalla ya esté suscrita)
+- Marca el último check-in en Firestore (`CloudSync.PushLastCheckIn`, sin esperar; el registro completo lo sube DataRepository) y emite `EmitEmotionRegistered` + `EmitCurrentEmotionChanged` (después de transición a MainMenu para que la pantalla ya esté suscrita)
 
 ### EmotionCheckView
 Tags de emoción como radio buttons (seleccionar uno deselecciona los demás de ambos contenedores).
@@ -46,8 +46,8 @@ Por eso `SelectedEmotionTags` contiene solo la emoción elegida (repite `Emotion
 ### EmotionTagButton
 Tag seleccionable reutilizable.
 
-### EmotionCheckData / EmotionRecommender
-IService, ScriptableObject.
+### EmotionRecommender
+Servicio.
 
 ---
 
@@ -73,9 +73,6 @@ Delega en `DiaryController.OpenDiary()` al enfocarse.
 
 ### DiaryEntryCard
 `SetupCard(entry, moodIcon)`; muestra título, fecha, preview (80 chars) y la **carita del ánimo de ese día** (`_emotionDot`; oculta si ese día no hubo check-in). La tarjeta **no** es pulsable: botones `_editButton` / `_deleteButton` a la izquierda de la carita → `OnEditClicked` / `OnDeleteClicked`.
-
-### DiaryEntryPromptData
-ScriptableObject con 10 prompts de escritura.
 
 ---
 
@@ -175,9 +172,6 @@ Eventos: `OnBuyRequested`, `OnBuyConfirmed`, `OnBuyCancelled`, `OnPlaceRequested
 - WHO-5 completado: +20 monedas (`Who5Controller`, `Who5Questionnaire.CoinReward`)
 - Tabla completa con condiciones: `docs/METRICS.md` §5
 
-### MascotCustomizer
-12 colores de plumas predefinidos, accesorios por itemId; persiste en `UserProfile.Preferences` con claves `"featherColorIndex"` y `"mascotAccessoryId"`; restaura al cargar con `LoadSavedCustomization()`.
-
 ---
 
 ## Features/MainMenu
@@ -213,7 +207,7 @@ UI del selector; campos serializados:
 - Tiempo del panel de detalle: "Tiempo Estimado: 3m"; etiquetas con `MinigameTag.ToDisplayName()` (con tildes)
 - `PanelDetail` en `Main.unity`: anclado al centro, alto según el contenido (`ContentSizeFitter` vertical, sin hueco bajo "Cerrar"); `RowStats` es un `VerticalLayoutGroup` con tiempo y récord en dos líneas (890×50, centradas) ; la descripción y las etiquetas también van centradas (`ContainerTags`, *Child Alignment* Middle Center)
 - El código **no** toca el `RectTransform` del Scroll View (el antiguo filtro le ponía `offsetMax = (0, -160)` al abrir la pantalla y lo desplazaba a la derecha, encima de la barra de búsqueda)
-- `_clearContainer` y `_populateContainer` siguen el patrón de layout obligatorio (ver CLAUDE.md)
+- `UIContainer.Clear` y `_populateContainer` siguen el patrón de layout obligatorio (ver CLAUDE.md)
 
 ### MinigameCard
 Card individual; campos: `_logoImage`, `_nameLabel`, `_timeNumberLabel`, `_timeUnitLabel`, `_tagsContainer`, `_tagPrefab`, `_cardButton`, `_lockedSprite`; método `Setup(MinigameDefinition, Action onClicked)`.
@@ -222,7 +216,7 @@ Imágenes: `MinigameDefinition.logo` = icono de la tarjeta (`logo_*.png`, 195×1
 
 ### PostMinigameScreen
 Pantalla post-minijuego; `AppState.MinigameActive`.
-- En `OnScreenFocused` lee `MinigameLoader.LastOutcome` (`MinigameOutcome`: sesión ya guardada, nombre, récord previo, `IsNewRecord`, monedas). No depende de `EventBus.OnMinigameCompleted`, que se emite cuando la pantalla aún está desactivada.
+- En `OnScreenFocused` lee `MinigameLoader.LastOutcome` (`MinigameOutcome`: sesión ya guardada, nombre, récord previo, `IsNewRecord`, monedas).
 - Campos: `_titleLabel`, `_scoreLabel` ("Puntuación: N", 0-100), `_recordLabel`, `_newRecordBadge` (GameObject), `_durationLabel` (`ChartsCalculator.FormatDuration`), `_coinsLabel`, `_messageLabel` (mensaje según `EmotionBefore`)
 - Botones de emoción (`_emotionButtons` + `_emotionTypes`, mismo índice) → guarda `EmotionAfter` con `DataRepository.UpdateMinigameSession` y resalta el seleccionado
 - `_playAgainButton` → `TransitionTo(Minigames)` + `MinigameLoader.LoadMinigame` (con la emoción elegida o la previa); `_backButton` → `TransitionTo(Minigames)`
@@ -264,7 +258,7 @@ Motor de métricas (`docs/METRICS.md` §4).
 - `ReportExporter.ExportAsync(period, includeNotes, includeCsv)`: genera PDF y ZIP (UTF-8 con BOM) en `temporaryCachePath/LutraExport` (borra la exportación anterior). `ExportPeriod`: 7 días, 30 días, 3 meses, todo.
 - `ExportPanelView` + `ReportExportController`: panel con periodo, "Incluir notas y diario" (desmarcado) e "Incluir datos en bruto (CSV)" (marcado); genera y abre el menú de compartir (`FileSharer`). El periodo por defecto sigue al de la pantalla.
 
-### WeeklySummaryBuilder
+### WeeklySummaryBuilder (`Core/Systems/`)
 Clase pura: texto del resumen semanal del centro de notificaciones (`docs/NOTIFICATION_CENTER.md` §9).
 
 ---
@@ -295,7 +289,7 @@ Clase pura: `GroupLabel(createdAt, today)` y `TimeText(createdAt, today)`.
 
 Cuestionario de bienestar WHO-5 (`AppState.Who5`). Especificación en `docs/PROFESSIONAL_REPORT.md` §3.
 
-### Who5Questionnaire
+### Who5Questionnaire (`Core/Systems/`)
 Clase pura: `Items`, `Options` (etiqueta + valor 5…0), `RawScore`, `ToIndex`, `GetAvailableSince(profileCreated, lastCompletedAt, today)`, `NextAvailableDate`, `NotificationRemoteId` / `TryParseAvailableSince`, constantes (`IntervalDays` 14, `CoinReward` 20, puntos de corte 50 / 28 / 10).
 
 ### Who5Screen
@@ -331,12 +325,6 @@ Consentimiento de datos de salud (`AppState.Consent`). Especificación en `docs/
 
 ---
 
-## Features/Onboarding (legacy)
-
-`OnboardingScreen` — flujo legacy sin Firebase, mantener por compatibilidad.
-
----
-
 ## Minigames (base)
 
 ### IMinigame
@@ -346,4 +334,4 @@ Interfaz: `Type`, `IsPlaying`, `Initialize(EmotionType)`, `StartGame/PauseGame/R
 Clase base abstracta; implementa `IMinigame`; campos protegidos `_emotionBefore`, `_startTime`, `_isPlaying`, `_result`; método protegido `BuildResult(float relaxationScore, bool completed, Dictionary<string,float> metrics = null)`.
 
 ### MinigameLoader
-Carga escena aditiva → busca `IMinigame` → `Initialize` → `StartGame` → `OnGameCompleted` → consulta récord previo → guarda `MinigameSession` en BD → `EmitMinigameCompleted` → monedas → `LastOutcome` → descarga escena → `TransitionTo(MinigameActive)` (PostMinigameScreen).
+Carga escena aditiva → busca `IMinigame` → `Initialize` → `StartGame` → `OnGameCompleted` → consulta récord previo → guarda `MinigameSession` en BD → monedas → `LastOutcome` → descarga escena → `TransitionTo(MinigameActive)` (PostMinigameScreen).

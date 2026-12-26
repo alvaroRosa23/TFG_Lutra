@@ -4,6 +4,7 @@ using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Systems;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Auth
 {
@@ -46,13 +47,13 @@ namespace Lutra.Features.Auth
                     string.IsNullOrWhiteSpace(password) ||
                     string.IsNullOrWhiteSpace(confirmPassword))
                 {
-                    _view.ShowError("Rellena todos los campos");
+                    _view.ShowError(Loc.T("form.error.empty"));
                     return;
                 }
 
                 if (password != confirmPassword)
                 {
-                    _view.ShowError("Las contraseñas no coinciden");
+                    _view.ShowError(Loc.T("register.error.mismatch"));
                     return;
                 }
 
@@ -76,7 +77,7 @@ namespace Lutra.Features.Auth
             catch (Exception ex)
             {
                 _view.SetLoading(false);
-                _view.ShowError("Error inesperado");
+                _view.ShowError(Loc.T("common.error.unexpected"));
                 Debug.LogError($"[RegisterController] OnRegisterClicked: {ex.Message}\n{ex.StackTrace}");
             }
         }

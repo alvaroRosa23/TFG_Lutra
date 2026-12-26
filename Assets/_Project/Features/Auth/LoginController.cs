@@ -2,16 +2,15 @@ using System;
 using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Architecture;
-using Lutra.Core.Data.Persistence;
 using Lutra.Core.Systems;
-using Lutra.UI.Theme;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Auth
 {
     /// <summary>
     /// Controlador de la pantalla de login.
     /// Orquesta la lógica de autenticación entre LoginView y AuthManager,
-    /// y decide el estado de navegación tras un login correcto.
+    /// y tras un login correcto entra en la app con SessionFlow.
     /// </summary>
     public class LoginController : MonoBehaviour
     {
@@ -22,10 +21,8 @@ namespace Lutra.Features.Auth
         // ── Servicios (lazy) ───────────────────────────────────────────
 
         private AuthManager _authManager;
-        private ThemeManager _themeManager;
 
-        private AuthManager  AuthManagerService  => _authManager  ??= ServiceLocator.Get<AuthManager>();
-        private ThemeManager ThemeManagerService => _themeManager ??= ServiceLocator.Get<ThemeManager>();
+        private AuthManager AuthManagerService => _authManager ??= ServiceLocator.Get<AuthManager>();
 
         // ── Unity lifecycle ────────────────────────────────────────────
 
@@ -58,7 +55,7 @@ namespace Lutra.Features.Auth
 
                 if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
                 {
-                    _view.ShowError("Rellena todos los campos");
+                    _view.ShowError(Loc.T("form.error.empty"));
                     return;
                 }
 
@@ -72,12 +69,16 @@ namespace Lutra.Features.Auth
                     return;
                 }
 
-                await _navigateAfterAuth();
+                if (!await SessionFlow.EnterAsync(alwaysWaitForSync: true))
+                {
+                    AuthManagerService.Logout();
+                    _view.ShowError(Loc.T("login.error.profile"));
+                }
             }
             catch (Exception ex)
             {
                 _view.SetLoading(false);
-                _view.ShowError("Error inesperado");
+                _view.ShowError(Loc.T("common.error.unexpected"));
                 Debug.LogError($"[LoginController] OnLoginClicked: {ex.Message}\n{ex.StackTrace}");
             }
         }
@@ -100,7 +101,7 @@ namespace Lutra.Features.Auth
 
                 if (string.IsNullOrWhiteSpace(email))
                 {
-                    _view.ShowError("Introduce tu email primero");
+                    _view.ShowError(Loc.T("login.error.email_first"));
                     return;
                 }
 
@@ -109,85 +110,16 @@ namespace Lutra.Features.Auth
                 _view.SetLoading(false);
 
                 if (success)
-                    _view.ShowError("Email de recuperación enviado", isSuccess: true);
+                    _view.ShowError(Loc.T("login.reset_sent"), isSuccess: true);
                 else
                     _view.ShowError(error);
             }
             catch (Exception ex)
             {
                 _view.SetLoading(false);
-                _view.ShowError("Error inesperado");
+                _view.ShowError(Loc.T("common.error.unexpected"));
                 Debug.LogError($"[LoginController] OnForgotPasswordClicked: {ex.Message}\n{ex.StackTrace}");
             }
-        }
-
-        // ── Métodos privados ───────────────────────────────────────────
-
-        /// <summary>
-        /// Tras un login correcto decide el siguiente estado:
-        ///   - Perfil local de otra cuenta → se borran los datos locales.
-        ///   - Sin perfil local → intenta restaurarlo desde Firestore.
-        ///   - Sin perfil en ningún lado → OnboardingProfile.
-        ///   - Con perfil → sincroniza todo con Firestore (CloudSync) y va a MainMenu si ya hizo
-        ///     el check-in de hoy (en este u otro dispositivo) o a EmotionCheck si no.
-        /// </summary>
-        private async Task _navigateAfterAuth()
-        {
-            var repo    = ServiceLocator.Get<DataRepository>();
-            var profile = await repo.GetUserProfile();
-
-            // Si el perfil local pertenece a otra cuenta, descartar datos locales
-            if (profile != null &&
-                !string.IsNullOrEmpty(profile.FirebaseUserId) &&
-                profile.FirebaseUserId != AuthManagerService.CurrentUserId)
-            {
-                Debug.Log("[LoginController] Perfil local de otra cuenta → limpiando datos locales.");
-                await repo.DeleteAllData();
-                profile = null;
-            }
-
-            // Sin perfil local, intentar restaurar desde Firestore
-            if (profile == null)
-            {
-                try
-                {
-                    Debug.Log("[LoginController] Sin perfil local, buscando en Firestore...");
-                    var firestoreProfile = await ServiceLocator.Get<FirestoreManager>()
-                        .GetUserProfile(AuthManagerService.CurrentUserId);
-
-                    if (firestoreProfile != null)
-                    {
-                        await repo.SaveUserProfile(firestoreProfile, sync: false);
-                        profile = firestoreProfile;
-                        Debug.Log("[LoginController] Perfil restaurado desde Firestore.");
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogWarning($"[LoginController] No se pudo consultar Firestore: {ex.Message}");
-                }
-            }
-
-            if (profile == null)
-            {
-                Debug.Log("[LoginController] Login correcto, sin perfil → OnboardingProfile.");
-                AppStateMachine.Instance.TransitionTo(AppState.OnboardingProfile);
-                return;
-            }
-
-            // Aplicar paleta cultural del perfil del usuario
-            ThemeManagerService.SetActiveCulture(profile.Culture);
-
-            await CloudSync.SyncAllAsync(repo);
-
-            bool checkedInToday = await ServiceLocator.Get<StreakManager>().HasCheckedInToday();
-            if (checkedInToday)
-                Debug.Log($"[LoginController] {profile.Name} ya hizo check-in → MainMenu.");
-            else
-                Debug.Log($"[LoginController] Bienvenido de nuevo, {profile.Name} → EmotionCheck.");
-
-            // Sin consentimiento de datos de salud pasa antes por la pantalla de consentimiento
-            await ConsentGate.ContinueTo(checkedInToday ? AppState.MainMenu : AppState.EmotionCheck);
         }
     }
 }

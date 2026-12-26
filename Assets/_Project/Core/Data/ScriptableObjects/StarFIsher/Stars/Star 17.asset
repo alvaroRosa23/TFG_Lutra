@@ -18,7 +18,7 @@ MonoBehaviour:
   isStreakSpecial: 0
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  weight: 1.1+0.9 masas solares
+  weight: 1,1+0,9 masas solares
   age: "2500M a\xF1os"
   description: "Gemela son dos estrellas que nacieron juntas, en la misma nube. Con
     el tiempo se alejaron tanto que tardan siglos en verse de cerca. Aun as\xED,

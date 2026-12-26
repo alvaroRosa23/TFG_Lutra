@@ -5,6 +5,7 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
+using Lutra.Core.Localization;
 
 namespace Lutra.Core.Systems
 {
@@ -65,8 +66,7 @@ namespace Lutra.Core.Systems
         /// <summary>
         /// Registra un check-in emocional, calcula la nueva racha y emite los eventos correspondientes.
         /// - EmitStreakUpdated con la racha actual.
-        /// - EmitStreakBroken si el usuario no registró emoción ayer.
-        /// - EmitRewardEarned en hitos de 7, 14 y 30 días.
+        /// - RewardSystem.GrantAsync con las monedas del día (más en los hitos de 7, 14 y 30 días).
         /// </summary>
         public async Task RegisterCheckIn(EmotionRecord record)
         {
@@ -84,7 +84,6 @@ namespace Lutra.Core.Systems
             if (hadPreviousActivity && newStreak == 1 && previousStreak > 1)
             {
                 Debug.Log($"[StreakManager] Racha rota. Era {previousStreak} días.");
-                EventBus.EmitStreakBroken();
             }
 
             // Notificar racha actualizada
@@ -97,45 +96,16 @@ namespace Lutra.Core.Systems
                       : newStreak == 30 ? 100
                       : 5;
 
-            await Repository.AddCoins(coins);
-            var profile = await Repository.GetUserProfile();
-            EventBus.EmitCoinsChanged(profile?.Coins ?? 0);
-
-            Debug.Log($"[StreakManager] Monedas ganadas por check-in: {coins}");
-
             bool milestone = Array.IndexOf(StreakMilestones, newStreak) >= 0;
-            EventBus.EmitRewardGranted(new RewardGrant
+            await RewardSystem.GrantAsync(new RewardGrant
             {
                 Source    = milestone ? RewardSource.StreakMilestone : RewardSource.CheckIn,
                 Coins     = coins,
-                Title     = milestone ? $"¡Racha de {newStreak} días!" : "Check-in del día",
-                Body      = $"+{coins} monedas",
+                Title     = milestone ? StoredText.Of("reward.streak.title", ("n", newStreak)) : StoredText.Of("reward.checkin.title"),
+                Body      = StoredText.Plural("units.coins_plus", coins),
                 SourceRef = newStreak.ToString()
             });
-
-            // Comprobar hitos y emitir recompensas de decoración
-            _checkMilestoneRewards(newStreak);
-        }
-
-        // ── Métodos privados ───────────────────────────────────────────
-
-        /// <summary>
-        /// Comprueba si la racha actual coincide con algún hito y emite la recompensa correspondiente.
-        /// </summary>
-        private void _checkMilestoneRewards(int streak)
-        {
-            foreach (int milestone in StreakMilestones)
-            {
-                if (streak == milestone)
-                {
-                    string itemId         = $"streak_reward_{milestone}d";
-                    RewardType rewardType = RewardType.RoomDecoration;
-
-                    Debug.Log($"[StreakManager] ¡Hito de racha alcanzado! {milestone} días → {itemId}");
-                    EventBus.EmitRewardEarned(itemId, rewardType);
-                    break;
-                }
-            }
+            Debug.Log($"[StreakManager] Monedas ganadas por check-in: {coins}");
         }
     }
 }

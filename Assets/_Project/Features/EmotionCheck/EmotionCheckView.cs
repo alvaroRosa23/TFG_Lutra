@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,6 +7,7 @@ using TMPro;
 using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.UI.Theme;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.EmotionCheck
 {
@@ -106,8 +106,7 @@ namespace Lutra.Features.EmotionCheck
         public void SetDate(DateTime date)
         {
             if (_dateLabel != null)
-                _dateLabel.text = date.ToString("dd MMMM  HH:mm",
-                    new CultureInfo("es-ES"));
+                _dateLabel.text = Loc.T("checkin.date", ("date", date));
         }
 
         public void ResetAll()

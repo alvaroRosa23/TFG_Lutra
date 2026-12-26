@@ -3,8 +3,6 @@ using UnityEngine;
 using Lutra.Core.Audio;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Systems;
-using Lutra.Core.Data.Models;
-using Lutra.UI.Theme;
 using Lutra.UI.Components;
 
 namespace Lutra.Core.Architecture
@@ -112,14 +110,11 @@ namespace Lutra.Core.Architecture
 
         /// <summary>
         /// Decide el flujo inicial:
-        /// - Sin perfil guardado → Onboarding (primera ejecución).
-        /// - Con perfil y check-in ya hecho hoy → MainMenu directamente.
-        /// - Con perfil y sin check-in hoy → EmotionCheck.
+        /// - Sin sesión válida → Login.
+        /// - Con sesión → SessionFlow (onboarding, check-in o menú principal).
         /// </summary>
         public async Task StartApp()
         {
-            var profile = await _dataRepository.GetUserProfile();
-
             // 1. Sin sesión de Firebase → pantalla de login/registro
             if (!_authManager.IsLoggedIn)
             {
@@ -141,67 +136,13 @@ namespace Lutra.Core.Architecture
                 return;
             }
 
-            // 3. Perfil local de otra cuenta (no debería pasar: el login ya lo limpia) → descartarlo
-            if (profile != null &&
-                !string.IsNullOrEmpty(profile.FirebaseUserId) &&
-                profile.FirebaseUserId != _authManager.CurrentUserId)
+            // 3. Perfil, sincronización y pantalla de entrada
+            if (!await SessionFlow.EnterAsync(alwaysWaitForSync: false))
             {
-                Debug.Log("[GameManager] Perfil local de otra cuenta → limpiando datos locales.");
-                await _dataRepository.DeleteAllData();
-                profile = null;
+                Debug.LogWarning("[GameManager] No se pudo comprobar el perfil → Login.");
+                _authManager.Logout();
+                _appStateMachine.TransitionTo(AppState.Login);
             }
-
-            // 4. Sin perfil local: intentar restaurar desde Firestore
-            bool restoredProfile = false;
-            if (profile == null)
-            {
-                try
-                {
-                    UserProfile firestoreProfile = await _firestoreManager
-                        .GetUserProfile(_authManager.CurrentUserId);
-
-                    if (firestoreProfile != null)
-                    {
-                        await _dataRepository.SaveUserProfile(firestoreProfile, sync: false);
-                        profile = firestoreProfile;
-                        restoredProfile = true;
-                        Debug.Log("[GameManager] Perfil restaurado desde Firestore.");
-                    }
-                }
-                catch (System.Exception ex)
-                {
-                    Debug.LogWarning($"[GameManager] No se pudo consultar Firestore: {ex.Message}");
-                }
-            }
-
-            // 5. Sigue sin perfil local → completar onboarding
-            if (profile == null)
-            {
-                Debug.Log("[GameManager] Sin perfil → OnboardingProfile.");
-                _appStateMachine.TransitionTo(AppState.OnboardingProfile);
-                return;
-            }
-
-            // 6. Sesión y perfil listos → activar paleta cultural y sincronizar con Firestore.
-            //    Si hay que decidir con datos remotos (perfil recién restaurado o sin check-in
-            //    local hoy, que pudo hacerse en otro dispositivo) se espera a la sincronización;
-            //    si no, se hace en segundo plano para no retrasar la entrada.
-            ServiceLocator.Get<ThemeManager>().SetActiveCulture(profile.Culture);
-            var streakManager   = ServiceLocator.Get<StreakManager>();
-            bool checkedInToday = await streakManager.HasCheckedInToday();
-
-            if (restoredProfile || !checkedInToday)
-            {
-                await CloudSync.SyncAllAsync(_dataRepository);
-                checkedInToday = await streakManager.HasCheckedInToday();
-            }
-            else
-            {
-                _ = CloudSync.SyncAllAsync(_dataRepository);
-            }
-
-            // Sin consentimiento de datos de salud pasa antes por la pantalla de consentimiento
-            await ConsentGate.ContinueTo(checkedInToday ? AppState.MainMenu : AppState.EmotionCheck);
         }
 
         // ── Métodos privados ───────────────────────────────────────────

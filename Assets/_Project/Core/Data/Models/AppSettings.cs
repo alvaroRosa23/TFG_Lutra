@@ -42,8 +42,8 @@ namespace Lutra.Core.Data.Models
 
         // ── Accesibilidad / Sistema ────────────────────────────────────
 
-        /// <summary>Código ISO del idioma de la interfaz (ej. "es", "en").</summary>
-        public string Language        { get; set; } = "es";
+        /// <summary>Idioma elegido por el usuario ("es", "en"); vacío = no ha elegido, el del móvil.</summary>
+        public string Language        { get; set; } = "";
         public bool   HapticsEnabled  { get; set; } = true;
         public bool   FaceIDEnabled   { get; set; } = false;
 
@@ -96,7 +96,7 @@ namespace Lutra.Core.Data.Models
                 ReduceAnimations     = PlayerPrefs.GetInt(K_REDUCE_ANIM,     0) == 1,
                 FontSize             = PlayerPrefs.GetInt(K_FONT_SIZE,       1),
                 HighContrast         = PlayerPrefs.GetInt(K_HIGH_CONTRAST,   0) == 1,
-                Language             = PlayerPrefs.GetString(K_LANGUAGE,     "es"),
+                Language             = PlayerPrefs.GetString(K_LANGUAGE,     ""),
                 HapticsEnabled       = PlayerPrefs.GetInt(K_HAPTICS,         1) == 1,
                 FaceIDEnabled        = PlayerPrefs.GetInt(K_FACEID,          0) == 1,
                 MusicVolume          = PlayerPrefs.GetFloat(K_MUSIC_VOLUME,  1f),

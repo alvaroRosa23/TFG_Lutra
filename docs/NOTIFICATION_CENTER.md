@@ -110,7 +110,7 @@ Cada punto que entrega una recompensa emite el evento **justo después** de guar
 
 Las ventas en la Zona Segura **no** generan notificación (no son recompensas).
 
-> **Bug existente:** en los hitos de racha `StreakManager` emite `EmitRewardEarned("streak_reward_{n}d")`, pero ningún sistema escucha ese evento ni existen esos ítems, así que **la decoración nunca se entrega**. La notificación del hito solo menciona las monedas. Ver `docs/BUGS.md`.
+> **Bug existente:** no existen los ítems `streak_reward_{n}d` de los hitos de racha, así que **la decoración nunca se entrega**. La notificación del hito solo menciona las monedas. Ver `docs/BUGS.md`.
 
 ---
 
@@ -177,7 +177,7 @@ MostrarExclamación = existe anclada sin resolver  ||  existe no anclada sin lee
 - Páginas de 30 (`NotificationCenter.PageSize`); se pide una más para saber si hay otra página.
 - Iconos opcionales por tipo/origen en `NotificationsView` (si se dejan vacíos se usa el del prefab).
 - La barra inferior se oculta en esta pantalla (`BottomNavBar`), como en Ajustes.
-- Contenedores con el patrón obligatorio `_clearContainer` / rebuild de CLAUDE.md.
+- Contenedores con el patrón obligatorio `UIContainer.Clear` / rebuild de CLAUDE.md.
 
 ---
 
@@ -218,7 +218,7 @@ void                        RefreshAttention();     // recalcula y emite la "!"
 
 ## 9. Resumen semanal
 
-Sustituye a `ChartsController.GenerateWeeklyReport()`, que no se usaba. Lo construye `WeeklySummaryBuilder` (`Features/Charts/`, clase pura con tests).
+Sustituye a `ChartsController.GenerateWeeklyReport()`, que no se usaba. Lo construye `WeeklySummaryBuilder` (`Core/Systems/`, clase pura con tests).
 
 - **Cuándo:** `NotificationCenter.CheckWeeklySummary()` al enfocar el menú principal. Resume la semana anterior (lunes–domingo) si aún no existe su notificación (`RemoteId = "weekly-{lunes}"`).
 - **Requisito:** al menos **3 check-ins de Día** del usuario en esa semana (sin placeholders). Si no, no se publica.

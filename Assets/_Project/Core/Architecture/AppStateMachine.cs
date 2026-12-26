@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Lutra.Core.Events;
-using Lutra.UI.Screens;
 
 namespace Lutra.Core.Architecture
 {
@@ -30,11 +28,10 @@ namespace Lutra.Core.Architecture
 
     /// <summary>
     /// Máquina de estados global de la aplicación.
-    /// Gestiona las transiciones entre secciones principales y notifica cambios vía EventBus.
+    /// Único punto de navegación: oculta la pantalla actual, muestra la nueva y emite
+    /// EventBus.OnScreenChanged (una vez por transición).
     ///
-    /// Añadir un estado:
-    ///   1. Crear clase que implemente IAppState.
-    ///   2. Registrarla con RegisterState() antes de llamar a TransitionTo().
+    /// Añadir un estado: crear su UIScreen y añadirla a ScreenManager, que la registra al arrancar.
     /// </summary>
     public class AppStateMachine : MonoBehaviour
     {
@@ -47,18 +44,8 @@ namespace Lutra.Core.Architecture
         /// <summary>Estado actualmente activo.</summary>
         public AppState CurrentState { get; private set; }
 
-        /// <summary>Estado inmediatamente anterior al actual. Igual a CurrentState si no hubo transición previa.</summary>
-        public AppState PreviousState => _stateHistory.Count > 0 ? _stateHistory.Peek() : CurrentState;
-
-        /// <summary>
-        /// Disparado justo después de cada transición.
-        /// Parámetros: estado anterior, estado nuevo.
-        /// </summary>
-        public event Action<AppState, AppState> OnStateChanged;
-
         private Dictionary<AppState, IAppState> _states;
         private IAppState _activeState;
-        private readonly Stack<AppState> _stateHistory = new Stack<AppState>();
 
         // ── Unity lifecycle ────────────────────────────────────────────
 
@@ -102,17 +89,11 @@ namespace Lutra.Core.Architecture
         {
             if (newState == CurrentState && _activeState != null)
             {
-                var screen = _activeState as UIScreen;
-                if (screen != null && !screen.IsVisible)
-                {
-                    _activeState.OnEnter();
-                    return;
-                }
+                if (!_activeState.IsVisible) _activeState.Show();
                 return;
             }
 
             var previousState = CurrentState;
-            _stateHistory.Push(previousState);
 
             if (!_states.TryGetValue(newState, out var nextState))
             {
@@ -120,7 +101,6 @@ namespace Lutra.Core.Architecture
                 Debug.LogWarning($"[AppStateMachine] Estado no registrado: {newState}. " +
                                  "Cambiando estado sin hooks (registra el handler con RegisterState()).");
                 CurrentState = newState;
-                OnStateChanged?.Invoke(previousState, CurrentState);
                 EventBus.EmitScreenChanged(CurrentState);
                 return;
             }
@@ -134,7 +114,6 @@ namespace Lutra.Core.Architecture
             _activeState.OnEnter();
 
             // Notificar listeners
-            OnStateChanged?.Invoke(previousState, CurrentState);
             EventBus.EmitScreenChanged(CurrentState);
 
             Debug.Log($"[AppStateMachine] {previousState} → {CurrentState}");

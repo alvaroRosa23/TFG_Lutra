@@ -39,9 +39,6 @@ namespace Lutra.Features.EmotionCheck
 
         public override AppState ScreenState => AppState.EmotionCheck;
 
-        public override Task PlayEnterAnimation() => FadeCanvasGroup(0f, 1f, 0.3f);
-        public override Task PlayExitAnimation()  => FadeCanvasGroup(1f, 0f, 0.2f);
-
         // ── Unity lifecycle ────────────────────────────────────────────
 
         private void OnEnable()

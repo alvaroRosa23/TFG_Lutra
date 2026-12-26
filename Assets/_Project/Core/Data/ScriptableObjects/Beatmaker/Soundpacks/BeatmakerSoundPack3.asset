@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 421bad5c871fbcb478112120caf05c07, type: 3}
   m_Name: BeatmakerSoundPack3
   m_EditorClassIdentifier: LutraCore::Lutra.Core.Data.ScriptableObjects.BeatmakerSoundPack
-  packName: Funky Rythm
+  packName: Funky Rhythm
   bpm: 153
   kickClips:
   - {fileID: 8300000, guid: fcbe7777bed47cb408f7e4efa7e0b295, type: 3}

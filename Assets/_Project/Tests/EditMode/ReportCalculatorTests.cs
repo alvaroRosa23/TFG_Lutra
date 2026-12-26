@@ -160,7 +160,7 @@ namespace Lutra.Tests
         public void Emodiversidad_ExtremosCeroYUno()
         {
             Assert.AreEqual(0f, ReportCalculator.Emodiversity(new[] { 10 }), 0.0001f);
-            Assert.AreEqual(1f, ReportCalculator.Emodiversity(Enumerable.Repeat(3, 8)), 0.0001f);
+            Assert.AreEqual(1f, ReportCalculator.Emodiversity(Enumerable.Repeat(3, Enum.GetValues(typeof(EmotionType)).Length)), 0.0001f);
         }
 
         [Test]

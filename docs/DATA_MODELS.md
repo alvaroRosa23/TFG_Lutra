@@ -52,8 +52,6 @@ Dictionary<string,string>    Preferences    // serializa/deserializa Preferences
 List<string>                 UnlockedItems  // se carga con DataRepository.GetUnlockedItemIds(profile.Id)
 ```
 
-Claves usadas en `Preferences`: `"featherColorIndex"` (int), `"mascotAccessoryId"` (string).
-
 ### InventoryItem (tabla `InventoryItems`)
 ```csharp
 int      Id              // PK autoincrement
@@ -63,7 +61,7 @@ DateTime UnlockedAt
 bool     IsPlaced        // true = colocado en la habitación
 int      PlacementIndex  // índice en PlacementPoint[] de SafeZoneView; -1 = no colocado
 ```
-Reemplaza al antiguo `UnlockedItem` (tabla `UnlockedItems`). El archivo `UnlockedItem.cs` aún existe pero no se usa; eliminar antes del build final.
+Reemplaza al antiguo `UnlockedItem` (tabla `UnlockedItems`).
 
 ---
 
@@ -110,7 +108,7 @@ Envío completo de una escala validada (WHO-5). Enum `ScaleType { Who5 = 0 }`. C
 
 - **`EmotionCircumplex`**: `ValenceOf()` (`Valence`: Unpleasant / Mixed / Pleasant), `ArousalOf()` (`Arousal`: Low / High), `QuadrantOf()` (`AffectQuadrant`: Tension, LowMood, Calm, Enthusiasm, Mixed). Derivación teórica (`docs/METRICS.md` §3.1).
 - **`MotiveTags`**: `Fixed` (motivos fijos del check-in), `ForProfile(hobbies)` (motivos del check-in: fijos + aficiones sin repetir), `KeyForHobby(hobby)` (el fijo con el mismo nombre —Deporte— o el nombre del enum canónico), `Parse(json)`, `GroupKey(tag)` (fijo → él mismo; afición → `KeyForHobby`, así "Football" antiguo cuenta como "Deporte"; texto libre → "Otros"), `DisplayName(key)`.
-- **`UserProfile.Preferences`** — claves en uso: `consentVersion`, `consentDate`, `diaryLanguageAnalysis` (`ConsentGate`), `lastDiaryRewardDate` (`DiaryController`), `featherColorIndex`, `mascotAccessoryId` (`MascotCustomizer`), `appSettings` (JSON de `AppSettings`: todos los ajustes del usuario, `SettingsManager`).
+- **`UserProfile.Preferences`** — claves en uso: `consentVersion`, `consentDate`, `diaryLanguageAnalysis` (`ConsentGate`), `lastDiaryRewardDate` (`DiaryController`), `appSettings` (JSON de `AppSettings`: todos los ajustes del usuario, `SettingsManager`).
 
 ---
 
@@ -129,8 +127,8 @@ DateTime                    StartTime
 int?                        CoinReward          // monedas calculadas por el juego; null = fórmula por defecto de MinigameLoader
 ```
 
-### AppSettings / UserAccount
-Sin tabla propia en SQLite. `AppSettings` (todos los ajustes de la app) se guarda en `PlayerPrefs` (copia del dispositivo) y como JSON en `UserProfile.Preferences["appSettings"]` (`ToJson` / `FromJson`; los campos que falten toman su valor por defecto), que se sincroniza con Firestore. `UserAccount` solo existe en memoria.
+### AppSettings
+Sin tabla propia en SQLite. `AppSettings` (todos los ajustes de la app) se guarda en `PlayerPrefs` (copia del dispositivo) y como JSON en `UserProfile.Preferences["appSettings"]` (`ToJson` / `FromJson`; los campos que falten toman su valor por defecto), que se sincroniza con Firestore.
 
 ---
 
@@ -271,7 +269,7 @@ SafeZoneItemInteraction interaction // None | StarSky: botón "Usar" en el menú
 string        interactionLabel     // texto de ese botón ("Mirar las estrellas")
 ```
 - Asignar todos los assets al array `_allItems` del `SafeZoneController` en el Inspector
-- `MascotAccessory` no aparece en la barra de inventario ni se coloca en la habitación; se gestiona desde `MascotCustomizer`
+- `MascotAccessory` no aparece en la barra de inventario ni se coloca en la habitación (no se van a implementar: la pestaña solo muestra "Próximamente")
 
 ### StarDefinition / StarCatalog (`Core/Data/ScriptableObjects/`)
 `StarDefinition` (menú *Lutra/Star Definition*): `starId`, `displayName`, `rarity` (`StarRarity`),

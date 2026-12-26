@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.StarCollection
 {
@@ -156,8 +157,8 @@ namespace Lutra.Features.StarCollection
                 {
                     Rarity  = streakStar.rarity,
                     Color   = _catalog.GetRarityColor(streakStar.rarity),
-                    Title   = "Estrella de racha",
-                    Hint    = $"{_streakStarDays} días seguidos",
+                    Title   = Loc.T("stars.streak.title"),
+                    Hint    = Loc.T("stars.streak.hint", ("n", _streakStarDays)),
                     Entries = new List<StarBookEntryData> { _buildEntry(streakStar) }
                 });
             }

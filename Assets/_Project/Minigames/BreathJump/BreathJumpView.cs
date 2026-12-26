@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Localization;
 
 namespace Lutra.Minigames
 {
@@ -188,7 +189,7 @@ namespace Lutra.Minigames
         {
             if (_scoreLabel == null || score == _lastScore) return;
             _lastScore = score;
-            _scoreLabel.text = $"Puntuación: {score}";
+            _scoreLabel.text = Loc.T("game.score", ("score", score));
         }
 
         public void ShowFeedback(BreathQuality quality)
@@ -223,11 +224,11 @@ namespace Lutra.Minigames
         {
             switch (phase)
             {
-                case BreathGuidePhase.Ready:   return "Mantén pulsado e inspira";
-                case BreathGuidePhase.Inhale:  return "Inspira...";
-                case BreathGuidePhase.Release: return "Suelta y espira";
-                case BreathGuidePhase.Exhale:  return "Espira...";
-                case BreathGuidePhase.Goal:    return "¡Has llegado!";
+                case BreathGuidePhase.Ready:   return Loc.T("breathjump.guide.ready");
+                case BreathGuidePhase.Inhale:  return Loc.T("breathjump.guide.inhale");
+                case BreathGuidePhase.Release: return Loc.T("breathjump.guide.release");
+                case BreathGuidePhase.Exhale:  return Loc.T("breathjump.guide.exhale");
+                case BreathGuidePhase.Goal:    return Loc.T("breathjump.guide.goal");
                 default:                       return string.Empty;
             }
         }
@@ -236,10 +237,10 @@ namespace Lutra.Minigames
         {
             switch (quality)
             {
-                case BreathQuality.Perfect:   return "¡Respiración perfecta!";
-                case BreathQuality.Good:      return "Muy bien";
-                case BreathQuality.OffRhythm: return "Sigue el ritmo del círculo";
-                default:                      return "Sin prisa, otra vez";
+                case BreathQuality.Perfect:   return Loc.T("breathjump.feedback.perfect");
+                case BreathQuality.Good:      return Loc.T("breathjump.feedback.good");
+                case BreathQuality.OffRhythm: return Loc.T("breathjump.feedback.off_rhythm");
+                default:                      return Loc.T("breathjump.feedback.retry");
             }
         }
 

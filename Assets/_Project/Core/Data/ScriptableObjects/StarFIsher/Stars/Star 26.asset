@@ -18,7 +18,7 @@ MonoBehaviour:
   isStreakSpecial: 0
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  weight: 1.4 masas solares
+  weight: 1,4 masas solares
   age: "1M a\xF1os"
   description: "Latido es peque\xF1a, pero gira cientos de veces por segundo y lanza
     haces de luz que cruzan la galaxia. Nadie dir\xEDa que tanta fuerza cabe en algo

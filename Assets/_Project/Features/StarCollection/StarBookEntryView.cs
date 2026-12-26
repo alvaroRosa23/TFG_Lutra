@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.ScriptableObjects;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.StarCollection
 {
@@ -69,13 +70,13 @@ namespace Lutra.Features.StarCollection
             }
 
             if (_rarityStripe != null) _rarityStripe.color = data.Discovered ? data.RarityColor : _undiscoveredIconColor;
-            if (_nameLabel != null)    _nameLabel.text = data.Discovered ? star.displayName : "Sin descubrir";
+            if (_nameLabel != null)    _nameLabel.text = data.Discovered ? star.Name : Loc.T("stars.undiscovered");
 
             if (_subtitleLabel != null)
             {
                 _subtitleLabel.text = data.Discovered
                     ? star.rarity.ToDisplayName()
-                    : star.isStreakSpecial ? $"Se desbloquea en el {streakDays}º día de racha" : string.Empty;
+                    : star.isStreakSpecial ? Loc.T("stars.streak_unlock", ("n", streakDays)) : string.Empty;
             }
 
             if (_countLabel != null) _countLabel.text = data.Discovered ? $"x{data.TimesCaught}" : string.Empty;

@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.SafeZone
 {
@@ -19,13 +20,13 @@ namespace Lutra.Features.SafeZone
         public void Setup(SafeZoneItem item, Action<SafeZoneItem> onBuy, bool locked = false)
         {
             if (_nameLabel != null)
-                _nameLabel.text = item.displayName;
+                _nameLabel.text = item.Name;
 
             if (_priceLabel != null)
             {
                 _priceLabel.text = item.requiredStreakDays > 0
-                    ? $"{item.requiredStreakDays} días de racha"
-                    : $"{item.coinCost} monedas";
+                    ? Loc.T("safezone.streak_price", ("n", item.requiredStreakDays))
+                    : Loc.Plural("units.coins", item.coinCost);
             }
 
             if (_previewImage != null && item.previewSprite != null)
@@ -43,7 +44,7 @@ namespace Lutra.Features.SafeZone
 
                 var buyLabel = _buyButton.GetComponentInChildren<TextMeshProUGUI>();
                 if (buyLabel != null)
-                    buyLabel.text = locked ? "Bloqueado" : "Comprar";
+                    buyLabel.text = Loc.T(locked ? "safezone.locked" : "safezone.buy");
             }
         }
 

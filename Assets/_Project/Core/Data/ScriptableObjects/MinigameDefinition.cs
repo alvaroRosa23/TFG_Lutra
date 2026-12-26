@@ -1,5 +1,6 @@
 using UnityEngine;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Core.Data.ScriptableObjects
 {
@@ -19,5 +20,11 @@ namespace Lutra.Core.Data.ScriptableObjects
         public MinigameTag[] tags;
         public int          estimatedTimeSeconds;
         public bool         isAvailable;
+
+        // ── Textos en el idioma actual ─────────────────────────────────
+        // Mandan los de la tabla (minigame.{tipo} y minigame.{tipo}.description).
+
+        public string Name        => minigameType.ToDisplayName();
+        public string Description => Loc.Asset(minigameType.LocKey() + ".description", description);
     }
 }

@@ -5,6 +5,7 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.UI.Components;
 using Lutra.UI.Screens;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Minigames
 {
@@ -19,9 +20,6 @@ namespace Lutra.Features.Minigames
         // ── UIScreen ───────────────────────────────────────────────────
 
         public override AppState ScreenState => AppState.Minigames;
-
-        public override Task PlayEnterAnimation() => FadeCanvasGroup(0f, 1f, 0.3f);
-        public override Task PlayExitAnimation()  => FadeCanvasGroup(1f, 0f, 0.2f);
 
         // ── UIScreen callbacks ─────────────────────────────────────────
 
@@ -41,7 +39,7 @@ namespace Lutra.Features.Minigames
             catch (Exception ex)
             {
                 Debug.LogError($"[MinigamesScreen] Error al abrir minijuegos: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
     }

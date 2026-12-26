@@ -4,6 +4,7 @@ using UnityEngine;
 using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Systems;
+using Lutra.Core.Localization;
 
 namespace Lutra.Minigames
 {
@@ -317,7 +318,7 @@ namespace Lutra.Minigames
             if (!_timeUp && _elapsed >= _tuning.durationSeconds)
             {
                 _timeUp = true;
-                _view.ShowMessage("¡Tiempo!");
+                _view.ShowMessage(Loc.T("fruitninja.time_up"));
                 AudioManager.Play(SoundId.FruitTimeUp);
             }
 
@@ -330,7 +331,7 @@ namespace Lutra.Minigames
 
                 _finishing = true;
                 _closeCombo();
-                if (_metrics.IsPerfect) _view.ShowMessage("¡Perfecto! No se ha caído nada");
+                if (_metrics.IsPerfect) _view.ShowMessage(Loc.T("fruitninja.perfect"));
                 return;
             }
 

@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.UI.Screens;
@@ -14,9 +13,6 @@ namespace Lutra.Features.Settings
         [SerializeField] private SettingsController _controller;
 
         public override AppState ScreenState => AppState.Settings;
-
-        public override Task PlayEnterAnimation() => FadeCanvasGroup(0f, 1f, 0.3f);
-        public override Task PlayExitAnimation()  => FadeCanvasGroup(1f, 0f, 0.2f);
 
         public override void OnScreenFocused()
         {

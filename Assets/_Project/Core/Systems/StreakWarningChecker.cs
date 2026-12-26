@@ -35,6 +35,9 @@ namespace Lutra.Core.Systems
             EventBus.OnStreakUpdated     -= _onStreakUpdated;
         }
 
+        /// <summary>Vuelve a programar el aviso con el texto en el idioma actual (si la racha sigue en peligro).</summary>
+        public async Task RefreshWarning() => await _checkWarningWithStreak(await StreakManagerService.GetCurrentStreak());
+
         // ── Métodos privados ───────────────────────────────────────────
 
         private void _onStreakUpdated(int streak)

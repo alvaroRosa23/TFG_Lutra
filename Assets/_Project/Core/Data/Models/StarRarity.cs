@@ -1,3 +1,5 @@
+using Lutra.Core.Localization;
+
 namespace Lutra.Core.Data.Models
 {
     /// <summary>
@@ -17,18 +19,13 @@ namespace Lutra.Core.Data.Models
     {
         public const int Count = 5;
 
-        /// <summary>Nombre visible en español.</summary>
-        public static string ToDisplayName(this StarRarity rarity)
+        /// <summary>Nombre visible en el idioma actual.</summary>
+        public static string ToDisplayName(this StarRarity rarity) => Loc.T(rarity.LocKey());
+
+        /// <summary>Clave del nombre en la tabla de textos.</summary>
+        public static string LocKey(this StarRarity rarity)
         {
-            switch (rarity)
-            {
-                case StarRarity.Common:    return "Común";
-                case StarRarity.Uncommon:  return "Poco común";
-                case StarRarity.Rare:      return "Rara";
-                case StarRarity.Epic:      return "Épica";
-                case StarRarity.Legendary: return "Legendaria";
-                default:                   return rarity.ToString();
-            }
+            return "rarity." + rarity.ToString().ToLowerInvariant();
         }
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.ScriptableObjects;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.StarCollection
 {
@@ -115,7 +116,7 @@ namespace Lutra.Features.StarCollection
                 return;
             }
 
-            _setLabel(_titleLabel, stars.Count > 0 ? "Tus estrellas" : "Todavía no has pescado ninguna estrella", 1f);
+            _setLabel(_titleLabel, Loc.T(stars.Count > 0 ? "stars.sky.title" : "stars.sky.empty"), 1f);
             _setLabel(_subtitleLabel, string.Empty, 0f);
 
             foreach (var star in stars)
@@ -389,8 +390,8 @@ namespace Lutra.Features.StarCollection
 
             _titleAt = linesStart + LutraConstellation.Lines.Length * _lineInterval + _lineSeconds + 0.3f;
             _constellationTime = 0f;
-            _setLabel(_titleLabel, "Constelación Lutra", 0f);
-            _setLabel(_subtitleLabel, "Todas las estrellas que has pescado, juntas en el cielo", 0f);
+            _setLabel(_titleLabel, Loc.T("stars.sky.constellation"), 0f);
+            _setLabel(_subtitleLabel, Loc.T("stars.sky.subtitle"), 0f);
             _tickConstellation(0f);
         }
 

@@ -749,6 +749,7 @@ GameObject:
   - component: {fileID: 556011747}
   - component: {fileID: 556011749}
   - component: {fileID: 556011748}
+  - component: {fileID: 556011750}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -875,6 +876,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 556011746}
   m_CullTransparentMesh: 1
+--- !u!114 &556011750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 556011746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigame.exit.yes
 --- !u!1 &565968347
 GameObject:
   m_ObjectHideFlags: 0
@@ -962,6 +976,7 @@ GameObject:
   - component: {fileID: 570674106}
   - component: {fileID: 570674108}
   - component: {fileID: 570674107}
+  - component: {fileID: 570674109}
   m_Layer: 5
   m_Name: WarningLabel
   m_TagString: Untagged
@@ -1088,6 +1103,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 570674105}
   m_CullTransparentMesh: 1
+--- !u!114 &570674109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 570674105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigame.exit.message
 --- !u!1 &649427614
 GameObject:
   m_ObjectHideFlags: 0
@@ -2145,6 +2173,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 402.4074, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1332975951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1741895858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!1 &1438048021
 GameObject:
   m_ObjectHideFlags: 0
@@ -2540,6 +2581,7 @@ GameObject:
   - component: {fileID: 1576658183}
   - component: {fileID: 1576658185}
   - component: {fileID: 1576658184}
+  - component: {fileID: 1576658186}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2666,6 +2708,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1576658182}
   m_CullTransparentMesh: 1
+--- !u!114 &1576658186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576658182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigame.exit.no
 --- !u!1 &1741895858
 GameObject:
   m_ObjectHideFlags: 0
@@ -2734,19 +2789,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1332975951
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1741895858}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
-  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &1741895861
 CanvasRenderer:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Auth
 {
@@ -102,14 +103,14 @@ namespace Lutra.Features.Auth
                         _stepPanels[i].SetActive(i == step);
 
             if (_stepLabel != null)
-                _stepLabel.text = $"Paso {step + 1} de 5";
+                _stepLabel.text = Loc.T("onboarding.step", ("n", step + 1), ("total", 5));
 
             if (_backButton != null)
                 _backButton.gameObject.SetActive(step > 0);
 
             var nextLabel = _nextButton?.GetComponentInChildren<TextMeshProUGUI>();
             if (nextLabel != null)
-                nextLabel.text = step == 3 ? "Finalizar" : "Siguiente";
+                nextLabel.text = Loc.T(step == 3 ? "onboarding.finish" : "common.next");
 
             ClearError();
         }

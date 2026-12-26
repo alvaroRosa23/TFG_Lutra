@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Charts
 {
@@ -35,20 +36,35 @@ namespace Lutra.Features.Charts
     public static class DiaryLanguageAnalyzer
     {
         /// <summary>Primera persona del singular (normalizada: sin tildes).</summary>
-        private static readonly HashSet<string> _firstPerson = new HashSet<string>
+        private static readonly HashSet<string> _firstPersonEs = new HashSet<string>
         {
             "yo", "me", "mi", "mis", "mio", "mia", "mios", "mias", "conmigo"
         };
 
-        public static DiaryLanguageCounts Analyze(string text, DiaryLexicon lexicon)
+        private static readonly HashSet<string> _firstPersonEn = new HashSet<string>
         {
+            "i", "me", "my", "mine", "myself"
+        };
+
+        /// <summary>Restos de contracciones inglesas al separar por el apóstrofo ("I'm" → i, m): no son palabras.</summary>
+        private static readonly HashSet<string> _contractionsEn = new HashSet<string>
+        {
+            "m", "s", "t", "d", "re", "ve", "ll"
+        };
+
+        /// <param name="language">Idioma del texto (Languages); el diccionario debe ser el del mismo idioma.</param>
+        public static DiaryLanguageCounts Analyze(string text, DiaryLexicon lexicon, string language = Languages.Spanish)
+        {
+            bool english     = language == Languages.English;
+            var  firstPerson = english ? _firstPersonEn : _firstPersonEs;
             var counts = new DiaryLanguageCounts();
             if (string.IsNullOrEmpty(text)) return counts;
 
             foreach (string word in Tokenize(text))
             {
+                if (english && _contractionsEn.Contains(word)) continue;
                 counts.Words++;
-                if (_firstPerson.Contains(word)) counts.FirstPerson++;
+                if (firstPerson.Contains(word)) counts.FirstPerson++;
                 if (lexicon == null) continue;
                 if (lexicon.IsNegative(word))      counts.Negative++;
                 else if (lexicon.IsPositive(word)) counts.Positive++;

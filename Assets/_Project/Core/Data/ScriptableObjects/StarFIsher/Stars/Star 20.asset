@@ -18,7 +18,7 @@ MonoBehaviour:
   isStreakSpecial: 0
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  weight: 1 masas solares
+  weight: 1 masa solar
   age: "10000M a\xF1os"
   description: "Aurora es la abuela del vecindario. Se ha hecho enorme, roja y lenta.
     Le encanta contar historias de estrellas que conoci\xF3 y que ya no est\xE1n."

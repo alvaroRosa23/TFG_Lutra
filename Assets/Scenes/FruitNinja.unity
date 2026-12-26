@@ -781,6 +781,7 @@ GameObject:
   - component: {fileID: 775298963}
   - component: {fileID: 775298965}
   - component: {fileID: 775298964}
+  - component: {fileID: 775298966}
   m_Layer: 5
   m_Name: ConfirmLabel
   m_TagString: Untagged
@@ -907,6 +908,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 775298962}
   m_CullTransparentMesh: 1
+--- !u!114 &775298966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 775298962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigame.exit.message
 --- !u!1 &799566310
 GameObject:
   m_ObjectHideFlags: 0
@@ -1131,6 +1145,7 @@ GameObject:
   - component: {fileID: 881362722}
   - component: {fileID: 881362724}
   - component: {fileID: 881362723}
+  - component: {fileID: 881362725}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1177,7 +1192,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Si
+  m_text: "S\xED"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 997955e716ca03449afc733655fdd452, type: 2}
   m_sharedMaterial: {fileID: 80978032820956178, guid: 997955e716ca03449afc733655fdd452, type: 2}
@@ -1257,6 +1272,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 881362721}
   m_CullTransparentMesh: 1
+--- !u!114 &881362725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881362721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.yes
 --- !u!1 &1125386639
 GameObject:
   m_ObjectHideFlags: 0
@@ -1703,19 +1731,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1625699208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1360349145}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
-  _focus: {x: 0.5, y: 0.5}
 --- !u!222 &1360349148
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1801,6 +1816,7 @@ GameObject:
   - component: {fileID: 1474802435}
   - component: {fileID: 1474802437}
   - component: {fileID: 1474802436}
+  - component: {fileID: 1474802438}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1927,6 +1943,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1474802434}
   m_CullTransparentMesh: 1
+--- !u!114 &1474802438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1474802434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.no
 --- !u!1 &1585026749
 GameObject:
   m_ObjectHideFlags: 0
@@ -2016,6 +2045,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1585026749}
   m_CullTransparentMesh: 1
+--- !u!114 &1625699208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360349145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4972afefb36c4bfb94d4e133827cfdf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.CoverImage
+  _focus: {x: 0.5, y: 0.5}
 --- !u!1 &1742929913
 GameObject:
   m_ObjectHideFlags: 0

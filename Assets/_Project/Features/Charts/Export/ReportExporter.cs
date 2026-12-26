@@ -7,6 +7,8 @@ using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.Core.Data.Persistence;
+using Lutra.Core.Localization;
+using Lutra.Core.Systems;
 
 namespace Lutra.Features.Charts
 {
@@ -21,7 +23,7 @@ namespace Lutra.Features.Charts
     /// </summary>
     public static class ReportExporter
     {
-        private const string FolderName = "LutraExport";
+        private const string FolderName = SettingsManager.ReportExportFolder;
 
         public static (DateTime from, DateTime to) GetRange(ExportPeriod period, DateTime now)
         {
@@ -34,8 +36,8 @@ namespace Lutra.Features.Charts
             }
         }
 
-        /// <summary>Genera los archivos y devuelve sus rutas (PDF primero).</summary>
-        public static async Task<List<string>> ExportAsync(ExportPeriod period, bool includeNotes, bool includeCsv)
+        /// <summary>Genera los archivos en el idioma de <paramref name="texts"/> y devuelve sus rutas (PDF primero).</summary>
+        public static async Task<List<string>> ExportAsync(ExportPeriod period, bool includeNotes, bool includeCsv, Localizer texts)
         {
             DateTime now = DateTime.Now;
             var (from, to) = GetRange(period, now);
@@ -49,7 +51,8 @@ namespace Lutra.Features.Charts
                 ProfileCreatedAt = profile?.CreationDate,
                 IncludeNotes     = includeNotes,
                 GeneratedAt      = now,
-                AppVersion       = Application.version
+                AppVersion       = Application.version,
+                Texts            = texts
             };
             string appVersion = Application.version;
 
@@ -58,7 +61,7 @@ namespace Lutra.Features.Charts
             {
                 var data = ReportCalculator.Calculate(input);
                 byte[] bytes = ReportPdfBuilder.Build(input, data, options);
-                var csv = includeCsv ? ReportCsvBuilder.Build(input, data, includeNotes, appVersion) : null;
+                var csv = includeCsv ? ReportCsvBuilder.Build(input, data, includeNotes, appVersion, texts) : null;
                 return (bytes, csv);
             });
 
@@ -66,13 +69,13 @@ namespace Lutra.Features.Charts
             string stamp  = now.ToString("yyyy-MM-dd");
             var paths = new List<string>();
 
-            string pdfPath = Path.Combine(folder, $"Lutra_Informe_{stamp}.pdf");
+            string pdfPath = Path.Combine(folder, $"{texts.T("export.file.report")}_{stamp}.pdf");
             File.WriteAllBytes(pdfPath, pdf);
             paths.Add(pdfPath);
 
             if (csvFiles != null)
             {
-                string zipPath = Path.Combine(folder, $"Lutra_Datos_{stamp}.zip");
+                string zipPath = Path.Combine(folder, $"{texts.T("export.file.data")}_{stamp}.zip");
                 WriteZip(zipPath, csvFiles);
                 paths.Add(zipPath);
             }

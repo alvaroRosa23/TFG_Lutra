@@ -1,4 +1,3 @@
-using System.Threading.Tasks;
 using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.Features.Charts;
@@ -16,9 +15,6 @@ namespace Lutra.UI.Screens
         // ── UIScreen ───────────────────────────────────────────────────
 
         public override AppState ScreenState => AppState.Charts;
-
-        public override Task PlayEnterAnimation() => FadeCanvasGroup(0f, 1f, 0.3f);
-        public override Task PlayExitAnimation()  => FadeCanvasGroup(1f, 0f, 0.2f);
 
         // ── UIScreen callbacks ─────────────────────────────────────────
 

@@ -1,9 +1,9 @@
 using System;
-using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Diary
 {
@@ -44,13 +44,12 @@ namespace Lutra.Features.Diary
             _entry = entry;
 
             if (_titleLabel != null)
-                _titleLabel.text = string.IsNullOrEmpty(entry.Title) ? "Sin título" : entry.Title;
+                _titleLabel.text = string.IsNullOrEmpty(entry.Title) ? Loc.T("diary.untitled") : entry.Title;
 
             if (_dateLabel != null)
             {
                 // Con el año si la entrada no es de este año
-                string format  = entry.Date.Year == DateTime.Today.Year ? "dddd, dd MMMM" : "dddd, dd MMMM yyyy";
-                string dateStr = entry.Date.ToString(format, new CultureInfo("es-ES"));
+                string dateStr = Loc.T(entry.Date.Year == DateTime.Today.Year ? "diary.date" : "diary.date_year", ("date", entry.Date));
                 if (!string.IsNullOrEmpty(dateStr))
                     dateStr = char.ToUpper(dateStr[0]) + dateStr.Substring(1);
                 _dateLabel.text = dateStr;

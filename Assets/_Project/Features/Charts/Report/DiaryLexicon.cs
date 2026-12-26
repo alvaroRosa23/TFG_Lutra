@@ -7,7 +7,8 @@ namespace Lutra.Features.Charts
 {
     /// <summary>
     /// Diccionario de palabras emocionales para el análisis del diario (docs/METRICS.md §4.7).
-    /// Diccionario propio (no LIWC, por licencia), en Assets/Resources/DiaryLexicon_es.txt.
+    /// Diccionario propio (no LIWC, por licencia), en Assets/Resources: DiaryLexicon_es.txt y
+    /// DiaryLexicon_en.txt. Cada entrada se analiza con el de su idioma (DiaryLanguageDetector).
     ///
     /// Formato del archivo:
     ///   # comentario

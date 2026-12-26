@@ -13,6 +13,7 @@ using Lutra.Minigames;
 using Lutra.UI.Components;
 using Lutra.UI.Screens;
 using Lutra.UI.Theme;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Minigames
 {
@@ -60,29 +61,8 @@ namespace Lutra.Features.Minigames
         private MinigameLoader _loader;
         private MinigameLoader Loader => _loader ??= ServiceLocator.Get<MinigameLoader>();
 
-        // ── Mensajes positivos por emoción ─────────────────────────────
-
-        private static readonly Dictionary<EmotionType, string[]> _emotionMessages
-            = new Dictionary<EmotionType, string[]>
-        {
-            { EmotionType.Anxiety,     new[] { "Respira. Lo estás haciendo muy bien.", "Cada momento de calma es un logro." } },
-            { EmotionType.Sadness,     new[] { "Eres más fuerte de lo que crees.", "Has elegido cuidarte. Eso importa." } },
-            { EmotionType.Frustration, new[] { "Has canalizado esa energía de forma increíble.", "Soltar también es una victoria." } },
-            { EmotionType.Overwhelm,   new[] { "Un paso a la vez. Ya diste uno hoy.", "Pequeñas pausas, grandes cambios." } },
-            { EmotionType.Joy,         new[] { "¡Qué energía tan bonita!", "Celebra cada momento así." } },
-            { EmotionType.Calm,        new[] { "La calma es tu superpoder.", "Llevas ese equilibrio contigo." } },
-            { EmotionType.Nostalgia,   new[] { "Honrar el pasado también es cuidarse.", "Tu historia te hace único/a." } },
-            { EmotionType.Energy,      new[] { "¡Imparable! Muy bien.", "Esa energía lo mueve todo." } },
-            { EmotionType.Tiredness,   new[] { "Descansar también es avanzar.", "Aun con pocas fuerzas, has sacado un rato para ti." } },
-        };
-
-        private static readonly string[] _genericMessages =
-        {
-            "Has hecho algo increíble por ti.",
-            "Cada momento que cuidas tu bienestar cuenta.",
-            "Tu mente merece este descanso.",
-            "Pequeñas acciones, grandes cambios.",
-        };
+        /// <summary>Mensajes por emoción en la tabla: postgame.message.{emoción}.1, .2…</summary>
+        private const int MessagesPerEmotion = 2;
 
         // ── Estado ─────────────────────────────────────────────────────
 
@@ -120,9 +100,6 @@ namespace Lutra.Features.Minigames
 
         // ── UIScreen overrides ─────────────────────────────────────────
 
-        public override Task PlayEnterAnimation() => FadeCanvasGroup(0f, 1f, 0.3f);
-        public override Task PlayExitAnimation()  => FadeCanvasGroup(1f, 0f, 0.2f);
-
         public override void OnScreenFocused()
         {
             _navigating = false;
@@ -130,6 +107,7 @@ namespace Lutra.Features.Minigames
             _selectedMood    = null;
             _refreshMoodButtons();
             _refreshEmotionButtons();
+            _refreshEmotionNames();
 
             ShowOutcome(Loader?.LastOutcome);
         }
@@ -153,10 +131,10 @@ namespace Lutra.Features.Minigames
             int score = MinigameOutcome.ToDisplayScore(session.RelaxationScore);
 
             _setText(_titleLabel, outcome.DisplayName);
-            _setText(_scoreLabel, $"Puntuación: {score}");
+            _setText(_scoreLabel, Loc.T("game.score", ("score", score)));
             _setText(_recordLabel, _buildRecordText(outcome));
             _setText(_durationLabel, ChartsCalculator.FormatDuration(Mathf.RoundToInt(session.DurationSeconds)));
-            _setText(_coinsLabel, outcome.CoinsEarned > 0 ? $"+{outcome.CoinsEarned} monedas" : string.Empty);
+            _setText(_coinsLabel, outcome.CoinsEarned > 0 ? Loc.Plural("units.coins_plus", outcome.CoinsEarned) : string.Empty);
             _setText(_messageLabel, _pickMessage(session.EmotionBefore));
 
             if (_newRecordBadge != null)
@@ -193,7 +171,7 @@ namespace Lutra.Features.Minigames
             catch (Exception ex)
             {
                 Debug.LogError($"[PostMinigameScreen] _safeSaveMoodAfter: {ex.Message}");
-                ToastNotification.ShowError("No se pudo guardar cómo te sientes");
+                ToastNotification.ShowError(Loc.T("postgame.error.mood"));
             }
         }
 
@@ -217,7 +195,7 @@ namespace Lutra.Features.Minigames
             catch (Exception ex)
             {
                 Debug.LogError($"[PostMinigameScreen] _safeSaveEmotionAfter: {ex.Message}");
-                ToastNotification.ShowError("No se pudo guardar cómo te sientes");
+                ToastNotification.ShowError(Loc.T("postgame.error.mood"));
             }
         }
 
@@ -240,7 +218,7 @@ namespace Lutra.Features.Minigames
             catch (Exception ex)
             {
                 Debug.LogError($"[PostMinigameScreen] _safePlayAgain: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
             finally
             {
@@ -259,21 +237,16 @@ namespace Lutra.Features.Minigames
         private static string _buildRecordText(MinigameOutcome outcome)
         {
             if (!outcome.PreviousBestScore.HasValue)
-                return "¡Primera partida!";
+                return Loc.T("postgame.first");
 
             int previous = MinigameOutcome.ToDisplayScore(outcome.PreviousBestScore.Value);
-            return outcome.IsNewRecord
-                ? $"Récord anterior: {previous}"
-                : $"Récord: {previous}";
+            return Loc.T(outcome.IsNewRecord ? "postgame.previous_record" : "postgame.record", ("score", previous));
         }
 
         private static string _pickMessage(EmotionType emotion)
         {
-            string[] pool = _emotionMessages.TryGetValue(emotion, out var msgs) && msgs.Length > 0
-                ? msgs
-                : _genericMessages;
-
-            return pool[UnityEngine.Random.Range(0, pool.Length)];
+            int index = UnityEngine.Random.Range(1, MessagesPerEmotion + 1);
+            return Loc.T($"postgame.message.{emotion.ToString().ToLowerInvariant()}.{index}");
         }
 
         private void _registerMoodButtons()
@@ -324,8 +297,6 @@ namespace Lutra.Features.Minigames
                 var copy = Instantiate(template, template.transform.parent, false);
                 copy.name = $"Button{emotion}";
                 copy.onClick.RemoveAllListeners();
-                var label = copy.GetComponentInChildren<TextMeshProUGUI>(true);
-                if (label != null) label.text = emotion.ToDisplayName();
 
                 buttons.Add(copy);
                 types.Add(emotion);
@@ -335,6 +306,18 @@ namespace Lutra.Features.Minigames
             if (!added) return;
             _emotionButtons = buttons.ToArray();
             _emotionTypes   = types.ToArray();
+        }
+
+        private void _refreshEmotionNames()
+        {
+            if (_emotionButtons == null || _emotionTypes == null) return;
+
+            int count = Mathf.Min(_emotionButtons.Length, _emotionTypes.Length);
+            for (int i = 0; i < count; i++)
+            {
+                var label = _emotionButtons[i] != null ? _emotionButtons[i].GetComponentInChildren<TextMeshProUGUI>(true) : null;
+                if (label != null) label.text = _emotionTypes[i].ToDisplayName();
+            }
         }
 
         private void _registerEmotionButtons()

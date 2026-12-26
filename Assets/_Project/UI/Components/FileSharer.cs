@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using Lutra.Core.Localization;
 
 namespace Lutra.UI.Components
 {
@@ -24,7 +25,7 @@ namespace Lutra.UI.Components
             share.SetSubject(subject).SetText(text).Share();
 #else
             Debug.LogWarning("[FileSharer] NativeShare no está instalado: no se puede abrir el menú de compartir.");
-            ToastNotification.ShowInfo($"Archivos guardados en {Path.GetDirectoryName(paths[0])}");
+            ToastNotification.ShowInfo(Loc.T("files.saved", ("folder", Path.GetDirectoryName(paths[0]))));
 #endif
         }
     }

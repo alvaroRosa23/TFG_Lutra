@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -12,6 +11,7 @@ using Lutra.Core.Events;
 using Lutra.Core.Systems;
 using Lutra.Features.Charts;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Diary
 {
@@ -24,7 +24,6 @@ namespace Lutra.Features.Diary
     {
         [SerializeField] private DiaryView _view;
 
-        private static readonly CultureInfo Spanish = new CultureInfo("es-ES");
 
         // ── Servicios ──────────────────────────────────────────────────
 
@@ -79,7 +78,7 @@ namespace Lutra.Features.Diary
             catch (Exception ex)
             {
                 Debug.LogError($"[DiaryController] OpenDiary: {ex.Message}\n{ex.StackTrace}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -102,7 +101,7 @@ namespace Lutra.Features.Diary
             catch (Exception ex)
             {
                 Debug.LogError($"[DiaryController] OpenNewEntry: {ex.Message}\n{ex.StackTrace}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -121,7 +120,7 @@ namespace Lutra.Features.Diary
 
                 if (string.IsNullOrWhiteSpace(content))
                 {
-                    _view?.ShowError("Escribe algo en tu entrada");
+                    _view?.ShowError(Loc.T("diary.error.empty"));
                     return;
                 }
 
@@ -147,7 +146,7 @@ namespace Lutra.Features.Diary
             catch (Exception ex)
             {
                 Debug.LogError($"[DiaryController] SaveEntry: {ex.Message}\n{ex.StackTrace}");
-                _view?.ShowError("Algo fue mal, inténtalo de nuevo");
+                _view?.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -159,12 +158,12 @@ namespace Lutra.Features.Diary
                 await Repo.DeleteDiaryEntry(entry);
                 await _reloadEntries();
                 _refreshList();
-                ToastNotification.ShowSuccess("Entrada borrada");
+                ToastNotification.ShowSuccess(Loc.T("diary.deleted"));
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[DiaryController] DeleteEntry: {ex.Message}\n{ex.StackTrace}");
-                ToastNotification.ShowError("No se pudo borrar la entrada");
+                ToastNotification.ShowError(Loc.T("diary.error.delete"));
             }
         }
 
@@ -291,8 +290,8 @@ namespace Lutra.Features.Diary
                         (e.Content != null && e.Content.ToLowerInvariant().Contains(lower)))
                     .ToList();
 
-                _view.SetMonthNavigation("Resultados", false, false);
-                _view.RefreshEntries(filtered, "No se encontraron entradas", _moodFor);
+                _view.SetMonthNavigation(Loc.T("diary.results"), false, false);
+                _view.RefreshEntries(filtered, Loc.T("diary.no_results"), _moodFor);
                 return;
             }
 
@@ -304,7 +303,7 @@ namespace Lutra.Features.Diary
                 .ToList();
 
             _view.SetMonthNavigation(_formatMonth(_shownMonth), _shownMonth > _firstMonth, _shownMonth < _currentMonth);
-            _view.RefreshEntries(monthEntries, "No hubo entradas este mes", _moodFor);
+            _view.RefreshEntries(monthEntries, Loc.T("diary.month_empty"), _moodFor);
         }
 
         /// <summary>
@@ -361,7 +360,7 @@ namespace Lutra.Features.Diary
         /// <summary>"Abril 2026"</summary>
         private static string _formatMonth(DateTime month)
         {
-            string text = month.ToString("MMMM yyyy", Spanish);
+            string text = month.ToString("MMMM yyyy", Loc.Culture);
             return string.IsNullOrEmpty(text) ? text : char.ToUpper(text[0]) + text.Substring(1);
         }
 
@@ -412,24 +411,18 @@ namespace Lutra.Features.Diary
                 if (prefs.TryGetValue("lastDiaryRewardDate", out var last) && last == today)
                     return;
 
-                await Repo.AddCoins(5);
-
                 prefs["lastDiaryRewardDate"] = today;
                 profile.Preferences          = prefs;
                 await Repo.SaveUserProfile(profile);
 
-                var updated = await Repo.GetUserProfile();
-                EventBus.EmitCoinsChanged(updated?.Coins ?? 0);
-
-                Debug.Log("[DiaryController] Recompensa diaria de diario: +5 monedas");
-
-                EventBus.EmitRewardGranted(new RewardGrant
+                await RewardSystem.GrantAsync(new RewardGrant
                 {
                     Source = RewardSource.Diary,
                     Coins  = 5,
-                    Title  = "Has escrito en tu diario",
-                    Body   = "+5 monedas"
+                    Title  = StoredText.Of("reward.diary.title"),
+                    Body   = StoredText.Plural("units.coins_plus", 5)
                 });
+                Debug.Log("[DiaryController] Recompensa diaria de diario: +5 monedas");
             }
             catch (Exception ex)
             {

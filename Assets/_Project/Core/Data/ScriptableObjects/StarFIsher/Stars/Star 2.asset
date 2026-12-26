@@ -18,7 +18,7 @@ MonoBehaviour:
   isStreakSpecial: 0
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  weight: 0.4 masas solares
+  weight: 0,4 masas solares
   age: "3000M a\xF1os"
   description: "Brasa tiene genio. A veces algo le remueve por dentro y suelta una
     llamarada que ilumina medio sistema. Luego se queda callada y un poco avergonzada.

@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
+using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.StarCollection
 {
@@ -97,7 +99,7 @@ namespace Lutra.Features.StarCollection
 
         public void SetCounter(int discovered, int total)
         {
-            if (_counterLabel != null) _counterLabel.text = $"{discovered}/{total} descubiertas";
+            if (_counterLabel != null) _counterLabel.text = Loc.T("stars.counter", ("found", discovered), ("total", total));
         }
 
         public void SetFilter(StarRarity? filter)
@@ -109,7 +111,7 @@ namespace Lutra.Features.StarCollection
 
         public void ShowEntries(List<StarBookEntryData> entries, int streakDays)
         {
-            _clearContainer(_listContainer);
+            UIContainer.Clear(_listContainer);
 
             if (_emptyLabel != null) _emptyLabel.SetActive(entries.Count == 0);
             if (_listContainer == null || _entryPrefab == null) return;
@@ -139,7 +141,7 @@ namespace Lutra.Features.StarCollection
                 return;
             }
 
-            _clearContainer(_listContainer);
+            UIContainer.Clear(_listContainer);
             if (_emptyLabel != null) _emptyLabel.SetActive(sections.Count == 0);
             if (_listContainer == null || _entryPrefab == null) return;
 
@@ -193,17 +195,17 @@ namespace Lutra.Features.StarCollection
                 _detailImage.preserveAspect = true;
             }
 
-            _setText(_detailName, star.displayName);
+            _setText(_detailName, star.Name);
             if (_detailRarity != null)
             {
                 _detailRarity.text  = star.rarity.ToDisplayName();
                 _detailRarity.color = data.RarityColor;
             }
-            _setText(_detailWeight,      $"Peso: {star.weight}");
-            _setText(_detailAge,         $"Edad: {star.age}");
-            _setText(_detailDescription, star.description);
-            _setText(_detailPhrase,      string.IsNullOrEmpty(star.phrase) ? string.Empty : $"“{star.phrase}”");
-            _setText(_detailTimesCaught, data.TimesCaught == 1 ? "Pescada 1 vez" : $"Pescada {data.TimesCaught} veces");
+            _setText(_detailWeight,      Loc.T("stars.weight", ("value", star.Weight)));
+            _setText(_detailAge,         Loc.T("stars.age", ("value", star.Age)));
+            _setText(_detailDescription, star.Description);
+            _setText(_detailPhrase,      string.IsNullOrEmpty(star.Phrase) ? string.Empty : $"“{star.Phrase}”");
+            _setText(_detailTimesCaught, Loc.Plural("stars.caught", data.TimesCaught));
 
             _detailPanel.SetActive(true);
         }
@@ -233,17 +235,6 @@ namespace Lutra.Features.StarCollection
         private static void _setText(TextMeshProUGUI label, string text)
         {
             if (label != null) label.text = text ?? string.Empty;
-        }
-
-        private void _clearContainer(Transform container)
-        {
-            if (container == null) return;
-            for (int i = container.childCount - 1; i >= 0; i--)
-            {
-                var child = container.GetChild(i);
-                child.gameObject.SetActive(false);
-                Destroy(child.gameObject);
-            }
         }
     }
 }

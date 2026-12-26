@@ -9,6 +9,7 @@ using Lutra.Core.Data.ScriptableObjects;
 using Lutra.Core.Events;
 using Lutra.Minigames;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Minigames
 {
@@ -78,7 +79,7 @@ namespace Lutra.Features.Minigames
             catch (Exception ex)
             {
                 Debug.LogError($"[MinigamesController] OpenMinigames: {ex.Message}\n{ex.StackTrace}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -92,7 +93,7 @@ namespace Lutra.Features.Minigames
             catch (Exception ex)
             {
                 Debug.LogError($"[MinigamesController] StartMinigame: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -194,7 +195,7 @@ namespace Lutra.Features.Minigames
                 if (def == null) continue;
 
                 if (!string.IsNullOrEmpty(query) &&
-                    !def.displayName.Contains(query, StringComparison.OrdinalIgnoreCase))
+                    !def.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
                     continue;
 
                 result.Add(def);
@@ -207,8 +208,8 @@ namespace Lutra.Features.Minigames
         {
             float? best = await DataRepo.GetBestRelaxationScore(type);
             return best.HasValue
-                ? $"Mejor puntuación: {MinigameOutcome.ToDisplayScore(best.Value)}"
-                : "Sin récord";
+                ? Loc.T("minigames.best", ("score", MinigameOutcome.ToDisplayScore(best.Value)))
+                : Loc.T("minigames.no_record");
         }
     }
 }

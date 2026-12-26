@@ -1,0 +1,207 @@
+﻿key;scene;file_id;text_key;current
+BreathJump:1576658184;BreathJump;1576658184;minigame.exit.no;NO
+BreathJump:556011748;BreathJump;556011748;minigame.exit.yes;SÍ
+BreathJump:570674107;BreathJump;570674107;minigame.exit.message;¿Salir? Perderás el progreso
+FruitNinja:1474802436;FruitNinja;1474802436;common.no;No
+FruitNinja:775298964;FruitNinja;775298964;minigame.exit.message;¿Salir? Perderás el progreso
+FruitNinja:881362723;FruitNinja;881362723;common.yes;Si
+Main:1030577552;Main;1030577552;onboarding.name.title;¿Cómo te llamas?
+Main:1032606181;Main;1032606181;register.submit;Registrarse
+Main:1038377053;Main;1038377053;safezone.sell;Vender
+Main:1040210372;Main;1040210372;settings.colorblind.tritanopia;Tritanopia
+Main:1066278134;Main;1066278134;stats.who5.title;Tu bienestar (WHO-5)
+Main:1094917045;Main;1094917045;hobby_label.photography;Fotografía
+Main:1095207018;Main;1095207018;settings.account.delete_title2;¿Estás completamente seguro?
+Main:1102491313;Main;1102491313;form.year;Año
+Main:1118416226;Main;1118416226;hobby_label.cinema;Cine
+Main:1118447675;Main;1118447675;hobby_label.gaming;Juegos
+Main:1142082356;Main;1142082356;who5.title;CUESTIONARIO WHO-5
+Main:1145578645;Main;1145578645;settings.data.delete_title;¿Borrar datos?
+Main:1160858382;Main;1160858382;form.day;Día
+Main:1184066288;Main;1184066288;settings.data.title;Mis datos
+Main:1187787341;Main;1187787341;hobby_label.dancing;Bailar
+Main:1188682063;Main;1188682063;login.forgot;I forgot my password
+Main:1198799171;Main;1198799171;checkin.emotions.more;Ver más
+Main:1209531904;Main;1209531904;checkin.emotions.title;Emociones
+Main:1214538402;Main;1214538402;onboarding.birth.title;¿Cuándo naciste?
+Main:1226743156;Main;1226743156;common.close;Cerrar
+Main:1231956925;Main;1231956925;stats.calendar.title;Tu calendario
+Main:1235752965;Main;1235752965;settings.data.delete_message;Se borrarán todos tus datos y empezarás de cero. Solo se conservarán tu correo y tu contraseña.
+Main:1260419517;Main;1260419517;consent.accept;Aceptar y continuar
+Main:1264238855;Main;1264238855;stats.weekday.sat;S
+Main:1280378768;Main;1280378768;settings.profile.save;Guardar perfil
+Main:1292985742;Main;1292985742;culture.western;Occidental
+Main:1305698012;Main;1305698012;common.previous;Anterior
+Main:1307877584;Main;1307877584;form.month_hint;MM
+Main:1322051082;Main;1322051082;export.include_csv;Incluir datos en bruto (CSV)
+Main:1327369832;Main;1327369832;notifications.empty;Aquí verás tus recompensas y avisos
+Main:1331509858;Main;1331509858;safezone.category.decoration;Decoración
+Main:1334292173;Main;1334292173;onboarding.hobbies.title;¿Cuáles son tus aficiones?
+Main:1344757787;Main;1344757787;export.title;Exportar informe
+Main:13494781;Main;13494781;notifications.pinned_title;IMPORTANTE
+Main:138998567;Main;138998567;postgame.play_again;Jugar otra vez
+Main:1391357715;Main;1391357715;form.surname;Apellidos
+Main:1398019694;Main;1398019694;support.call_024;Llamar al 024
+Main:141277646;Main;141277646;diary.entry.title;Título
+Main:1414396791;Main;1414396791;settings.account.title;Cuenta
+Main:1417162724;Main;1417162724;settings.account.delete_final;Sí, eliminar definitivamente
+Main:1435557029;Main;1435557029;minigames.search;Buscar minijuego...
+Main:1439322225;Main;1439322225;export.period.90;90 días
+Main:1449470146;Main;1449470146;common.cancel;Cancelar
+Main:1454333130;Main;1454333130;common.cancel;Cancelar
+Main:1458003022;Main;1458003022;checkin.motive.add_other;Otro
+Main:1467263686;Main;1467263686;stats.streak.best;Mejor racha
+Main:1485171165;Main;1485171165;common.back;Volver
+Main:1486986944;Main;1486986944;export.period;Periodo
+Main:1512634815;Main;1512634815;common.back;Volver
+Main:1530924855;Main;1530924855;hobby_label.meditation;Meditar
+Main:1538413125;Main;1538413125;stats.period.week;Semana
+Main:1543237687;Main;1543237687;stats.period.month;Mes
+Main:1560402456;Main;1560402456;form.name;Nombre
+Main:1580398385;Main;1580398385;safezone.tab.room;Habitación
+Main:1581622654;Main;1581622654;form.email;Email
+Main:1592116411;Main;1592116411;settings.account.change_password;Cambiar contraseña
+Main:1592877218;Main;1592877218;hobby_label.traveling;Viajar
+Main:1596839298;Main;1596839298;stats.mood.title;Tu ánimo
+Main:1632148180;Main;1632148180;common.confirm;Confirmar
+Main:1633128056;Main;1633128056;who5.done;Listo
+Main:1660621320;Main;1660621320;settings.language.title;Idioma
+Main:1673025088;Main;1673025088;account.logout;Cerrar sesión
+Main:1689070504;Main;1689070504;culture.asian;Asiática
+Main:1713770084;Main;1713770084;stats.weekday.mon;L
+Main:1724269762;Main;1724269762;common.cancel;Cancelar
+Main:1730590813;Main;1730590813;who5.start;Empezar
+Main:1732585205;Main;1732585205;export.description;Genera un PDF con tu seguimiento para compartirlo con tu profesional. Tú decides con quién lo compartes.
+Main:1746130434;Main;1746130434;checkin.motive.placeholder;Motivo...
+Main:1759174707;Main;1759174707;export.period.7;7 días
+Main:1760826400;Main;1760826400;home.logout.message;Estás a punto de cerrar sesión con tu cuenta de Lutra.\n\n¿Deseas continuar?
+Main:1771329318;Main;1771329318;stats.help.title;Qué te ayuda
+Main:1792817020;Main;1792817020;minigames.all;Todos los minijuegos
+Main:1797366159;Main;1797366159;hobby_label.cooking;Cocinar
+Main:1804409194;Main;1804409194;diary.entry.content;¿Qué ha pasado hoy?
+Main:180980548;Main;180980548;stats.habits.title;Tus hábitos
+Main:1836712933;Main;1836712933;safezone.place;Colocar
+Main:1844226591;Main;1844226591;stats.weekday.sun;D
+Main:1849195561;Main;1849195561;hobby_label.sport;Deporte
+Main:1881286098;Main;1881286098;common.loading;Cargando...
+Main:1903953714;Main;1903953714;checkin.photos.title;Fotos
+Main:1938128509;Main;1938128509;postgame.feeling;¿Cómo te sientes ahora?
+Main:1943482663;Main;1943482663;settings.account.delete_message2;No podrás recuperar tu cuenta ni tus datos. Esta acción es irreversible
+Main:1944655532;Main;1944655532;settings.audio.title;Audio
+Main:1955387900;Main;1955387900;common.confirm;Confirmar
+Main:1983896142;Main;1983896142;hobby_label.volunteering;Voluntariado
+Main:1990193950;Main;1990193950;form.day_hint;DD
+Main:1998396023;Main;1998396023;settings.notifications.hour;Hora del recordatorio
+Main:2005166252;Main;2005166252;stats.period.all;Todo
+Main:2005780105;Main;2005780105;settings.title;AJUSTES
+Main:2006134451;Main;2006134451;common.continue;Continuar
+Main:2022669569;Main;2022669569;culture.latin_american;Latinoamericana
+Main:2043001607;Main;2043001607;export.open;Exportar informe profesional
+Main:2046406832;Main;2046406832;form.surname;Apellidos
+Main:2054824384;Main;2054824384;stats.title;Estadísticas
+Main:2073681192;Main;2073681192;settings.colorblind.title;Daltonismo
+Main:2082978321;Main;2082978321;hobby_label.hiking;Andar
+Main:2101701009;Main;2101701009;settings.colorblind.none;Ninguno
+Main:2105851554;Main;2105851554;settings.notifications.streak;Aviso de racha en peligro
+Main:2112830225;Main;2112830225;settings.colorblind.deuteranopia;Deuteranopia
+Main:213333089;Main;213333089;form.password_new;Contraseña nueva
+Main:2134638134;Main;2134638134;hobby_label.reading;Leer
+Main:2140004288;Main;2140004288;support.call_112;Llamar al 112
+Main:218377435;Main;218377435;culture.indian;Índica
+Main:225467039;Main;225467039;settings.colorblind.protanopia;Protanopia
+Main:226886990;Main;226886990;safezone.tab.shop;Tienda
+Main:244742376;Main;244742376;form.password;Contraseña
+Main:272361481;Main;272361481;form.password_repeat;Repite contraseña
+Main:273799151;Main;273799151;common.no;No
+Main:288186572;Main;288186572;register.title;Crear \ncuenta
+Main:308192555;Main;308192555;export.include_notes;Incluir mis notas y mi diario
+Main:322829266;Main;322829266;stats.period.all;Todo
+Main:327060977;Main;327060977;notifications.title;NOTIFICACIONES
+Main:335186158;Main;335186158;safezone.store;Guardar en inventario
+Main:342562363;Main;342562363;home.checkin.today;HOY
+Main:357581543;Main;357581543;safezone.buy;Comprar
+Main:361989595;Main;361989595;common.cancel;Cancelar
+Main:365956978;Main;365956978;hobby_label.crafts;Manualidades
+Main:368414985;Main;368414985;culture.african;Africana
+Main:373851005;Main;373851005;stats.weekday.fri;V
+Main:375907693;Main;375907693;home.checkin.now;AHORA
+Main:37887554;Main;37887554;form.name;Nombre
+Main:409470336;Main;409470336;account.logout;Cerrar sesión
+Main:435130537;Main;435130537;safezone.shop.title;TIENDA
+Main:452701688;Main;452701688;common.cancel;Cancelar
+Main:453729817;Main;453729817;checkin.motive.title;Motivo
+Main:464400842;Main;464400842;safezone.sell_confirm;Sí, vender
+Main:4821299556919581045;Main;4821299556919581045;common.coming_soon;Próximamente
+Main:482562932;Main;482562932;minigames.recommended;Recomendado para ti
+Main:509379036;Main;509379036;hobby_label.gardening;Jardinería
+Main:5129199291643824692;Main;5129199291643824692;safezone.coming_soon;PRÓXIMAMENTE
+Main:522309245;Main;522309245;form.month;Mes
+Main:528572616;Main;528572616;hobby_label.painting;Pintar
+Main:532581571;Main;532581571;safezone.sell;Vender
+Main:536172985;Main;536172985;settings.audio.sfx;Efectos
+Main:544298843;Main;544298843;common.close;Cerrar
+Main:545098991;Main;545098991;common.cancel;Cancelar
+Main:555494682;Main;555494682;settings.profile.title;Perfil
+Main:56048369;Main;56048369;form.password;Password
+Main:562199103;Main;562199103;common.yes_delete;Sí, eliminar
+Main:563734160;Main;563734160;settings.appearance.haptics;Vibración
+Main:568083573;Main;568083573;stats.weekday.thu;J
+Main:579113385;Main;579113385;settings.notifications.enable;Activar notificaciones
+Main:580476505;Main;580476505;diary.search;Buscar...
+Main:59388746;Main;59388746;hobby_label.languages;Idiomas
+Main:595781142;Main;595781142;common.loading;Cargando...
+Main:602818556;Main;602818556;postgame.new_record;¡Nuevo récord!
+Main:604143094;Main;604143094;settings.privacy.title;Ayuda y privacidad
+Main:607314191;Main;607314191;hobby_label.writing;Escribir
+Main:610203774;Main;610203774;hobby_label.music;Música
+Main:610221236;Main;610221236;settings.account.delete_message;Esta acción eliminará todos tus datos permanentemente
+Main:619711644;Main;619711644;form.password_current;Contraseña actual
+Main:622033153;Main;622033153;common.cancel;Cancelar
+Main:633036388;Main;633036388;common.yes_erase;Sí, borrar
+Main:644873350;Main;644873350;common.yes_delete;Sí, eliminar
+Main:648141957;Main;648141957;safezone.category.accessories;Accesorios
+Main:660139410;Main;660139410;settings.audio.music;Música
+Main:67440124;Main;67440124;consent.decline;No acepto
+Main:682987763;Main;682987763;settings.account.delete_title;¿Eliminar cuenta?
+Main:685097958;Main;685097958;onboarding.hobbies.subtitle;Elige al menos una
+Main:693153645;Main;693153645;settings.appearance.title;Apariencia
+Main:694726169;Main;694726169;stats.weekday.wed;X
+Main:699108074;Main;699108074;onboarding.culture.title;¿Con qué cultura te identificas?
+Main:699587998;Main;699587998;settings.privacy.help;Recursos de ayuda
+Main:716437706;Main;716437706;safezone.category.accessories;Accesorios
+Main:717482026;Main;717482026;common.cancel;Cancelar
+Main:719119724;Main;719119724;diary.title;DIARIO
+Main:729396707;Main;729396707;login.enter;Login
+Main:737826535;Main;737826535;safezone.category.decoration;Decoración
+Main:76243430;Main;76243430;login.register;Register
+Main:765924954;Main;765924954;onboarding.done.title;¡Todo listo! Bienvenido
+Main:795433729;Main;795433729;settings.data.export;Exportar datos
+Main:80002668;Main;80002668;form.password_new_repeat;Repetir nueva contraseña 
+Main:803131163;Main;803131163;form.year_hint;AAAA
+Main:814896775;Main;814896775;hobby_label.theater;Teatro
+Main:826342223;Main;826342223;export.generate;Generar y compartir
+Main:850217892;Main;850217892;settings.data.delete;Borrar datos
+Main:858537343;Main;858537343;form.email;Email
+Main:86467218;Main;86467218;stats.motives.title;Qué influye en ti
+Main:873090491;Main;873090491;common.close;Cerrar
+Main:883359960;Main;883359960;stats.weekday.tue;M
+Main:885745402;Main;885745402;settings.account.delete;Borrar cuenta
+Main:903272112;Main;903272112;common.cancel;Cancelar
+Main:904031829;Main;904031829;stats.emotions.title;Tus emociones
+Main:909086253;Main;909086253;settings.notifications.title;Notificaciones
+Main:921071178;Main;921071178;safezone.not_enough_coins;No tienes \nsuficientes monedas
+Main:922728551;Main;922728551;export.period.30;30 días
+Main:93483214;Main;93483214;safezone.inventory.title;INVENTARIO
+Main:953045526;Main;953045526;settings.account.change_password;Cambiar contraseña
+Main:959644859;Main;959644859;settings.privacy.diary_analysis;Análisis de escritura para el informe
+Main:963790086;Main;963790086;stats.streak.current;Racha actual
+Main:971266354;Main;971266354;safezone.place_hint;Arrastra el objeto a un punto disponible
+Main:972195590;Main;972195590;home.checkin.title;Registrar emoción de
+Main:987452364;Main;987452364;stats.stability.title;Estabilidad emocional
+Main:99204125;Main;99204125;common.no;No
+StarFisher:143803851;StarFisher;143803851;stars.new;¡Nueva estrella! \nAñadida a tu colección
+StarFisher:2026976317;StarFisher;2026976317;minigame.exit.yes;SÍ
+StarFisher:2044260940;StarFisher;2044260940;stars.book.title;Colección de estrellas
+StarFisher:520464882;StarFisher;520464882;minigame.exit.no;NO
+StarFisher:794827176;StarFisher;794827176;common.close;Cerrar
+StarFisher:850235230;StarFisher;850235230;starfisher.exit.message;¿Salir? Perderás el progreso de la partida (las estrellas pescadas se quedan en tu colección)

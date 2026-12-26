@@ -1,8 +1,8 @@
 using System;
 using System.Threading.Tasks;
 using UnityEngine;
-using Lutra.Core.Events;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Charts
 {
@@ -102,12 +102,11 @@ namespace Lutra.Features.Charts
                 }
 
                 _view?.Render(data, period, chartFrom, heatmapFrom, today);
-                EventBus.EmitChartPeriodChanged(period);
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[ChartsController] LoadDataForPeriod: {ex.Message}\n{ex.StackTrace}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 

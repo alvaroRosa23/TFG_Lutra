@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Minigames
 {
@@ -119,23 +120,23 @@ namespace Lutra.Minigames
         {
             if (_scoreLabel == null || score == _lastScore) return;
             _lastScore = score;
-            _scoreLabel.text = $"Puntuación: {score}";
+            _scoreLabel.text = Loc.T("game.score", ("score", score));
         }
 
         public void SetStreak(int streak)
         {
             if (_streakLabel == null || streak == _lastStreak) return;
             _lastStreak = streak;
-            _streakLabel.text = $"Racha: {streak}";
+            _streakLabel.text = Loc.T("fruitninja.streak", ("n", streak));
         }
 
         public void ShowPhase(FruitNinjaPhase phase)
         {
             switch (phase)
             {
-                case FruitNinjaPhase.Release:    ShowMessage("¡Córtalo todo!"); break;
-                case FruitNinjaPhase.Transition: ShowMessage("Poco a poco, más despacio..."); break;
-                case FruitNinjaPhase.Calm:       ShowMessage("Con calma. Respira."); break;
+                case FruitNinjaPhase.Release:    ShowMessage(Loc.T("fruitninja.phase.release")); break;
+                case FruitNinjaPhase.Transition: ShowMessage(Loc.T("fruitninja.phase.transition")); break;
+                case FruitNinjaPhase.Calm:       ShowMessage(Loc.T("fruitninja.phase.calm")); break;
             }
         }
 
@@ -143,10 +144,10 @@ namespace Lutra.Minigames
         {
             switch (kind)
             {
-                case SliceableKind.Burst:      ShowMessage("¡Ráfaga!"); break;
-                case SliceableKind.Rain:       ShowMessage("¡Lluvia!"); break;
-                case SliceableKind.Crossfire:  ShowMessage("¡Desde los lados!"); break;
-                case SliceableKind.SlowMotion: ShowMessage("Cámara lenta"); break;
+                case SliceableKind.Burst:      ShowMessage(Loc.T("fruitninja.special.burst")); break;
+                case SliceableKind.Rain:       ShowMessage(Loc.T("fruitninja.special.rain")); break;
+                case SliceableKind.Crossfire:  ShowMessage(Loc.T("fruitninja.special.crossfire")); break;
+                case SliceableKind.SlowMotion: ShowMessage(Loc.T("fruitninja.special.slow")); break;
             }
         }
 
@@ -161,7 +162,7 @@ namespace Lutra.Minigames
         public void ShowCombo(int count)
         {
             if (_comboLabel == null) return;
-            _comboLabel.text = $"Combo x{count}";
+            _comboLabel.text = Loc.T("fruitninja.combo", ("n", count));
             _comboTimer = _comboSeconds;
             if (_comboGroup != null) _comboGroup.alpha = 1f;
         }

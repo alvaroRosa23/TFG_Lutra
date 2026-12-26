@@ -2,7 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Systems;
 using Lutra.UI.Theme;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Who5
 {
@@ -86,10 +88,10 @@ namespace Lutra.Features.Who5
 
         // ── API pública ────────────────────────────────────────────────
 
-        public void ShowIntro(string instructions)
+        public void ShowIntro(string instructions, string citation)
         {
             _showPanel(_introPanel);
-            _setText(_introLabel, instructions);
+            _setText(_introLabel, $"{instructions}\n\n<size=45%>{citation}</size>");
             _setCloseVisible(true);
         }
 
@@ -100,7 +102,7 @@ namespace Lutra.Features.Who5
             _showPanel(_questionPanel);
             _setCloseVisible(true);
 
-            _setText(_progressLabel, $"Pregunta {itemIndex + 1} de {itemCount}");
+            _setText(_progressLabel, Loc.T("who5.progress", ("n", itemIndex + 1), ("total", itemCount)));
             if (_progressFill != null) _progressFill.fillAmount = (itemIndex + 1) / (float)itemCount;
             _setText(_itemPrefixLabel, prefix);
             _setText(_itemLabel, item);
@@ -112,7 +114,7 @@ namespace Lutra.Features.Who5
             SetSelectedOption(selectedOption);
 
             if (_previousButton != null) _previousButton.gameObject.SetActive(itemIndex > 0);
-            _setText(_nextButtonLabel, isLast ? "Enviar" : "Siguiente");
+            _setText(_nextButtonLabel, Loc.T(isLast ? "who5.send" : "common.next"));
         }
 
         /// <summary>Resalta la opción elegida y activa "Siguiente"/"Enviar" solo si hay una.</summary>
@@ -141,8 +143,8 @@ namespace Lutra.Features.Who5
             _showPanel(_thanksPanel);
             _setCloseVisible(false);
 
-            _setText(_scoreLabel, $"Tu índice de bienestar: {score} / 100");
-            _setText(_coinsLabel, coins > 0 ? $"+{coins} monedas" : string.Empty);
+            _setText(_scoreLabel, Loc.T("who5.score", ("score", score)));
+            _setText(_coinsLabel, coins > 0 ? Loc.Plural("units.coins_plus", coins) : string.Empty);
             _setText(_nextDateLabel, nextDateText);
         }
 

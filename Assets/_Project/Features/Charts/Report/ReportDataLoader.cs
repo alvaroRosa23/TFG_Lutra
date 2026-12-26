@@ -5,6 +5,7 @@ using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
+using Lutra.Core.Localization;
 using Lutra.Core.Systems;
 
 namespace Lutra.Features.Charts
@@ -15,23 +16,18 @@ namespace Lutra.Features.Charts
     /// </summary>
     public static class ReportDataLoader
     {
-        private const string LexiconResource = "DiaryLexicon_es";
+        private static readonly Dictionary<string, DiaryLexicon> _lexicons = new Dictionary<string, DiaryLexicon>();
 
-        private static DiaryLexicon _lexicon;
-
-        /// <summary>Diccionario del diario (Assets/Resources/DiaryLexicon_es.txt), cargado una sola vez.</summary>
-        public static DiaryLexicon Lexicon
+        /// <summary>Diccionario del diario en un idioma (Assets/Resources/DiaryLexicon_{idioma}.txt), cargado una sola vez.</summary>
+        private static DiaryLexicon _lexicon(string language)
         {
-            get
-            {
-                if (_lexicon != null) return _lexicon;
+            if (_lexicons.TryGetValue(language, out var lexicon)) return lexicon;
 
-                var asset = Resources.Load<TextAsset>(LexiconResource);
-                if (asset == null)
-                    Debug.LogWarning($"[ReportDataLoader] No se encontró Resources/{LexiconResource}: sin análisis de lenguaje.");
-                _lexicon = DiaryLexicon.Parse(asset != null ? asset.text : string.Empty);
-                return _lexicon;
-            }
+            string resource = $"DiaryLexicon_{language}";
+            var    asset    = Resources.Load<TextAsset>(resource);
+            if (asset == null)
+                Debug.LogWarning($"[ReportDataLoader] No se encontró Resources/{resource}: sin análisis de lenguaje.");
+            return _lexicons[language] = DiaryLexicon.Parse(asset != null ? asset.text : string.Empty);
         }
 
         /// <summary>
@@ -75,7 +71,8 @@ namespace Lutra.Features.Charts
                 Who5Responses        = await repo.GetScaleResponsesForPeriod(ScaleType.Who5, DateTime.MinValue, to),
                 SupportNotifications = await repo.GetNotificationsOfTypeForPeriod(NotificationType.Support, from, to),
                 DiaryAnalysisEnabled = ConsentGate.IsDiaryAnalysisEnabled(profile),
-                Lexicon              = Lexicon
+                Lexicon              = _lexicon(Languages.Spanish),
+                LexiconEn            = _lexicon(Languages.English)
             };
 
             if (ServiceLocator.TryGet<StreakManager>(out var streaks))

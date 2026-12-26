@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Notifications
 {
@@ -57,8 +58,8 @@ namespace Lutra.Features.Notifications
             _notification = notification;
 
             if (_icon != null && icon != null) _icon.sprite = icon;
-            if (_titleLabel != null) _titleLabel.text = notification.Title ?? string.Empty;
-            if (_bodyLabel  != null) _bodyLabel.text  = notification.Body  ?? string.Empty;
+            if (_titleLabel != null) _titleLabel.text = StoredText.Render(notification.Title) ?? string.Empty;
+            if (_bodyLabel  != null) _bodyLabel.text  = StoredText.Render(notification.Body)  ?? string.Empty;
             if (_timeLabel  != null) _timeLabel.text  = timeText ?? string.Empty;
 
             if (_unreadDot != null)

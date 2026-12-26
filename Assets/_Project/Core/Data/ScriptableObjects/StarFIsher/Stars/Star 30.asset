@@ -18,7 +18,7 @@ MonoBehaviour:
   isStreakSpecial: 1
   sprite: {fileID: 0}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  weight: 5.4 masas solares
+  weight: 5,4 masas solares
   age: "70M a\xF1os"
   description: "Mientras todo el cielo gira, Polar se queda en su sitio, fiel, noche
     tras noche. Por eso es la estrella que te gu\xEDa cuando te pierdes. Solo se

@@ -127,6 +127,10 @@ namespace Lutra.Core.Systems
             Debug.Log($"[FirestoreManager] Perfil guardado en Firestore para: {profile.FirebaseUserId}");
         }
 
+        /// <summary>
+        /// Perfil guardado, o null si la cuenta aún no tiene. Si la lectura falla (p. ej. sin conexión)
+        /// lanza: devolver null haría creer que la cuenta es nueva y se sobrescribiría su perfil.
+        /// </summary>
         public async Task<UserProfile> GetUserProfile(string firebaseUserId)
         {
             try
@@ -159,7 +163,7 @@ namespace Lutra.Core.Systems
             catch (Exception ex)
             {
                 Debug.LogError($"[FirestoreManager] GetUserProfile: {ex.Message}");
-                return null;
+                throw;
             }
         }
 
@@ -672,6 +676,13 @@ namespace Lutra.Core.Systems
         // ══════════════════════════════════════════════════════════════
         // BORRADO DE CUENTA
         // ══════════════════════════════════════════════════════════════
+
+        /// <summary>
+        /// Lanza si no se llega al servidor. Sin conexión los borrados se quedan en cola y su await no
+        /// termina, así que conviene comprobarlo antes de un borrado que el usuario está esperando.
+        /// </summary>
+        public Task EnsureServerReachable(string firebaseUserId)
+            => _userDoc(firebaseUserId).GetSnapshotAsync(Source.Server);
 
         /// <summary>
         /// Elimina el documento del usuario y todas sus subcolecciones.

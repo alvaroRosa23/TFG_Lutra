@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using SQLite;
-// UnlockedItems ahora se persisten en la tabla UnlockedItem (relación 1-N).
+// UnlockedItems ahora se persisten en la tabla InventoryItem (relación 1-N).
 // La propiedad [Ignore] se carga por separado con DataRepository.GetUnlockedItemIds().
 
 namespace Lutra.Core.Data.Models

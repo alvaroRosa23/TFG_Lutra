@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Events;
+using Lutra.Core.Localization;
 
 namespace Lutra.UI.Components
 {
@@ -16,8 +18,6 @@ namespace Lutra.UI.Components
 
         [Header("Aspecto (opcional)")]
         [SerializeField] private TextMeshProUGUI _label;
-        [SerializeField] private string          _showText = "Ver";
-        [SerializeField] private string          _hideText = "Ocultar";
         [SerializeField] private Image           _icon;
         [SerializeField] private Sprite          _showSprite;
         [SerializeField] private Sprite          _hideSprite;
@@ -53,12 +53,27 @@ namespace Lutra.UI.Components
                     input.ForceLabelUpdate();
                 }
 
-            if (_label != null) _label.text = visible ? _hideText : _showText;
+            _refreshLabel();
             if (_icon != null)
             {
                 var sprite = visible ? _hideSprite : _showSprite;
                 if (sprite != null) _icon.sprite = sprite;
             }
+        }
+
+        private void OnEnable()
+        {
+            EventBus.OnLanguageChanged += _onLanguageChanged;
+            _refreshLabel();
+        }
+
+        private void OnDisable() => EventBus.OnLanguageChanged -= _onLanguageChanged;
+
+        private void _onLanguageChanged(string language) => _refreshLabel();
+
+        private void _refreshLabel()
+        {
+            if (_label != null) _label.text = Loc.T(_visible ? "form.password_hide" : "form.password_show");
         }
 
         private void _onClicked() => SetVisible(!_visible);

@@ -45,7 +45,7 @@ Contexto: sin ejes no se entendía qué es arriba/abajo ni qué día es cada pun
 
 ## Arreglos pendientes
 
-- [ ] **Hitos de racha sin decoración** (`BUGS.md`): crear los `SafeZoneItem` `streak_reward_7d`, `streak_reward_14d` y `streak_reward_30d` y desbloquearlos con `DataRepository.UnlockItem` en `StreakManager` (añadiendo `ItemId` y el texto "y una decoración nueva para tu Zona Segura" a su `RewardGrant`), o quitar la emisión de `EmitRewardEarned`. Requiere decidir las decoraciones (arte) antes de programarlo
+- [ ] **Hitos de racha sin decoración** (`BUGS.md`): crear los `SafeZoneItem` `streak_reward_7d`, `streak_reward_14d` y `streak_reward_30d` y desbloquearlos con `DataRepository.UnlockItem` en `StreakManager` (añadiendo `ItemId` y el texto "y una decoración nueva para tu Zona Segura" a su `RewardGrant`). Requiere decidir las decoraciones (arte) antes de programarlo
 
 ## Fase 3 · WHO-5 (código hecho)
 
@@ -274,6 +274,10 @@ Se hacen todos juntos al terminar las fases de código. Al completarlos, probar 
 | 2026-12-19 | Constelación Lutra = la cara de la nutria (30 puntos, una estrella cada uno), cada parte con una rareza: contorno común, orejas y bigotes poco comunes, hocico raras, nariz épicas, ojos legendarias; las estrellas sin arte toman el color de su rareza | La forma se reconoce y los colores enseñan las rarezas; el reparto coincide con el catálogo (12/8/5/3/2) |
 | 2026-12-19 | Nombres de los minijuegos: DJ Lutra (Beatmaker), Lutra Voladora (BreathJump), Pompa va (FruitNinja), Universo Lutra (StarFisher) | Decisión del autor; `MinigameDefinition.displayName` y `MinigameType.ToDisplayName()` iguales |
 | 2026-12-19 | Libro y cielo montados con menús de editor (`StarCollectionUiBuilder`) que copian el estilo de la escena (caja del diálogo de salida, botones, fondo de Universo Lutra) | Usar solo assets propios y mantener la estética sin montar a mano |
+| 2026-12-26 | Reorganización interna sin separar el `asmdef` ni partir `SafeZoneView` / `MainMenuScreen` | Obligarían a tocar la escena o romper dependencias `Core` ↔ `UI`; se harán cuando toque modificar esas pantallas |
+| 2026-12-26 | Accesorios de la mascota y preguntas sugeridas del diario: no se implementan (la pestaña Accesorios se queda en "Próximamente"). Código borrado | Decisión del autor |
+| 2026-12-26 | "Borrar datos" vacía nube y dispositivo y repite el onboarding; se conservan email y contraseña | Decisión del autor: es empezar la cuenta de cero |
+| 2026-12-26 | Localización con sistema propio (CSV + `Loc` + `LocalizedText`) en vez de Unity Localization; informe en el idioma de la app con opción de cambiarlo; 024 indicando que es de España más texto general para otros países | El paquete añade Addressables y carga asíncrona y encaja mal con las clases puras con tests. Fases en `LOCALIZATION.md` |
 
 ## Pendiente de confirmar
 

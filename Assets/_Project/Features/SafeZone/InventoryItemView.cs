@@ -31,7 +31,7 @@ namespace Lutra.Features.SafeZone
             _onSelected = onSelected;
 
             if (_nameLabel != null)
-                _nameLabel.text = item.displayName;
+                _nameLabel.text = item.Name;
 
             if (_previewImage != null && item.previewSprite != null)
             {

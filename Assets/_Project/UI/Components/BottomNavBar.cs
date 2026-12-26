@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Lutra.Core.Architecture;
 using Lutra.Core.Events;
+using Lutra.Core.Localization;
 
 namespace Lutra.UI.Components
 {
@@ -155,7 +156,7 @@ namespace Lutra.UI.Components
                 _centerButtonIcon.sprite = (state == AppState.MainMenu) ? _emotionIcon : _homeIcon;
 
             if (_centerButtonLabel != null)
-                _centerButtonLabel.text = (state == AppState.MainMenu) ? "¿Qué tal?" : "Menú";
+                _centerButtonLabel.text = Loc.T(state == AppState.MainMenu ? "nav.checkin" : "nav.menu");
         }
 
         private void _onVisibilityRequested(bool visible) => _setVisible(visible && !_hiddenByState);

@@ -6,6 +6,7 @@ using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Events;
+using Lutra.Core.Localization;
 
 namespace Lutra.Core.Systems
 {
@@ -41,6 +42,17 @@ namespace Lutra.Core.Systems
         }
 
         // ── API pública ────────────────────────────────────────────────
+
+        /// <summary>
+        /// Entrega una recompensa: suma sus monedas y la publica (centro de notificaciones y sonido).
+        /// Es la única forma de dar una recompensa; los ítems se desbloquean antes de llamarla.
+        /// </summary>
+        public static async Task GrantAsync(RewardGrant grant)
+        {
+            if (grant.Coins > 0)
+                await ServiceLocator.Get<DataRepository>().AddCoins(grant.Coins);
+            EventBus.EmitRewardGranted(grant);
+        }
 
         /// <summary>
         /// Punto de entrada principal. Evalúa todas las condiciones de recompensa
@@ -151,14 +163,6 @@ namespace Lutra.Core.Systems
         /// </summary>
         private async Task _grantReward(RewardDefinition reward, UserProfile profile)
         {
-            // Entregar monedas
-            if (reward.coinValue > 0)
-            {
-                await Repository.AddCoins(reward.coinValue);
-                var updatedProfile = await Repository.GetUserProfile();
-                EventBus.EmitCoinsChanged(updatedProfile?.Coins ?? 0);
-            }
-
             // Desbloquear ítem asociado en la tabla normalizada
             if (!string.IsNullOrEmpty(reward.itemId))
                 await Repository.UnlockItem(profile.Id, reward.itemId);
@@ -172,14 +176,12 @@ namespace Lutra.Core.Systems
             if (!profile.UnlockedItems.Contains(reward.rewardId))
                 profile.UnlockedItems.Add(reward.rewardId);
 
-            EventBus.EmitRewardEarned(reward.rewardId, reward.type);
-            EventBus.EmitRewardUnlocked(reward);
-            EventBus.EmitRewardGranted(new RewardGrant
+            await GrantAsync(new RewardGrant
             {
                 Source    = RewardSource.RewardDefinition,
                 Coins     = reward.coinValue,
                 ItemId    = string.IsNullOrEmpty(reward.itemId) ? null : reward.itemId,
-                Title     = string.IsNullOrEmpty(reward.displayName) ? "¡Nueva recompensa!" : reward.displayName,
+                Title     = string.IsNullOrEmpty(reward.displayName) ? StoredText.Of("reward.new.title") : reward.displayName,
                 Body      = _rewardBody(reward),
                 SourceRef = reward.rewardId
             });
@@ -193,9 +195,9 @@ namespace Lutra.Core.Systems
             bool hasCoins = reward.coinValue > 0;
             bool hasItem  = !string.IsNullOrEmpty(reward.itemId);
 
-            if (hasCoins && hasItem) return $"+{reward.coinValue} monedas y un objeto nuevo para tu Zona Segura";
-            if (hasItem)             return "Un objeto nuevo para tu Zona Segura";
-            return $"+{reward.coinValue} monedas";
+            if (hasCoins && hasItem) return StoredText.Of("reward.coins_and_item", ("n", reward.coinValue));
+            if (hasItem)             return StoredText.Of("reward.item");
+            return StoredText.Plural("units.coins_plus", reward.coinValue);
         }
 
         private void _onEmotionRegistered(EmotionRecord record)

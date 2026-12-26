@@ -7,10 +7,10 @@ using Lutra.Core.Audio;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
 using Lutra.Core.Data.ScriptableObjects;
-using Lutra.Core.Events;
 using Lutra.Core.Systems;
 using Lutra.Features.StarCollection;
 using Lutra.UI.Components;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.SafeZone
 {
@@ -88,7 +88,7 @@ namespace Lutra.Features.SafeZone
             catch (Exception ex)
             {
                 Debug.LogError($"[SafeZoneController] OpenSafeZone: {ex.Message}\n{ex.StackTrace}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -123,7 +123,7 @@ namespace Lutra.Features.SafeZone
                     if (streak < item.requiredStreakDays)
                     {
                         ToastNotification.ShowError(
-                            $"Necesitas {item.requiredStreakDays} días de racha");
+                            Loc.T("safezone.need_streak", ("n", item.requiredStreakDays)));
                         return;
                     }
                     await _addToInventory(item.itemId);
@@ -140,7 +140,6 @@ namespace Lutra.Features.SafeZone
                     await _addToInventory(item.itemId);
 
                     _cachedProfile = await Repo.GetUserProfile();
-                    EventBus.EmitCoinsChanged(_cachedProfile?.Coins ?? 0);
                 }
 
                 AudioManager.Play(SoundId.ShopBuy);
@@ -150,7 +149,7 @@ namespace Lutra.Features.SafeZone
             catch (Exception ex)
             {
                 Debug.LogError($"[SafeZoneController] _safeBuyConfirmed: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -166,8 +165,8 @@ namespace Lutra.Features.SafeZone
             {
                 _view.HideInventoryItemPopup();
                 ToastNotification.ShowError(item.size == ItemSize.Wall
-                    ? "No queda pared libre: guarda un cuadro para hacer sitio"
-                    : $"No queda ningún hueco libre donde quepa ({item.size.ToDisplayName().ToLowerInvariant()})");
+                    ? Loc.T("safezone.no_wall")
+                    : Loc.T("safezone.no_slot", ("size", item.size.ToDisplayName())));
                 return;
             }
 
@@ -205,7 +204,7 @@ namespace Lutra.Features.SafeZone
             catch (Exception ex)
             {
                 Debug.LogError($"[SafeZoneController] _safePlacementConfirmed: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -267,7 +266,7 @@ namespace Lutra.Features.SafeZone
             catch (Exception ex)
             {
                 Debug.LogError($"[SafeZoneController] _safeRemoveConfirmed: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -300,7 +299,6 @@ namespace Lutra.Features.SafeZone
                 AudioManager.Play(SoundId.ItemSell);
 
                 _cachedProfile = await Repo.GetUserProfile();
-                EventBus.EmitCoinsChanged(_cachedProfile?.Coins ?? 0);
 
                 await _loadInventory();
                 _refreshView();
@@ -308,7 +306,7 @@ namespace Lutra.Features.SafeZone
             catch (Exception ex)
             {
                 Debug.LogError($"[SafeZoneController] _safeSellConfirmed: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -345,7 +343,7 @@ namespace Lutra.Features.SafeZone
             catch (Exception ex)
             {
                 Debug.LogError($"[SafeZoneController] _safePlacementFromDrop: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -415,7 +413,7 @@ namespace Lutra.Features.SafeZone
             catch (Exception ex)
             {
                 Debug.LogError($"[SafeZoneController] _safeOpenStarSky: {ex.Message}");
-                ToastNotification.ShowError("Algo fue mal, inténtalo de nuevo");
+                ToastNotification.ShowError(Loc.T("common.error.generic"));
             }
         }
 
@@ -431,7 +429,7 @@ namespace Lutra.Features.SafeZone
                 var collection = new StarCollectionStore(_starCatalog);
                 await collection.LoadAsync();
                 bool granted = await collection.GrantRewardIfCompleteAsync();
-                if (granted) ToastNotification.ShowSuccess("¡Has registrado todas las estrellas! Ya puedes usar el telescopio");
+                if (granted) ToastNotification.ShowSuccess(Loc.T("safezone.telescope_ready"));
                 return granted;
             }
             catch (Exception ex)
@@ -501,7 +499,6 @@ namespace Lutra.Features.SafeZone
                 if (streak < item.requiredStreakDays) continue;
 
                 await Repo.UnlockItem(_cachedProfile.Id, item.itemId);
-                EventBus.EmitRewardEarned(item.itemId, RewardType.RoomDecoration);
             }
         }
 

@@ -4,7 +4,6 @@ using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
-using Lutra.Features.Who5;
 
 namespace Lutra.Core.Systems
 {
@@ -33,6 +32,13 @@ namespace Lutra.Core.Systems
         {
             if (ServiceLocator.TryGet<NotificationManager>(out var notifications))
                 notifications.ScheduleWho5Reminder(Who5Questionnaire.NextAvailableDate(completedAt));
+        }
+
+        /// <summary>Vuelve a programar el push pendiente con el texto en el idioma actual.</summary>
+        public static async Task RefreshReminder()
+        {
+            var last = await ServiceLocator.Get<DataRepository>().GetLastScaleResponse(ScaleType.Who5);
+            if (last != null) ScheduleNextReminder(last.CompletedAt);
         }
 
         // ── Métodos privados ───────────────────────────────────────────

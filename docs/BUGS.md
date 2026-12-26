@@ -2,9 +2,21 @@
 
 ## Pendiente antes del build final
 
+- Cambiar el nombre del producto en *Player Settings* (`productName` es `game`) a "Lutra"
 - Eliminar `LutraBootstrapTest.cs` (en `Core/Utils/`)
-- Eliminar `UnlockedItem.cs` (en `Core/Data/Models/`) — reemplazado por `InventoryItem`; el archivo antiguo no se usa pero compila sin errores
 - Borrar `Assets/_Recovery/0.unity` (copia de recuperación automática de Unity, 2 MB) y `Assets/Scenes/SampleScene.unity` (plantilla, ya desactivada en Build Settings)
+
+## Resuelto — Revisión de arquitectura (2026-12-26)
+
+- **Un fallo de Firestore al entrar podía borrar el perfil.** `FirestoreManager.GetUserProfile` devolvía `null` también cuando fallaba la lectura; sin perfil local se abría el onboarding y al terminarlo se sobrescribían nombre, preferencias y monedas. Ahora lanza, y `SessionFlow` vuelve a Login con un aviso.
+- **"Borrar datos" no borraba la nube.** Solo vaciaba el dispositivo y al momento se restauraba todo desde Firestore. Ahora borra ambos y vuelve al onboarding (ver `SettingsManager.DeleteAllData` en `SYSTEMS.md`).
+- **"Breath Jump" en Estadísticas.** Las frases de respiración usaban el nombre antiguo; ahora "Lutra Voladora".
+- **Informe: "de 8" emociones.** El PDF decía "X de 8" y "ln 8" aunque desde que existe Cansancio son 9 (el cálculo ya usaba 9). Ahora sale del enum.
+- Mejoras internas sin cambios visibles: `SessionFlow`, `RewardSystem.GrantAsync`, `UIContainer.Clear`, navegación solo en `AppStateMachine`, `DataRepository` dividido por temas, 7 eventos sin suscriptores y 5 clases sin uso eliminados.
+
+## Pendiente — Objetos de racha sin aviso (2026-12-26)
+
+`SafeZoneController._unlockStreakItems` desbloquea los objetos de racha en silencio: no llama a `RewardSystem.GrantAsync`, así que no llega ninguna notificación. Decidir si debe avisar.
 
 ## Pendiente — Auditoría de documentación y privacidad (2026-10-09)
 
@@ -12,7 +24,6 @@
 - ~~**Logs con datos personales en release.**~~ **Resuelto (2026-10-09).** `GameManager._configureLogging` (`RuntimeInitializeOnLoadMethod`, antes de cargar la escena) hace `Debug.unityLogger.logEnabled = Debug.isDebugBuild`: sin logs en las builds de release (había `Debug.Log` con email, nombre y UID, que en Android van a logcat). En el editor y en las Development Build se mantienen.
 - ~~**Reglas de Firestore fuera del repositorio.**~~ **Resuelto (2026-10-09).** Copia en `firestore.rules` (raíz del repositorio). Comprobado en la consola: `notifications` y `scaleResponses` se sincronizan.
 - ~~**Colores del diario duplicados.**~~ **Resuelto (2026-12-17).** Se quitó `DiaryView._getEmotionColor`: el icono del editor teñía la carita con el color de la emoción (salía verde mientras en la lista era amarilla). Ahora muestra la misma carita del ánimo del día que la tarjeta.
-- **`MascotCustomizer.Start` es `async void` sin `try/catch`.** Lo permite la excepción de lifecycle de Unity, pero una excepción ahí no se registra con el formato del proyecto. Envolver en `try/catch` como el resto.
 
 ## Resuelto — Pruebas de uso (2026-12-14)
 
@@ -63,7 +74,7 @@ Escenas y prefabs editados como YAML o con los menús de montaje: **pendiente de
 
 ## Pendiente — Hitos de racha no entregan la decoración
 
-`StreakManager._checkMilestoneRewards` emite `EventBus.EmitRewardEarned("streak_reward_{7|14|30}d", RoomDecoration)`, pero **ningún sistema se suscribe a `OnRewardEarned`** y no existen ítems con esos ids. El usuario recibe las monedas del hito (20/50/100) pero nunca la decoración. Opciones: crear los `SafeZoneItem` y desbloquearlos con `DataRepository.UnlockItem` en el propio `StreakManager` (y añadir el ítem a su `RewardGrant`), o quitar la emisión. Mientras tanto, la notificación del hito solo menciona las monedas.
+Los hitos de racha (7/14/30 días) no entregan ninguna decoración: no existen ítems con esos ids. El usuario recibe las monedas del hito (20/50/100) pero nunca la decoración. Opciones: crear los `SafeZoneItem` y desbloquearlos con `DataRepository.UnlockItem` en el propio `StreakManager` (y añadir el ítem a su `RewardGrant`), o quitar la emisión. Mientras tanto, la notificación del hito solo menciona las monedas.
 
 ## Resuelto — Estadísticas (rediseño, fases 1, 5 y 6)
 

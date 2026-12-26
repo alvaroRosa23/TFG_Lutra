@@ -1,6 +1,6 @@
 using System;
 using NUnit.Framework;
-using Lutra.Features.Who5;
+using Lutra.Core.Systems;
 
 namespace Lutra.Tests
 {
@@ -15,6 +15,9 @@ namespace Lutra.Tests
             Assert.AreEqual(6, Who5Questionnaire.Options.Length);
             Assert.AreEqual(5, Who5Questionnaire.Options[0].value);
             Assert.AreEqual(0, Who5Questionnaire.Options[5].value);
+            Assert.AreEqual("Me he sentido alegre y de buen humor.", Who5Questionnaire.Items[0]);
+            Assert.AreEqual("Todo el tiempo", Who5Questionnaire.Options[0].label);
+            Assert.AreEqual("Nunca", Who5Questionnaire.Options[5].label);
         }
 
         [Test]

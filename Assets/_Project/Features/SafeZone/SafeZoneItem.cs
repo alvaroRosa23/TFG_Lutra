@@ -1,4 +1,5 @@
 using UnityEngine;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.SafeZone
 {
@@ -68,6 +69,12 @@ namespace Lutra.Features.SafeZone
         [Tooltip("Acción del botón \"Usar\" en el menú del ítem colocado")]
         public SafeZoneItemInteraction interaction = SafeZoneItemInteraction.None;
         public string interactionLabel = "Mirar las estrellas";
+
+        // ── Textos en el idioma actual ─────────────────────────────────
+        // Mandan los de la tabla (item.{itemId}.*); los de arriba son la reserva si falta la fila.
+
+        public string Name            => Loc.Asset($"item.{itemId}.name", displayName);
+        public string InteractionText => Loc.Asset($"item.{itemId}.interaction", interactionLabel);
 
         /// <summary>Se puede vender (tiene precio y no es una recompensa).</summary>
         public bool CanBeSold => coinCost > 0 && !isRewardOnly;

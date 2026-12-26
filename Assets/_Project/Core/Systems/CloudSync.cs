@@ -7,7 +7,6 @@ using UnityEngine;
 using Lutra.Core.Architecture;
 using Lutra.Core.Data.Models;
 using Lutra.Core.Data.Persistence;
-using Lutra.Core.Events;
 
 namespace Lutra.Core.Systems
 {
@@ -57,6 +56,14 @@ namespace Lutra.Core.Systems
                 profile.FirebaseUserId == uid ? fs.SaveUserProfile(profile) : Task.CompletedTask);
         }
 
+        /// <summary>Perfil recién creado en el onboarding: sube también el saldo inicial.</summary>
+        public static void PushNewProfile(UserProfile profile)
+            => _push("perfil nuevo", (fs, uid) => fs.SaveUserProfile(profile, includeCoins: true));
+
+        /// <summary>Marca el último check-in (para saber en otro dispositivo si ya se hizo hoy).</summary>
+        public static void PushLastCheckIn(DateTime date, EmotionType emotion)
+            => _push("último check-in", (fs, uid) => fs.SaveLastCheckIn(uid, date, emotion));
+
         public static void PushCoinsDelta(int delta)
         {
             if (delta == 0) return;
@@ -96,6 +103,9 @@ namespace Lutra.Core.Systems
             return _syncing;
         }
 
+        /// <summary>Termina cuando no hay ninguna reconciliación en curso (no lanza).</summary>
+        public static Task WhenIdle() => _syncing ?? Task.CompletedTask;
+
         private static async Task _safeSyncAll(DataRepository repo)
         {
             try { await _syncAll(repo); }
@@ -124,9 +134,6 @@ namespace Lutra.Core.Systems
             await _step("inventario",       () => _syncInventory(fs, uid, repo, profile.Id, state));
             await _step("cuestionarios",    () => _syncScaleResponses(fs, uid, repo));
             await _step("notificaciones",   () => _syncNotifications(fs, uid, repo));
-
-            var updated = await repo.GetUserProfile();
-            if (updated != null) EventBus.EmitCoinsChanged(updated.Coins);
 
             Debug.Log("[CloudSync] Sincronización con Firestore completada.");
         }

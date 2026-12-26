@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Lutra.Core.Localization;
 
 namespace Lutra.UI.Components
 {
@@ -29,21 +30,6 @@ namespace Lutra.UI.Components
         [SerializeField] private Button          _call112Button;
         [SerializeField] private Button          _closeButton;
         [SerializeField] private TextMeshProUGUI _closeLabel;
-
-        // ── Textos ─────────────────────────────────────────────────────
-
-        private const string AlertTitle = "Estamos contigo";
-        private const string AlertMessage =
-            "Parece que estos días están siendo difíciles. No tienes que pasarlo solo/a.\n\n" +
-            "Si necesitas hablar con alguien ahora, el 024 te atiende gratis, de forma confidencial y a cualquier hora.\n\n" +
-            "También puedes compartir cómo te sientes con tu profesional.";
-
-        private const string ResourcesTitle = "Recursos de ayuda";
-        private const string ResourcesMessage =
-            "024 · Línea de atención a la conducta suicida: gratuita, confidencial, 24 horas.\n\n" +
-            "112 · Emergencias.\n\n" +
-            "Lutra no es un servicio de emergencias ni una herramienta de diagnóstico. " +
-            "Si lo necesitas, habla con tu profesional.";
 
         // ── Unity lifecycle ────────────────────────────────────────────
 
@@ -81,7 +67,7 @@ namespace Lutra.UI.Components
                 Debug.LogWarning("[SupportDialog] No hay SupportDialog en la escena.");
                 return;
             }
-            _instance._show(AlertTitle, AlertMessage, "Ahora no");
+            _instance._show(Loc.T("support.alert.title"), Loc.T("support.alert.message"), Loc.T("support.alert.close"));
         }
 
         /// <summary>Recursos de ayuda (Ajustes, notificación de apoyo).</summary>
@@ -92,7 +78,7 @@ namespace Lutra.UI.Components
                 Debug.LogWarning("[SupportDialog] No hay SupportDialog en la escena.");
                 return;
             }
-            _instance._show(ResourcesTitle, ResourcesMessage, "Cerrar");
+            _instance._show(Loc.T("support.resources.title"), Loc.T("support.resources.message"), Loc.T("common.close"));
         }
 
         // ── Métodos privados ───────────────────────────────────────────

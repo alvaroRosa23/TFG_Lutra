@@ -108,3 +108,7 @@ InitTestScene*.unity*
 # Firebase native plugins (>100MB, no subir a GitHub)
 /[Aa]ssets/Firebase/Plugins/x86_64/*.bundle
 /[Aa]ssets/Firebase/Plugins/x86_64/*.so
+
+# Comprobaciones locales y ajustes personales
+LutraCore_check.dll
+.claude/settings.local.json

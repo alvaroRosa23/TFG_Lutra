@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using Lutra.Core.Data.Models;
+using Lutra.Core.Localization;
 
 namespace Lutra.Features.Settings
 {
@@ -212,6 +213,14 @@ namespace Lutra.Features.Settings
             if (_feedbackLabel         != null) _feedbackLabel.gameObject.SetActive(false);
         }
 
+        private void OnDisable()
+        {
+            // Al salir de la pantalla la corrutina que oculta el mensaje se corta: se oculta aquí
+            // para que no siga visible al volver a entrar
+            _feedbackCoroutine = null;
+            if (_feedbackLabel != null) _feedbackLabel.gameObject.SetActive(false);
+        }
+
         private void OnDestroy()
         {
             _helpResourcesButton?.onClick.RemoveAllListeners();
@@ -291,7 +300,7 @@ namespace Lutra.Features.Settings
             _refreshColorblindButtons();
 
             // Idioma
-            _activeLanguage = settings.Language;
+            _activeLanguage = string.IsNullOrEmpty(settings.Language) ? Loc.Language : settings.Language;
             _refreshLanguageButtons();
         }
 
@@ -331,7 +340,7 @@ namespace Lutra.Features.Settings
             _feedbackCoroutine = StartCoroutine(_hideFeedbackAfterDelay(3f));
         }
 
-        /// <summary>Muestra el panel de confirmación de borrado de datos locales.</summary>
+        /// <summary>Muestra el panel de confirmación de borrado de datos.</summary>
         public void ShowDeleteConfirmation()
         {
             if (_confirmDeletePanel != null)
@@ -409,22 +418,22 @@ namespace Lutra.Features.Settings
 
             if (!int.TryParse(dayStr, out int day) || day < 1 || day > 31)
             {
-                ShowFeedback("El día debe estar entre 1 y 31.", isError: true);
+                ShowFeedback(Loc.T("settings.profile.day_error"), isError: true);
                 return;
             }
             if (!int.TryParse(monthStr, out int month) || month < 1 || month > 12)
             {
-                ShowFeedback("El mes debe estar entre 1 y 12.", isError: true);
+                ShowFeedback(Loc.T("settings.profile.month_error"), isError: true);
                 return;
             }
             if (!int.TryParse(yearStr, out int year) || year < 1900 || year > DateTime.Today.Year)
             {
-                ShowFeedback($"El año debe estar entre 1900 y {DateTime.Today.Year}.", isError: true);
+                ShowFeedback(Loc.T("settings.profile.year_error", ("min", 1900), ("max", DateTime.Today.Year)), isError: true);
                 return;
             }
             if (!_isValidDate(day, month, year))
             {
-                ShowFeedback("La fecha de nacimiento no es válida.", isError: true);
+                ShowFeedback(Loc.T("settings.profile.date_error"), isError: true);
                 return;
             }
 
@@ -471,12 +480,12 @@ namespace Lutra.Features.Settings
 
             if (newPwd.Length < 8)
             {
-                ShowFeedback("La contraseña debe tener al menos 8 caracteres.", isError: true);
+                ShowFeedback(Loc.T("settings.password.length_error"), isError: true);
                 return;
             }
             if (newPwd != confirm)
             {
-                ShowFeedback("Las contraseñas nuevas no coinciden.", isError: true);
+                ShowFeedback(Loc.T("settings.password.mismatch"), isError: true);
                 return;
             }
 

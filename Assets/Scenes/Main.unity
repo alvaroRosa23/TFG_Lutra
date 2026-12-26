@@ -472,6 +472,7 @@ GameObject:
   - component: {fileID: 13494780}
   - component: {fileID: 13494782}
   - component: {fileID: 13494781}
+  - component: {fileID: 13494783}
   m_Layer: 0
   m_Name: PinnedTitle
   m_TagString: Untagged
@@ -598,6 +599,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 13494779}
   m_CullTransparentMesh: 1
+--- !u!114 &13494783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13494779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: notifications.pinned_title
 --- !u!1 &17889480
 GameObject:
   m_ObjectHideFlags: 0
@@ -1419,6 +1433,7 @@ GameObject:
   - component: {fileID: 37887555}
   - component: {fileID: 37887554}
   - component: {fileID: 37887553}
+  - component: {fileID: 37887556}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -1565,6 +1580,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 37887551}
   m_CullTransparentMesh: 1
+--- !u!114 &37887556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37887551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.name
 --- !u!1 &38976248
 GameObject:
   m_ObjectHideFlags: 0
@@ -2392,6 +2420,7 @@ GameObject:
   - component: {fileID: 56048370}
   - component: {fileID: 56048369}
   - component: {fileID: 56048368}
+  - component: {fileID: 56048371}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -2458,7 +2487,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Password
+  m_text: "Contrase\xF1a"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 997955e716ca03449afc733655fdd452, type: 2}
   m_sharedMaterial: {fileID: 80978032820956178, guid: 997955e716ca03449afc733655fdd452, type: 2}
@@ -2538,6 +2567,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 56048366}
   m_CullTransparentMesh: 1
+--- !u!114 &56048371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56048366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.password
 --- !u!1 &56854366
 GameObject:
   m_ObjectHideFlags: 0
@@ -2833,6 +2875,7 @@ GameObject:
   - component: {fileID: 59388745}
   - component: {fileID: 59388747}
   - component: {fileID: 59388746}
+  - component: {fileID: 59388748}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -2901,6 +2944,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 59388744}
   m_CullTransparentMesh: 1
+--- !u!114 &59388748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 59388744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.languages
 --- !u!1 &62727205
 GameObject:
   m_ObjectHideFlags: 0
@@ -3162,6 +3218,7 @@ GameObject:
   - component: {fileID: 67440123}
   - component: {fileID: 67440125}
   - component: {fileID: 67440124}
+  - component: {fileID: 67440126}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3288,6 +3345,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 67440122}
   m_CullTransparentMesh: 1
+--- !u!114 &67440126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67440122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: consent.decline
 --- !u!1 &69222583
 GameObject:
   m_ObjectHideFlags: 0
@@ -3464,6 +3534,7 @@ GameObject:
   - component: {fileID: 76243429}
   - component: {fileID: 76243431}
   - component: {fileID: 76243430}
+  - component: {fileID: 76243432}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3510,7 +3581,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Register
+  m_text: Registrarse
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 997955e716ca03449afc733655fdd452, type: 2}
   m_sharedMaterial: {fileID: 80978032820956178, guid: 997955e716ca03449afc733655fdd452, type: 2}
@@ -3590,6 +3661,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 76243428}
   m_CullTransparentMesh: 1
+--- !u!114 &76243432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76243428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: login.register
 --- !u!1 &76413038
 GameObject:
   m_ObjectHideFlags: 0
@@ -3739,6 +3823,7 @@ GameObject:
   - component: {fileID: 80002669}
   - component: {fileID: 80002668}
   - component: {fileID: 80002667}
+  - component: {fileID: 80002670}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -3885,6 +3970,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 80002665}
   m_CullTransparentMesh: 1
+--- !u!114 &80002670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80002665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.password_new_repeat
 --- !u!1 &81167843
 GameObject:
   m_ObjectHideFlags: 0
@@ -4212,6 +4310,7 @@ GameObject:
   - component: {fileID: 86467217}
   - component: {fileID: 86467219}
   - component: {fileID: 86467218}
+  - component: {fileID: 86467220}
   m_Layer: 0
   m_Name: CardTitle
   m_TagString: Untagged
@@ -4338,6 +4437,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 86467216}
   m_CullTransparentMesh: 1
+--- !u!114 &86467220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86467216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.motives.title
 --- !u!1 &87531973
 GameObject:
   m_ObjectHideFlags: 0
@@ -4562,6 +4674,7 @@ GameObject:
   - component: {fileID: 93483213}
   - component: {fileID: 93483215}
   - component: {fileID: 93483214}
+  - component: {fileID: 93483216}
   m_Layer: 0
   m_Name: LabelTitle
   m_TagString: Untagged
@@ -4688,6 +4801,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 93483212}
   m_CullTransparentMesh: 1
+--- !u!114 &93483216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93483212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.inventory.title
 --- !u!1 &94350433
 GameObject:
   m_ObjectHideFlags: 0
@@ -4998,6 +5124,7 @@ GameObject:
   - component: {fileID: 99204124}
   - component: {fileID: 99204126}
   - component: {fileID: 99204125}
+  - component: {fileID: 99204127}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -5124,6 +5251,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 99204123}
   m_CullTransparentMesh: 1
+--- !u!114 &99204127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99204123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.no
 --- !u!1 &106448793
 GameObject:
   m_ObjectHideFlags: 0
@@ -6245,6 +6385,7 @@ GameObject:
   - component: {fileID: 138998566}
   - component: {fileID: 138998568}
   - component: {fileID: 138998567}
+  - component: {fileID: 138998569}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -6371,6 +6512,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 138998565}
   m_CullTransparentMesh: 1
+--- !u!114 &138998569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138998565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: postgame.play_again
 --- !u!1 &141277645
 GameObject:
   m_ObjectHideFlags: 0
@@ -6383,6 +6537,7 @@ GameObject:
   - component: {fileID: 141277648}
   - component: {fileID: 141277646}
   - component: {fileID: 141277647}
+  - component: {fileID: 141277650}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -6529,6 +6684,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &141277650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141277645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: diary.entry.title
 --- !u!1 &143350354
 GameObject:
   m_ObjectHideFlags: 0
@@ -8134,6 +8302,7 @@ GameObject:
   - component: {fileID: 180980547}
   - component: {fileID: 180980549}
   - component: {fileID: 180980548}
+  - component: {fileID: 180980550}
   m_Layer: 0
   m_Name: CardTitle
   m_TagString: Untagged
@@ -8260,6 +8429,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 180980546}
   m_CullTransparentMesh: 1
+--- !u!114 &180980550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180980546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.habits.title
 --- !u!1 &182149025
 GameObject:
   m_ObjectHideFlags: 0
@@ -10148,6 +10330,7 @@ GameObject:
   - component: {fileID: 213333090}
   - component: {fileID: 213333089}
   - component: {fileID: 213333088}
+  - component: {fileID: 213333091}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -10294,6 +10477,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 213333086}
   m_CullTransparentMesh: 1
+--- !u!114 &213333091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 213333086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.password_new
 --- !u!1 &217708681
 GameObject:
   m_ObjectHideFlags: 0
@@ -10342,6 +10538,7 @@ GameObject:
   - component: {fileID: 218377434}
   - component: {fileID: 218377436}
   - component: {fileID: 218377435}
+  - component: {fileID: 218377437}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -10410,6 +10607,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 218377433}
   m_CullTransparentMesh: 1
+--- !u!114 &218377437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218377433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: culture.indian
 --- !u!1 &222925316
 GameObject:
   m_ObjectHideFlags: 0
@@ -10558,6 +10768,7 @@ GameObject:
   - component: {fileID: 225467038}
   - component: {fileID: 225467040}
   - component: {fileID: 225467039}
+  - component: {fileID: 225467041}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -10684,6 +10895,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 225467037}
   m_CullTransparentMesh: 1
+--- !u!114 &225467041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 225467037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.colorblind.protanopia
 --- !u!1 &226886988
 GameObject:
   m_ObjectHideFlags: 0
@@ -10695,6 +10919,7 @@ GameObject:
   - component: {fileID: 226886989}
   - component: {fileID: 226886991}
   - component: {fileID: 226886990}
+  - component: {fileID: 226886992}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -10821,6 +11046,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 226886988}
   m_CullTransparentMesh: 1
+--- !u!114 &226886992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226886988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.tab.shop
 --- !u!1 &227091530
 GameObject:
   m_ObjectHideFlags: 0
@@ -11229,6 +11467,7 @@ GameObject:
   - component: {fileID: 244742378}
   - component: {fileID: 244742376}
   - component: {fileID: 244742377}
+  - component: {fileID: 244742380}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -11375,6 +11614,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &244742380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244742375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.password
 --- !u!1 &244744582
 GameObject:
   m_ObjectHideFlags: 0
@@ -12820,6 +13072,7 @@ GameObject:
   - component: {fileID: 272361483}
   - component: {fileID: 272361481}
   - component: {fileID: 272361482}
+  - component: {fileID: 272361485}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -12966,6 +13219,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &272361485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 272361480}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.password_repeat
 --- !u!1 &273799149
 GameObject:
   m_ObjectHideFlags: 0
@@ -12977,6 +13243,7 @@ GameObject:
   - component: {fileID: 273799150}
   - component: {fileID: 273799152}
   - component: {fileID: 273799151}
+  - component: {fileID: 273799153}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -13103,6 +13370,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 273799149}
   m_CullTransparentMesh: 1
+--- !u!114 &273799153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273799149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.no
 --- !u!1 &275447499
 GameObject:
   m_ObjectHideFlags: 0
@@ -13659,6 +13939,7 @@ GameObject:
   - component: {fileID: 288186571}
   - component: {fileID: 288186573}
   - component: {fileID: 288186572}
+  - component: {fileID: 288186574}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -13785,6 +14066,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 288186570}
   m_CullTransparentMesh: 1
+--- !u!114 &288186574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 288186570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: register.title
 --- !u!1 &290512681
 GameObject:
   m_ObjectHideFlags: 0
@@ -14911,6 +15205,7 @@ GameObject:
   - component: {fileID: 308192554}
   - component: {fileID: 308192556}
   - component: {fileID: 308192555}
+  - component: {fileID: 308192557}
   m_Layer: 0
   m_Name: ToggleLabel
   m_TagString: Untagged
@@ -15037,6 +15332,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 308192553}
   m_CullTransparentMesh: 1
+--- !u!114 &308192557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 308192553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.include_notes
 --- !u!1 &308637769
 GameObject:
   m_ObjectHideFlags: 0
@@ -15552,6 +15860,7 @@ GameObject:
   - component: {fileID: 322829265}
   - component: {fileID: 322829267}
   - component: {fileID: 322829266}
+  - component: {fileID: 322829268}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -15678,6 +15987,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 322829264}
   m_CullTransparentMesh: 1
+--- !u!114 &322829268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322829264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.period.all
 --- !u!1 &322990132
 GameObject:
   m_ObjectHideFlags: 0
@@ -16215,6 +16537,7 @@ GameObject:
   - component: {fileID: 327060976}
   - component: {fileID: 327060978}
   - component: {fileID: 327060977}
+  - component: {fileID: 327060979}
   m_Layer: 0
   m_Name: LabelTitle
   m_TagString: Untagged
@@ -16341,6 +16664,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 327060975}
   m_CullTransparentMesh: 1
+--- !u!114 &327060979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327060975}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: notifications.title
 --- !u!1 &328880373
 GameObject:
   m_ObjectHideFlags: 0
@@ -16757,6 +17093,7 @@ GameObject:
   - component: {fileID: 335186157}
   - component: {fileID: 335186159}
   - component: {fileID: 335186158}
+  - component: {fileID: 335186160}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -16883,6 +17220,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 335186156}
   m_CullTransparentMesh: 1
+--- !u!114 &335186160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 335186156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.store
 --- !u!1 &336272203
 GameObject:
   m_ObjectHideFlags: 0
@@ -17214,6 +17564,7 @@ GameObject:
   - component: {fileID: 342562362}
   - component: {fileID: 342562364}
   - component: {fileID: 342562363}
+  - component: {fileID: 342562365}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -17340,6 +17691,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 342562361}
   m_CullTransparentMesh: 1
+--- !u!114 &342562365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 342562361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: home.checkin.today
 --- !u!1 &343880964
 GameObject:
   m_ObjectHideFlags: 0
@@ -17867,6 +18231,7 @@ GameObject:
   - component: {fileID: 357581542}
   - component: {fileID: 357581544}
   - component: {fileID: 357581543}
+  - component: {fileID: 357581545}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -17993,6 +18358,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 357581541}
   m_CullTransparentMesh: 1
+--- !u!114 &357581545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 357581541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.buy
 --- !u!1 &359183523
 GameObject:
   m_ObjectHideFlags: 0
@@ -18141,6 +18519,7 @@ GameObject:
   - component: {fileID: 361989594}
   - component: {fileID: 361989596}
   - component: {fileID: 361989595}
+  - component: {fileID: 361989597}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -18267,6 +18646,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 361989593}
   m_CullTransparentMesh: 1
+--- !u!114 &361989597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361989593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &365956976
 GameObject:
   m_ObjectHideFlags: 0
@@ -18278,6 +18670,7 @@ GameObject:
   - component: {fileID: 365956977}
   - component: {fileID: 365956979}
   - component: {fileID: 365956978}
+  - component: {fileID: 365956980}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -18346,6 +18739,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 365956976}
   m_CullTransparentMesh: 1
+--- !u!114 &365956980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365956976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.crafts
 --- !u!1 &366263898
 GameObject:
   m_ObjectHideFlags: 0
@@ -18610,6 +19016,7 @@ GameObject:
   - component: {fileID: 368414984}
   - component: {fileID: 368414986}
   - component: {fileID: 368414985}
+  - component: {fileID: 368414987}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -18678,6 +19085,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 368414983}
   m_CullTransparentMesh: 1
+--- !u!114 &368414987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368414983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: culture.african
 --- !u!1 &371093442
 GameObject:
   m_ObjectHideFlags: 0
@@ -18835,6 +19255,7 @@ GameObject:
   - component: {fileID: 373851004}
   - component: {fileID: 373851006}
   - component: {fileID: 373851005}
+  - component: {fileID: 373851007}
   m_Layer: 0
   m_Name: Day (4)
   m_TagString: Untagged
@@ -18961,6 +19382,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 373851003}
   m_CullTransparentMesh: 1
+--- !u!114 &373851007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373851003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.weekday.fri
 --- !u!1 &374431921
 GameObject:
   m_ObjectHideFlags: 0
@@ -19074,6 +19508,7 @@ GameObject:
   - component: {fileID: 375907692}
   - component: {fileID: 375907694}
   - component: {fileID: 375907693}
+  - component: {fileID: 375907695}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -19200,6 +19635,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 375907691}
   m_CullTransparentMesh: 1
+--- !u!114 &375907695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 375907691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: home.checkin.now
 --- !u!1 &375913877
 GameObject:
   m_ObjectHideFlags: 0
@@ -20739,6 +21187,7 @@ GameObject:
   - component: {fileID: 409470335}
   - component: {fileID: 409470337}
   - component: {fileID: 409470336}
+  - component: {fileID: 409470338}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -20865,6 +21314,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 409470334}
   m_CullTransparentMesh: 1
+--- !u!114 &409470338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 409470334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: account.logout
 --- !u!1 &410669035
 GameObject:
   m_ObjectHideFlags: 0
@@ -21860,6 +22322,7 @@ GameObject:
   - component: {fileID: 435130536}
   - component: {fileID: 435130538}
   - component: {fileID: 435130537}
+  - component: {fileID: 435130539}
   m_Layer: 0
   m_Name: LabelTitle
   m_TagString: Untagged
@@ -21986,6 +22449,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 435130535}
   m_CullTransparentMesh: 1
+--- !u!114 &435130539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 435130535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.shop.title
 --- !u!1 &436946219
 GameObject:
   m_ObjectHideFlags: 0
@@ -22955,6 +23431,7 @@ GameObject:
   - component: {fileID: 452701687}
   - component: {fileID: 452701689}
   - component: {fileID: 452701688}
+  - component: {fileID: 452701690}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -23081,6 +23558,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 452701686}
   m_CullTransparentMesh: 1
+--- !u!114 &452701690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452701686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &453729815
 GameObject:
   m_ObjectHideFlags: 0
@@ -23092,6 +23582,7 @@ GameObject:
   - component: {fileID: 453729816}
   - component: {fileID: 453729818}
   - component: {fileID: 453729817}
+  - component: {fileID: 453729819}
   m_Layer: 0
   m_Name: SectionTitle
   m_TagString: Untagged
@@ -23218,6 +23709,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 453729815}
   m_CullTransparentMesh: 1
+--- !u!114 &453729819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453729815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: checkin.motive.title
 --- !u!1 &457877619
 GameObject:
   m_ObjectHideFlags: 0
@@ -23517,6 +24021,7 @@ GameObject:
   - component: {fileID: 464400841}
   - component: {fileID: 464400843}
   - component: {fileID: 464400842}
+  - component: {fileID: 464400844}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -23643,6 +24148,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 464400840}
   m_CullTransparentMesh: 1
+--- !u!114 &464400844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 464400840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.sell_confirm
 --- !u!1 &465870465
 GameObject:
   m_ObjectHideFlags: 0
@@ -24253,6 +24771,7 @@ GameObject:
   - component: {fileID: 482562931}
   - component: {fileID: 482562933}
   - component: {fileID: 482562932}
+  - component: {fileID: 482562934}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -24379,6 +24898,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 482562930}
   m_CullTransparentMesh: 1
+--- !u!114 &482562934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 482562930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigames.recommended
 --- !u!1 &487039138
 GameObject:
   m_ObjectHideFlags: 0
@@ -25288,6 +25820,7 @@ GameObject:
   - component: {fileID: 509379035}
   - component: {fileID: 509379037}
   - component: {fileID: 509379036}
+  - component: {fileID: 509379038}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -25356,6 +25889,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509379034}
   m_CullTransparentMesh: 1
+--- !u!114 &509379038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509379034}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.gardening
 --- !u!1 &512084698
 GameObject:
   m_ObjectHideFlags: 0
@@ -26027,6 +26573,7 @@ GameObject:
   - component: {fileID: 522309246}
   - component: {fileID: 522309245}
   - component: {fileID: 522309244}
+  - component: {fileID: 522309247}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -26173,6 +26720,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522309242}
   m_CullTransparentMesh: 1
+--- !u!114 &522309247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 522309242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.month
 --- !u!1 &523076495
 GameObject:
   m_ObjectHideFlags: 0
@@ -26884,6 +27444,7 @@ GameObject:
   - component: {fileID: 528572615}
   - component: {fileID: 528572617}
   - component: {fileID: 528572616}
+  - component: {fileID: 528572618}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -26952,6 +27513,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 528572614}
   m_CullTransparentMesh: 1
+--- !u!114 &528572618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 528572614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.painting
 --- !u!1 &529706673
 GameObject:
   m_ObjectHideFlags: 0
@@ -27100,6 +27674,7 @@ GameObject:
   - component: {fileID: 532581570}
   - component: {fileID: 532581572}
   - component: {fileID: 532581571}
+  - component: {fileID: 532581573}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -27226,6 +27801,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 532581569}
   m_CullTransparentMesh: 1
+--- !u!114 &532581573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 532581569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.sell
 --- !u!1 &534497280
 GameObject:
   m_ObjectHideFlags: 0
@@ -27364,6 +27952,7 @@ GameObject:
   - component: {fileID: 536172986}
   - component: {fileID: 536172985}
   - component: {fileID: 536172984}
+  - component: {fileID: 536172987}
   m_Layer: 0
   m_Name: LabelSfx
   m_TagString: Untagged
@@ -27510,6 +28099,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 536172982}
   m_CullTransparentMesh: 1
+--- !u!114 &536172987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536172982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.audio.sfx
 --- !u!1 &541206713
 GameObject:
   m_ObjectHideFlags: 0
@@ -27928,6 +28530,7 @@ GameObject:
   - component: {fileID: 544298842}
   - component: {fileID: 544298844}
   - component: {fileID: 544298843}
+  - component: {fileID: 544298845}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -28054,6 +28657,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 544298841}
   m_CullTransparentMesh: 1
+--- !u!114 &544298845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 544298841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.close
 --- !u!1 &545098989
 GameObject:
   m_ObjectHideFlags: 0
@@ -28065,6 +28681,7 @@ GameObject:
   - component: {fileID: 545098990}
   - component: {fileID: 545098992}
   - component: {fileID: 545098991}
+  - component: {fileID: 545098993}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -28191,6 +28808,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 545098989}
   m_CullTransparentMesh: 1
+--- !u!114 &545098993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 545098989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &548084480
 GameObject:
   m_ObjectHideFlags: 0
@@ -28561,7 +29191,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &549985961
@@ -28602,6 +29232,7 @@ GameObject:
   - component: {fileID: 555494681}
   - component: {fileID: 555494683}
   - component: {fileID: 555494682}
+  - component: {fileID: 555494684}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -28728,6 +29359,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 555494680}
   m_CullTransparentMesh: 1
+--- !u!114 &555494684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 555494680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.profile.title
 --- !u!1 &560144660
 GameObject:
   m_ObjectHideFlags: 0
@@ -28859,6 +29503,7 @@ GameObject:
   - component: {fileID: 562199102}
   - component: {fileID: 562199104}
   - component: {fileID: 562199103}
+  - component: {fileID: 562199105}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -28985,6 +29630,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 562199101}
   m_CullTransparentMesh: 1
+--- !u!114 &562199105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562199101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.yes_delete
 --- !u!1 &563734157
 GameObject:
   m_ObjectHideFlags: 0
@@ -28997,6 +29655,7 @@ GameObject:
   - component: {fileID: 563734161}
   - component: {fileID: 563734160}
   - component: {fileID: 563734159}
+  - component: {fileID: 563734162}
   m_Layer: 0
   m_Name: LabelHaptics
   m_TagString: Untagged
@@ -29143,6 +29802,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 563734157}
   m_CullTransparentMesh: 1
+--- !u!114 &563734162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 563734157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.appearance.haptics
 --- !u!1 &565747732
 GameObject:
   m_ObjectHideFlags: 0
@@ -29218,6 +29890,7 @@ GameObject:
   - component: {fileID: 568083572}
   - component: {fileID: 568083574}
   - component: {fileID: 568083573}
+  - component: {fileID: 568083575}
   m_Layer: 0
   m_Name: Day (3)
   m_TagString: Untagged
@@ -29344,6 +30017,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 568083571}
   m_CullTransparentMesh: 1
+--- !u!114 &568083575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 568083571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.weekday.thu
 --- !u!1 &570370601
 GameObject:
   m_ObjectHideFlags: 0
@@ -29537,7 +30223,6 @@ MonoBehaviour:
   _legendContainers:
   - {fileID: 2072844469}
   _legendItemPrefab: {fileID: 3645933795114662628, guid: c74f76c9ee5804841a963271e768715d, type: 3}
-  _noRecordLegendText: Sin registro
   _emotionsSummaryLabel: {fileID: 1430729268}
   _emotionBarsContainer: {fileID: 119565113}
   _emotionBarPrefab: {fileID: 8122983865085197149, guid: 1f565b42281302d418132111687954c8, type: 3}
@@ -29617,6 +30302,7 @@ GameObject:
   - component: {fileID: 579113386}
   - component: {fileID: 579113385}
   - component: {fileID: 579113384}
+  - component: {fileID: 579113387}
   m_Layer: 0
   m_Name: LabelNotifications
   m_TagString: Untagged
@@ -29763,6 +30449,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 579113382}
   m_CullTransparentMesh: 1
+--- !u!114 &579113387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579113382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.notifications.enable
 --- !u!1 &579849805
 GameObject:
   m_ObjectHideFlags: 0
@@ -29811,6 +30510,7 @@ GameObject:
   - component: {fileID: 580476507}
   - component: {fileID: 580476505}
   - component: {fileID: 580476506}
+  - component: {fileID: 580476509}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -29957,6 +30657,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &580476509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 580476504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: diary.search
 --- !u!1 &580993146
 GameObject:
   m_ObjectHideFlags: 0
@@ -30523,6 +31236,7 @@ GameObject:
   - component: {fileID: 595781144}
   - component: {fileID: 595781143}
   - component: {fileID: 595781142}
+  - component: {fileID: 595781145}
   m_Layer: 0
   m_Name: Loading
   m_TagString: Untagged
@@ -30649,6 +31363,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0.0039368, y: -491.74646}
   m_SizeDelta: {x: 892.99, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &595781145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 595781141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.loading
 --- !u!1 &595859514
 GameObject:
   m_ObjectHideFlags: 0
@@ -30893,6 +31620,7 @@ GameObject:
   - component: {fileID: 602818555}
   - component: {fileID: 602818557}
   - component: {fileID: 602818556}
+  - component: {fileID: 602818558}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -31019,6 +31747,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 602818554}
   m_CullTransparentMesh: 1
+--- !u!114 &602818558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 602818554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: postgame.new_record
 --- !u!1 &603561932
 GameObject:
   m_ObjectHideFlags: 0
@@ -31094,6 +31835,7 @@ GameObject:
   - component: {fileID: 604143093}
   - component: {fileID: 604143095}
   - component: {fileID: 604143094}
+  - component: {fileID: 604143096}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -31220,6 +31962,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 604143092}
   m_CullTransparentMesh: 1
+--- !u!114 &604143096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604143092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.privacy.title
 --- !u!1 &606690219
 GameObject:
   m_ObjectHideFlags: 0
@@ -31368,6 +32123,7 @@ GameObject:
   - component: {fileID: 607314190}
   - component: {fileID: 607314192}
   - component: {fileID: 607314191}
+  - component: {fileID: 607314193}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -31436,6 +32192,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 607314189}
   m_CullTransparentMesh: 1
+--- !u!114 &607314193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607314189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.writing
 --- !u!1 &608284104
 GameObject:
   m_ObjectHideFlags: 0
@@ -31693,6 +32462,7 @@ GameObject:
   - component: {fileID: 610203773}
   - component: {fileID: 610203775}
   - component: {fileID: 610203774}
+  - component: {fileID: 610203776}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -31761,6 +32531,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 610203772}
   m_CullTransparentMesh: 1
+--- !u!114 &610203776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610203772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.music
 --- !u!1 &610221234
 GameObject:
   m_ObjectHideFlags: 0
@@ -31772,6 +32555,7 @@ GameObject:
   - component: {fileID: 610221235}
   - component: {fileID: 610221237}
   - component: {fileID: 610221236}
+  - component: {fileID: 610221238}
   m_Layer: 0
   m_Name: LabelMessage
   m_TagString: Untagged
@@ -31898,6 +32682,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 610221234}
   m_CullTransparentMesh: 1
+--- !u!114 &610221238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 610221234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.delete_message
 --- !u!1 &611522328
 GameObject:
   m_ObjectHideFlags: 0
@@ -32321,6 +33118,7 @@ GameObject:
   - component: {fileID: 619711645}
   - component: {fileID: 619711644}
   - component: {fileID: 619711643}
+  - component: {fileID: 619711646}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -32467,6 +33265,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 619711641}
   m_CullTransparentMesh: 1
+--- !u!114 &619711646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 619711641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.password_current
 --- !u!1 &620894349
 GameObject:
   m_ObjectHideFlags: 0
@@ -32586,6 +33397,7 @@ GameObject:
   - component: {fileID: 622033152}
   - component: {fileID: 622033154}
   - component: {fileID: 622033153}
+  - component: {fileID: 622033155}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -32712,6 +33524,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 622033151}
   m_CullTransparentMesh: 1
+--- !u!114 &622033155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 622033151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &623392446
 GameObject:
   m_ObjectHideFlags: 0
@@ -32948,6 +33773,7 @@ GameObject:
   - component: {fileID: 633036387}
   - component: {fileID: 633036389}
   - component: {fileID: 633036388}
+  - component: {fileID: 633036390}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -33074,6 +33900,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633036386}
   m_CullTransparentMesh: 1
+--- !u!114 &633036390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633036386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.yes_erase
 --- !u!1 &638357083
 GameObject:
   m_ObjectHideFlags: 0
@@ -33181,6 +34020,7 @@ GameObject:
   - component: {fileID: 644873349}
   - component: {fileID: 644873351}
   - component: {fileID: 644873350}
+  - component: {fileID: 644873352}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -33307,6 +34147,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 644873348}
   m_CullTransparentMesh: 1
+--- !u!114 &644873352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644873348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.yes_delete
 --- !u!1 &648141955
 GameObject:
   m_ObjectHideFlags: 0
@@ -33318,6 +34171,7 @@ GameObject:
   - component: {fileID: 648141956}
   - component: {fileID: 648141958}
   - component: {fileID: 648141957}
+  - component: {fileID: 648141959}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -33444,6 +34298,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 648141955}
   m_CullTransparentMesh: 1
+--- !u!114 &648141959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648141955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.category.accessories
 --- !u!1 &651280183
 GameObject:
   m_ObjectHideFlags: 0
@@ -33682,7 +34549,7 @@ RectTransform:
   m_GameObject: {fileID: 659549320}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1625472177}
@@ -33774,6 +34641,7 @@ GameObject:
   - component: {fileID: 660139411}
   - component: {fileID: 660139410}
   - component: {fileID: 660139409}
+  - component: {fileID: 660139412}
   m_Layer: 0
   m_Name: LabelMusic
   m_TagString: Untagged
@@ -33920,6 +34788,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 660139407}
   m_CullTransparentMesh: 1
+--- !u!114 &660139412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660139407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.audio.music
 --- !u!1 &660482101
 GameObject:
   m_ObjectHideFlags: 0
@@ -34273,6 +35154,7 @@ GameObject:
   - component: {fileID: 682987762}
   - component: {fileID: 682987764}
   - component: {fileID: 682987763}
+  - component: {fileID: 682987765}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -34399,6 +35281,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 682987761}
   m_CullTransparentMesh: 1
+--- !u!114 &682987765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 682987761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.delete_title
 --- !u!1 &683134411
 GameObject:
   m_ObjectHideFlags: 0
@@ -34635,6 +35530,7 @@ GameObject:
   - component: {fileID: 685097957}
   - component: {fileID: 685097959}
   - component: {fileID: 685097958}
+  - component: {fileID: 685097960}
   m_Layer: 0
   m_Name: Subtitle
   m_TagString: Untagged
@@ -34761,6 +35657,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 685097956}
   m_CullTransparentMesh: 1
+--- !u!114 &685097960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 685097956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: onboarding.hobbies.subtitle
 --- !u!1 &690644612
 GameObject:
   m_ObjectHideFlags: 0
@@ -34893,6 +35802,7 @@ GameObject:
   - component: {fileID: 693153644}
   - component: {fileID: 693153646}
   - component: {fileID: 693153645}
+  - component: {fileID: 693153647}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -35019,6 +35929,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 693153643}
   m_CullTransparentMesh: 1
+--- !u!114 &693153647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 693153643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.appearance.title
 --- !u!1 &694361430
 GameObject:
   m_ObjectHideFlags: 0
@@ -35150,6 +36073,7 @@ GameObject:
   - component: {fileID: 694726168}
   - component: {fileID: 694726170}
   - component: {fileID: 694726169}
+  - component: {fileID: 694726171}
   m_Layer: 0
   m_Name: Day (2)
   m_TagString: Untagged
@@ -35276,6 +36200,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 694726167}
   m_CullTransparentMesh: 1
+--- !u!114 &694726171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 694726167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.weekday.wed
 --- !u!1 &696064650
 GameObject:
   m_ObjectHideFlags: 0
@@ -35547,6 +36484,7 @@ GameObject:
   - component: {fileID: 699108073}
   - component: {fileID: 699108075}
   - component: {fileID: 699108074}
+  - component: {fileID: 699108076}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -35673,6 +36611,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 699108072}
   m_CullTransparentMesh: 1
+--- !u!114 &699108076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 699108072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: onboarding.culture.title
 --- !u!1 &699587996
 GameObject:
   m_ObjectHideFlags: 0
@@ -35684,6 +36635,7 @@ GameObject:
   - component: {fileID: 699587997}
   - component: {fileID: 699587999}
   - component: {fileID: 699587998}
+  - component: {fileID: 699588000}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -35810,6 +36762,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 699587996}
   m_CullTransparentMesh: 1
+--- !u!114 &699588000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 699587996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.privacy.help
 --- !u!1 &703434324
 GameObject:
   m_ObjectHideFlags: 0
@@ -36193,6 +37158,7 @@ GameObject:
   - component: {fileID: 716437705}
   - component: {fileID: 716437707}
   - component: {fileID: 716437706}
+  - component: {fileID: 716437708}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -36319,6 +37285,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 716437704}
   m_CullTransparentMesh: 1
+--- !u!114 &716437708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716437704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.category.accessories
 --- !u!1 &717482024
 GameObject:
   m_ObjectHideFlags: 0
@@ -36330,6 +37309,7 @@ GameObject:
   - component: {fileID: 717482025}
   - component: {fileID: 717482027}
   - component: {fileID: 717482026}
+  - component: {fileID: 717482028}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -36456,6 +37436,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 717482024}
   m_CullTransparentMesh: 1
+--- !u!114 &717482028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 717482024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &719119722
 GameObject:
   m_ObjectHideFlags: 0
@@ -36467,6 +37460,7 @@ GameObject:
   - component: {fileID: 719119723}
   - component: {fileID: 719119725}
   - component: {fileID: 719119724}
+  - component: {fileID: 719119726}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -36593,6 +37587,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 719119722}
   m_CullTransparentMesh: 1
+--- !u!114 &719119726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719119722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: diary.title
 --- !u!1 &720358685
 GameObject:
   m_ObjectHideFlags: 0
@@ -36805,6 +37812,7 @@ GameObject:
   - component: {fileID: 729396706}
   - component: {fileID: 729396708}
   - component: {fileID: 729396707}
+  - component: {fileID: 729396709}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -36851,7 +37859,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Login
+  m_text: Entrar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 997955e716ca03449afc733655fdd452, type: 2}
   m_sharedMaterial: {fileID: 80978032820956178, guid: 997955e716ca03449afc733655fdd452, type: 2}
@@ -36931,6 +37939,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 729396705}
   m_CullTransparentMesh: 1
+--- !u!114 &729396709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 729396705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: login.enter
 --- !u!1 &731710786
 GameObject:
   m_ObjectHideFlags: 0
@@ -37150,6 +38171,7 @@ GameObject:
   - component: {fileID: 737826534}
   - component: {fileID: 737826536}
   - component: {fileID: 737826535}
+  - component: {fileID: 737826537}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -37276,6 +38298,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 737826533}
   m_CullTransparentMesh: 1
+--- !u!114 &737826537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737826533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.category.decoration
 --- !u!1 &738020745
 GameObject:
   m_ObjectHideFlags: 0
@@ -38068,6 +39103,7 @@ GameObject:
   - component: {fileID: 765924953}
   - component: {fileID: 765924955}
   - component: {fileID: 765924954}
+  - component: {fileID: 765924956}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -38194,6 +39230,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 765924952}
   m_CullTransparentMesh: 1
+--- !u!114 &765924956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 765924952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: onboarding.done.title
 --- !u!1 &766931915
 GameObject:
   m_ObjectHideFlags: 0
@@ -38857,6 +39906,7 @@ GameObject:
   - component: {fileID: 795433728}
   - component: {fileID: 795433730}
   - component: {fileID: 795433729}
+  - component: {fileID: 795433731}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -38983,6 +40033,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 795433727}
   m_CullTransparentMesh: 1
+--- !u!114 &795433731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 795433727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.data.export
 --- !u!1 &797791983
 GameObject:
   m_ObjectHideFlags: 0
@@ -39306,6 +40369,7 @@ GameObject:
   - component: {fileID: 803131165}
   - component: {fileID: 803131163}
   - component: {fileID: 803131164}
+  - component: {fileID: 803131167}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -39452,6 +40516,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &803131167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 803131162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.year_hint
 --- !u!1 &803958778
 GameObject:
   m_ObjectHideFlags: 0
@@ -39934,6 +41011,7 @@ GameObject:
   - component: {fileID: 814896774}
   - component: {fileID: 814896776}
   - component: {fileID: 814896775}
+  - component: {fileID: 814896777}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -40002,6 +41080,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 814896773}
   m_CullTransparentMesh: 1
+--- !u!114 &814896777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 814896773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.theater
 --- !u!1 &815476447
 GameObject:
   m_ObjectHideFlags: 0
@@ -40861,6 +41952,7 @@ GameObject:
   - component: {fileID: 826342222}
   - component: {fileID: 826342224}
   - component: {fileID: 826342223}
+  - component: {fileID: 826342225}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -40987,6 +42079,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 826342221}
   m_CullTransparentMesh: 1
+--- !u!114 &826342225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 826342221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.generate
 --- !u!1 &838572930
 GameObject:
   m_ObjectHideFlags: 0
@@ -41487,6 +42592,7 @@ GameObject:
   - component: {fileID: 850217891}
   - component: {fileID: 850217893}
   - component: {fileID: 850217892}
+  - component: {fileID: 850217894}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -41613,6 +42719,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 850217890}
   m_CullTransparentMesh: 1
+--- !u!114 &850217894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850217890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.data.delete
 --- !u!1 &853403944
 GameObject:
   m_ObjectHideFlags: 0
@@ -41974,6 +43093,7 @@ GameObject:
   - component: {fileID: 858537345}
   - component: {fileID: 858537343}
   - component: {fileID: 858537344}
+  - component: {fileID: 858537347}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -42120,6 +43240,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &858537347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 858537342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.email
 --- !u!1 &859667682
 GameObject:
   m_ObjectHideFlags: 0
@@ -42620,6 +43753,7 @@ GameObject:
   - component: {fileID: 873090490}
   - component: {fileID: 873090492}
   - component: {fileID: 873090491}
+  - component: {fileID: 873090493}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -42746,6 +43880,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 873090489}
   m_CullTransparentMesh: 1
+--- !u!114 &873090493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 873090489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.close
 --- !u!1 &873854486
 GameObject:
   m_ObjectHideFlags: 0
@@ -43119,6 +44266,7 @@ GameObject:
   - component: {fileID: 883359959}
   - component: {fileID: 883359961}
   - component: {fileID: 883359960}
+  - component: {fileID: 883359962}
   m_Layer: 0
   m_Name: Day (1)
   m_TagString: Untagged
@@ -43245,6 +44393,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 883359958}
   m_CullTransparentMesh: 1
+--- !u!114 &883359962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883359958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.weekday.tue
 --- !u!1 &885655699
 GameObject:
   m_ObjectHideFlags: 0
@@ -43332,6 +44493,7 @@ GameObject:
   - component: {fileID: 885745401}
   - component: {fileID: 885745403}
   - component: {fileID: 885745402}
+  - component: {fileID: 885745404}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -43458,6 +44620,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 885745400}
   m_CullTransparentMesh: 1
+--- !u!114 &885745404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885745400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.delete
 --- !u!1 &887713963
 GameObject:
   m_ObjectHideFlags: 0
@@ -44054,6 +45229,7 @@ GameObject:
   - component: {fileID: 903272111}
   - component: {fileID: 903272113}
   - component: {fileID: 903272112}
+  - component: {fileID: 903272114}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -44180,6 +45356,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 903272110}
   m_CullTransparentMesh: 1
+--- !u!114 &903272114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903272110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &904031827
 GameObject:
   m_ObjectHideFlags: 0
@@ -44191,6 +45380,7 @@ GameObject:
   - component: {fileID: 904031828}
   - component: {fileID: 904031830}
   - component: {fileID: 904031829}
+  - component: {fileID: 904031831}
   m_Layer: 0
   m_Name: CardTitle
   m_TagString: Untagged
@@ -44317,6 +45507,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 904031827}
   m_CullTransparentMesh: 1
+--- !u!114 &904031831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904031827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.emotions.title
 --- !u!1 &906669195
 GameObject:
   m_ObjectHideFlags: 0
@@ -44541,6 +45744,7 @@ GameObject:
   - component: {fileID: 909086252}
   - component: {fileID: 909086254}
   - component: {fileID: 909086253}
+  - component: {fileID: 909086255}
   m_Layer: 0
   m_Name: LabelTitle
   m_TagString: Untagged
@@ -44667,6 +45871,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 909086251}
   m_CullTransparentMesh: 1
+--- !u!114 &909086255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909086251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.notifications.title
 --- !u!1 &911815164
 GameObject:
   m_ObjectHideFlags: 0
@@ -44955,6 +46172,7 @@ GameObject:
   - component: {fileID: 921071177}
   - component: {fileID: 921071179}
   - component: {fileID: 921071178}
+  - component: {fileID: 921071180}
   m_Layer: 0
   m_Name: LabelNotEnoughCoins
   m_TagString: Untagged
@@ -45081,6 +46299,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 921071176}
   m_CullTransparentMesh: 1
+--- !u!114 &921071180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921071176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.not_enough_coins
 --- !u!1 &922728549
 GameObject:
   m_ObjectHideFlags: 0
@@ -45092,6 +46323,7 @@ GameObject:
   - component: {fileID: 922728550}
   - component: {fileID: 922728552}
   - component: {fileID: 922728551}
+  - component: {fileID: 922728553}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -45218,6 +46450,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 922728549}
   m_CullTransparentMesh: 1
+--- !u!114 &922728553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 922728549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.period.30
 --- !u!1 &924384164
 GameObject:
   m_ObjectHideFlags: 0
@@ -46277,6 +47522,7 @@ GameObject:
   - component: {fileID: 953045525}
   - component: {fileID: 953045527}
   - component: {fileID: 953045526}
+  - component: {fileID: 953045528}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -46403,6 +47649,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 953045524}
   m_CullTransparentMesh: 1
+--- !u!114 &953045528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 953045524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.change_password
 --- !u!1 &953544312
 GameObject:
   m_ObjectHideFlags: 0
@@ -47010,6 +48269,7 @@ GameObject:
   - component: {fileID: 959644860}
   - component: {fileID: 959644859}
   - component: {fileID: 959644858}
+  - component: {fileID: 959644861}
   m_Layer: 0
   m_Name: LabelNotifications
   m_TagString: Untagged
@@ -47156,6 +48416,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 959644856}
   m_CullTransparentMesh: 1
+--- !u!114 &959644861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959644856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.privacy.diary_analysis
 --- !u!1 &963790084
 GameObject:
   m_ObjectHideFlags: 0
@@ -47167,6 +48440,7 @@ GameObject:
   - component: {fileID: 963790085}
   - component: {fileID: 963790087}
   - component: {fileID: 963790086}
+  - component: {fileID: 963790088}
   m_Layer: 0
   m_Name: SubLabel
   m_TagString: Untagged
@@ -47293,6 +48567,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963790084}
   m_CullTransparentMesh: 1
+--- !u!114 &963790088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963790084}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.streak.current
 --- !u!1 &968023030
 GameObject:
   m_ObjectHideFlags: 0
@@ -47442,6 +48729,7 @@ GameObject:
   - component: {fileID: 971266355}
   - component: {fileID: 971266354}
   - component: {fileID: 971266353}
+  - component: {fileID: 971266356}
   m_Layer: 0
   m_Name: LabelHint
   m_TagString: Untagged
@@ -47588,6 +48876,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 971266351}
   m_CullTransparentMesh: 1
+--- !u!114 &971266356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971266351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.place_hint
 --- !u!1 &972195588
 GameObject:
   m_ObjectHideFlags: 0
@@ -47599,6 +48900,7 @@ GameObject:
   - component: {fileID: 972195589}
   - component: {fileID: 972195591}
   - component: {fileID: 972195590}
+  - component: {fileID: 972195592}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -47725,6 +49027,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972195588}
   m_CullTransparentMesh: 1
+--- !u!114 &972195592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972195588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: home.checkin.title
 --- !u!1 &973805418
 GameObject:
   m_ObjectHideFlags: 0
@@ -48119,6 +49434,7 @@ GameObject:
   - component: {fileID: 987452363}
   - component: {fileID: 987452365}
   - component: {fileID: 987452364}
+  - component: {fileID: 987452366}
   m_Layer: 0
   m_Name: CardTitle
   m_TagString: Untagged
@@ -48245,6 +49561,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 987452362}
   m_CullTransparentMesh: 1
+--- !u!114 &987452366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987452362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.stability.title
 --- !u!1 &988242625
 GameObject:
   m_ObjectHideFlags: 0
@@ -50018,6 +51347,7 @@ GameObject:
   - component: {fileID: 1030577551}
   - component: {fileID: 1030577553}
   - component: {fileID: 1030577552}
+  - component: {fileID: 1030577554}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -50144,6 +51474,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1030577550}
   m_CullTransparentMesh: 1
+--- !u!114 &1030577554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030577550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: onboarding.name.title
 --- !u!1 &1032606179
 GameObject:
   m_ObjectHideFlags: 0
@@ -50155,6 +51498,7 @@ GameObject:
   - component: {fileID: 1032606180}
   - component: {fileID: 1032606182}
   - component: {fileID: 1032606181}
+  - component: {fileID: 1032606183}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -50281,6 +51625,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1032606179}
   m_CullTransparentMesh: 1
+--- !u!114 &1032606183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032606179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: register.submit
 --- !u!1 &1032813105
 GameObject:
   m_ObjectHideFlags: 0
@@ -50616,6 +51973,7 @@ GameObject:
   - component: {fileID: 1038377052}
   - component: {fileID: 1038377054}
   - component: {fileID: 1038377053}
+  - component: {fileID: 1038377055}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -50742,6 +52100,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1038377051}
   m_CullTransparentMesh: 1
+--- !u!114 &1038377055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038377051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.sell
 --- !u!1 &1040210370
 GameObject:
   m_ObjectHideFlags: 0
@@ -50753,6 +52124,7 @@ GameObject:
   - component: {fileID: 1040210371}
   - component: {fileID: 1040210373}
   - component: {fileID: 1040210372}
+  - component: {fileID: 1040210374}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -50879,6 +52251,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1040210370}
   m_CullTransparentMesh: 1
+--- !u!114 &1040210374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1040210370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.colorblind.tritanopia
 --- !u!1 &1040476557
 GameObject:
   m_ObjectHideFlags: 0
@@ -51660,6 +53045,7 @@ GameObject:
   - component: {fileID: 1066278133}
   - component: {fileID: 1066278135}
   - component: {fileID: 1066278134}
+  - component: {fileID: 1066278136}
   m_Layer: 0
   m_Name: CardTitle
   m_TagString: Untagged
@@ -51786,6 +53172,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1066278132}
   m_CullTransparentMesh: 1
+--- !u!114 &1066278136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1066278132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.who5.title
 --- !u!1 &1066943354
 GameObject:
   m_ObjectHideFlags: 0
@@ -52497,6 +53896,7 @@ GameObject:
   - component: {fileID: 1094917044}
   - component: {fileID: 1094917046}
   - component: {fileID: 1094917045}
+  - component: {fileID: 1094917047}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -52565,6 +53965,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1094917043}
   m_CullTransparentMesh: 1
+--- !u!114 &1094917047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094917043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.photography
 --- !u!1 &1095207016
 GameObject:
   m_ObjectHideFlags: 0
@@ -52576,6 +53989,7 @@ GameObject:
   - component: {fileID: 1095207017}
   - component: {fileID: 1095207019}
   - component: {fileID: 1095207018}
+  - component: {fileID: 1095207020}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -52702,6 +54116,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1095207016}
   m_CullTransparentMesh: 1
+--- !u!114 &1095207020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1095207016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.delete_title2
 --- !u!1 &1095323747
 GameObject:
   m_ObjectHideFlags: 0
@@ -53253,6 +54680,7 @@ GameObject:
   - component: {fileID: 1102491314}
   - component: {fileID: 1102491313}
   - component: {fileID: 1102491312}
+  - component: {fileID: 1102491315}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -53399,6 +54827,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1102491310}
   m_CullTransparentMesh: 1
+--- !u!114 &1102491315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1102491310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.year
 --- !u!114 &1104565996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53828,6 +55269,7 @@ GameObject:
   - component: {fileID: 1118416225}
   - component: {fileID: 1118416227}
   - component: {fileID: 1118416226}
+  - component: {fileID: 1118416228}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -53896,6 +55338,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118416224}
   m_CullTransparentMesh: 1
+--- !u!114 &1118416228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118416224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.cinema
 --- !u!1 &1118447673
 GameObject:
   m_ObjectHideFlags: 0
@@ -53907,6 +55362,7 @@ GameObject:
   - component: {fileID: 1118447674}
   - component: {fileID: 1118447676}
   - component: {fileID: 1118447675}
+  - component: {fileID: 1118447677}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -53975,6 +55431,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118447673}
   m_CullTransparentMesh: 1
+--- !u!114 &1118447677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118447673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.gaming
 --- !u!1 &1121706656
 GameObject:
   m_ObjectHideFlags: 0
@@ -54693,6 +56162,7 @@ GameObject:
   - component: {fileID: 1142082355}
   - component: {fileID: 1142082357}
   - component: {fileID: 1142082356}
+  - component: {fileID: 1142082358}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -54819,6 +56289,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1142082354}
   m_CullTransparentMesh: 1
+--- !u!114 &1142082358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142082354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: who5.title
 --- !u!1 &1145578643
 GameObject:
   m_ObjectHideFlags: 0
@@ -54830,6 +56313,7 @@ GameObject:
   - component: {fileID: 1145578644}
   - component: {fileID: 1145578646}
   - component: {fileID: 1145578645}
+  - component: {fileID: 1145578647}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -54956,6 +56440,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1145578643}
   m_CullTransparentMesh: 1
+--- !u!114 &1145578647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145578643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.data.delete_title
 --- !u!1 &1146718655
 GameObject:
   m_ObjectHideFlags: 0
@@ -55626,6 +57123,7 @@ GameObject:
   - component: {fileID: 1160858383}
   - component: {fileID: 1160858382}
   - component: {fileID: 1160858381}
+  - component: {fileID: 1160858384}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -55772,6 +57270,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1160858379}
   m_CullTransparentMesh: 1
+--- !u!114 &1160858384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160858379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.day
 --- !u!1 &1162156087
 GameObject:
   m_ObjectHideFlags: 0
@@ -56851,6 +58362,7 @@ GameObject:
   - component: {fileID: 1184066287}
   - component: {fileID: 1184066289}
   - component: {fileID: 1184066288}
+  - component: {fileID: 1184066290}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -56977,6 +58489,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1184066286}
   m_CullTransparentMesh: 1
+--- !u!114 &1184066290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184066286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.data.title
 --- !u!1 &1186197566
 GameObject:
   m_ObjectHideFlags: 0
@@ -57184,6 +58709,7 @@ GameObject:
   - component: {fileID: 1187787340}
   - component: {fileID: 1187787342}
   - component: {fileID: 1187787341}
+  - component: {fileID: 1187787343}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -57252,6 +58778,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1187787339}
   m_CullTransparentMesh: 1
+--- !u!114 &1187787343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1187787339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.dancing
 --- !u!1 &1188319323
 GameObject:
   m_ObjectHideFlags: 0
@@ -57299,6 +58838,7 @@ GameObject:
   - component: {fileID: 1188682062}
   - component: {fileID: 1188682064}
   - component: {fileID: 1188682063}
+  - component: {fileID: 1188682065}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -57345,7 +58885,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: I forgot my password
+  m_text: "He olvidado mi contrase\xF1a"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 997955e716ca03449afc733655fdd452, type: 2}
   m_sharedMaterial: {fileID: 80978032820956178, guid: 997955e716ca03449afc733655fdd452, type: 2}
@@ -57425,6 +58965,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1188682061}
   m_CullTransparentMesh: 1
+--- !u!114 &1188682065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1188682061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: login.forgot
 --- !u!1 &1193556274
 GameObject:
   m_ObjectHideFlags: 0
@@ -57566,6 +59119,7 @@ GameObject:
   - component: {fileID: 1198799170}
   - component: {fileID: 1198799172}
   - component: {fileID: 1198799171}
+  - component: {fileID: 1198799173}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -57692,6 +59246,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1198799169}
   m_CullTransparentMesh: 1
+--- !u!114 &1198799173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198799169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: checkin.emotions.more
 --- !u!1 &1201345237
 GameObject:
   m_ObjectHideFlags: 0
@@ -58451,6 +60018,7 @@ GameObject:
   - component: {fileID: 1209531903}
   - component: {fileID: 1209531905}
   - component: {fileID: 1209531904}
+  - component: {fileID: 1209531906}
   m_Layer: 0
   m_Name: SectionTitle
   m_TagString: Untagged
@@ -58577,6 +60145,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1209531902}
   m_CullTransparentMesh: 1
+--- !u!114 &1209531906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1209531902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: checkin.emotions.title
 --- !u!1 &1212641031
 GameObject:
   m_ObjectHideFlags: 0
@@ -58761,6 +60342,7 @@ GameObject:
   - component: {fileID: 1214538401}
   - component: {fileID: 1214538403}
   - component: {fileID: 1214538402}
+  - component: {fileID: 1214538404}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -58887,6 +60469,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1214538400}
   m_CullTransparentMesh: 1
+--- !u!114 &1214538404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1214538400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: onboarding.birth.title
 --- !u!1 &1217635806
 GameObject:
   m_ObjectHideFlags: 0
@@ -59123,6 +60718,7 @@ GameObject:
   - component: {fileID: 1226743155}
   - component: {fileID: 1226743157}
   - component: {fileID: 1226743156}
+  - component: {fileID: 1226743158}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -59249,6 +60845,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1226743154}
   m_CullTransparentMesh: 1
+--- !u!114 &1226743158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1226743154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.close
 --- !u!1 &1228894428
 GameObject:
   m_ObjectHideFlags: 0
@@ -59324,6 +60933,7 @@ GameObject:
   - component: {fileID: 1231956924}
   - component: {fileID: 1231956926}
   - component: {fileID: 1231956925}
+  - component: {fileID: 1231956927}
   m_Layer: 0
   m_Name: CardTitle
   m_TagString: Untagged
@@ -59450,6 +61060,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1231956923}
   m_CullTransparentMesh: 1
+--- !u!114 &1231956927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1231956923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.calendar.title
 --- !u!1 &1232458844
 GameObject:
   m_ObjectHideFlags: 0
@@ -59769,6 +61392,7 @@ GameObject:
   - component: {fileID: 1235752964}
   - component: {fileID: 1235752966}
   - component: {fileID: 1235752965}
+  - component: {fileID: 1235752967}
   m_Layer: 0
   m_Name: LabelMessage
   m_TagString: Untagged
@@ -59815,8 +61439,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Esta acci\xF3n eliminar\xE1 todos tus registros emocionales y entradas
-    del diario"
+  m_text: "Se borrar\xE1n todos tus datos y empezar\xE1s de cero. Solo se conservar\xE1n
+    tu correo y tu contrase\xF1a."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 997955e716ca03449afc733655fdd452, type: 2}
   m_sharedMaterial: {fileID: 80978032820956178, guid: 997955e716ca03449afc733655fdd452, type: 2}
@@ -59846,9 +61470,9 @@ MonoBehaviour:
   m_fontSize: 45
   m_fontSizeBase: 45
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 32
+  m_fontSizeMax: 45
   m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -59896,6 +61520,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1235752963}
   m_CullTransparentMesh: 1
+--- !u!114 &1235752967
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235752963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.data.delete_message
 --- !u!1 &1236549544
 GameObject:
   m_ObjectHideFlags: 0
@@ -61029,6 +62666,7 @@ GameObject:
   - component: {fileID: 1260419516}
   - component: {fileID: 1260419518}
   - component: {fileID: 1260419517}
+  - component: {fileID: 1260419519}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -61155,6 +62793,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1260419515}
   m_CullTransparentMesh: 1
+--- !u!114 &1260419519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1260419515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: consent.accept
 --- !u!1 &1260583524
 GameObject:
   m_ObjectHideFlags: 0
@@ -61440,6 +63091,7 @@ GameObject:
   - component: {fileID: 1264238854}
   - component: {fileID: 1264238856}
   - component: {fileID: 1264238855}
+  - component: {fileID: 1264238857}
   m_Layer: 0
   m_Name: Day (5)
   m_TagString: Untagged
@@ -61566,6 +63218,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1264238853}
   m_CullTransparentMesh: 1
+--- !u!114 &1264238857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264238853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.weekday.sat
 --- !u!1 &1267407415
 GameObject:
   m_ObjectHideFlags: 0
@@ -62081,6 +63746,7 @@ GameObject:
   - component: {fileID: 1280378767}
   - component: {fileID: 1280378769}
   - component: {fileID: 1280378768}
+  - component: {fileID: 1280378770}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -62207,6 +63873,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1280378766}
   m_CullTransparentMesh: 1
+--- !u!114 &1280378770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280378766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.profile.save
 --- !u!1 &1281480251
 GameObject:
   m_ObjectHideFlags: 0
@@ -62938,6 +64617,7 @@ GameObject:
   - component: {fileID: 1292985741}
   - component: {fileID: 1292985743}
   - component: {fileID: 1292985742}
+  - component: {fileID: 1292985744}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -63006,6 +64686,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1292985740}
   m_CullTransparentMesh: 1
+--- !u!114 &1292985744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1292985740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: culture.western
 --- !u!1 &1293215122
 GameObject:
   m_ObjectHideFlags: 0
@@ -63282,6 +64975,7 @@ GameObject:
   - component: {fileID: 1305698011}
   - component: {fileID: 1305698013}
   - component: {fileID: 1305698012}
+  - component: {fileID: 1305698014}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -63408,6 +65102,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1305698010}
   m_CullTransparentMesh: 1
+--- !u!114 &1305698014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1305698010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.previous
 --- !u!1 &1306846695
 GameObject:
   m_ObjectHideFlags: 0
@@ -63475,6 +65182,7 @@ GameObject:
   - component: {fileID: 1307877586}
   - component: {fileID: 1307877584}
   - component: {fileID: 1307877585}
+  - component: {fileID: 1307877588}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -63621,6 +65329,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1307877588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307877583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.month_hint
 --- !u!1 &1309640098
 GameObject:
   m_ObjectHideFlags: 0
@@ -64198,6 +65919,7 @@ GameObject:
   - component: {fileID: 1322051081}
   - component: {fileID: 1322051083}
   - component: {fileID: 1322051082}
+  - component: {fileID: 1322051084}
   m_Layer: 0
   m_Name: ToggleLabel
   m_TagString: Untagged
@@ -64324,6 +66046,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1322051080}
   m_CullTransparentMesh: 1
+--- !u!114 &1322051084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322051080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.include_csv
 --- !u!1 &1322565801
 GameObject:
   m_ObjectHideFlags: 0
@@ -64412,6 +66147,7 @@ GameObject:
   - component: {fileID: 1327369831}
   - component: {fileID: 1327369833}
   - component: {fileID: 1327369832}
+  - component: {fileID: 1327369834}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -64538,6 +66274,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1327369830}
   m_CullTransparentMesh: 1
+--- !u!114 &1327369834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1327369830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: notifications.empty
 --- !u!1 &1331509856
 GameObject:
   m_ObjectHideFlags: 0
@@ -64549,6 +66298,7 @@ GameObject:
   - component: {fileID: 1331509857}
   - component: {fileID: 1331509859}
   - component: {fileID: 1331509858}
+  - component: {fileID: 1331509860}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -64675,6 +66425,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1331509856}
   m_CullTransparentMesh: 1
+--- !u!114 &1331509860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1331509856}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.category.decoration
 --- !u!1 &1334292171
 GameObject:
   m_ObjectHideFlags: 0
@@ -64686,6 +66449,7 @@ GameObject:
   - component: {fileID: 1334292172}
   - component: {fileID: 1334292174}
   - component: {fileID: 1334292173}
+  - component: {fileID: 1334292175}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -64812,6 +66576,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1334292171}
   m_CullTransparentMesh: 1
+--- !u!114 &1334292175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334292171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: onboarding.hobbies.title
 --- !u!1 &1339633448
 GameObject:
   m_ObjectHideFlags: 0
@@ -65108,6 +66885,7 @@ GameObject:
   - component: {fileID: 1344757786}
   - component: {fileID: 1344757788}
   - component: {fileID: 1344757787}
+  - component: {fileID: 1344757789}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -65234,6 +67012,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1344757785}
   m_CullTransparentMesh: 1
+--- !u!114 &1344757789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344757785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.title
 --- !u!1 &1345360382
 GameObject:
   m_ObjectHideFlags: 0
@@ -67052,6 +68843,7 @@ GameObject:
   - component: {fileID: 1391357717}
   - component: {fileID: 1391357715}
   - component: {fileID: 1391357716}
+  - component: {fileID: 1391357719}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -67198,6 +68990,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1391357719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391357714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.surname
 --- !u!1 &1392828237
 GameObject:
   m_ObjectHideFlags: 0
@@ -67506,6 +69311,7 @@ GameObject:
   - component: {fileID: 1398019693}
   - component: {fileID: 1398019695}
   - component: {fileID: 1398019694}
+  - component: {fileID: 1398019696}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -67632,6 +69438,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1398019692}
   m_CullTransparentMesh: 1
+--- !u!114 &1398019696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398019692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: support.call_024
 --- !u!1 &1405082985
 GameObject:
   m_ObjectHideFlags: 0
@@ -68407,6 +70226,7 @@ GameObject:
   - component: {fileID: 1414396790}
   - component: {fileID: 1414396792}
   - component: {fileID: 1414396791}
+  - component: {fileID: 1414396793}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -68533,6 +70353,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1414396789}
   m_CullTransparentMesh: 1
+--- !u!114 &1414396793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414396789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.title
 --- !u!1 &1415841755
 GameObject:
   m_ObjectHideFlags: 0
@@ -68619,6 +70452,7 @@ GameObject:
   - component: {fileID: 1417162723}
   - component: {fileID: 1417162725}
   - component: {fileID: 1417162724}
+  - component: {fileID: 1417162726}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -68745,6 +70579,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1417162722}
   m_CullTransparentMesh: 1
+--- !u!114 &1417162726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417162722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.delete_final
 --- !u!1 &1423193397
 GameObject:
   m_ObjectHideFlags: 0
@@ -69377,6 +71224,7 @@ GameObject:
   - component: {fileID: 1435557029}
   - component: {fileID: 1435557028}
   - component: {fileID: 1435557027}
+  - component: {fileID: 1435557031}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -69543,6 +71391,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1435557025}
   m_CullTransparentMesh: 1
+--- !u!114 &1435557031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435557025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigames.search
 --- !u!114 &1436454077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69814,6 +71675,7 @@ GameObject:
   - component: {fileID: 1439322224}
   - component: {fileID: 1439322226}
   - component: {fileID: 1439322225}
+  - component: {fileID: 1439322227}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -69940,6 +71802,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1439322223}
   m_CullTransparentMesh: 1
+--- !u!114 &1439322227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1439322223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.period.90
 --- !u!1 &1442301481
 GameObject:
   m_ObjectHideFlags: 0
@@ -70337,6 +72212,7 @@ GameObject:
   - component: {fileID: 1449470145}
   - component: {fileID: 1449470147}
   - component: {fileID: 1449470146}
+  - component: {fileID: 1449470148}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -70463,6 +72339,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1449470144}
   m_CullTransparentMesh: 1
+--- !u!114 &1449470148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449470144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &1450145778
 GameObject:
   m_ObjectHideFlags: 0
@@ -70793,6 +72682,7 @@ GameObject:
   - component: {fileID: 1454333129}
   - component: {fileID: 1454333131}
   - component: {fileID: 1454333130}
+  - component: {fileID: 1454333132}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -70919,6 +72809,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1454333128}
   m_CullTransparentMesh: 1
+--- !u!114 &1454333132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1454333128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &1457828261
 GameObject:
   m_ObjectHideFlags: 0
@@ -71036,6 +72939,7 @@ GameObject:
   - component: {fileID: 1458003021}
   - component: {fileID: 1458003023}
   - component: {fileID: 1458003022}
+  - component: {fileID: 1458003024}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -71162,6 +73066,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1458003020}
   m_CullTransparentMesh: 1
+--- !u!114 &1458003024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1458003020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: checkin.motive.add_other
 --- !u!1 &1460057623
 GameObject:
   m_ObjectHideFlags: 0
@@ -71390,6 +73307,7 @@ GameObject:
   - component: {fileID: 1467263685}
   - component: {fileID: 1467263687}
   - component: {fileID: 1467263686}
+  - component: {fileID: 1467263688}
   m_Layer: 0
   m_Name: SubLabel
   m_TagString: Untagged
@@ -71516,6 +73434,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1467263684}
   m_CullTransparentMesh: 1
+--- !u!114 &1467263688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1467263684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.streak.best
 --- !u!1 &1470512652
 GameObject:
   m_ObjectHideFlags: 0
@@ -71879,6 +73810,7 @@ GameObject:
   - component: {fileID: 1485171164}
   - component: {fileID: 1485171166}
   - component: {fileID: 1485171165}
+  - component: {fileID: 1485171167}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -72005,6 +73937,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1485171163}
   m_CullTransparentMesh: 1
+--- !u!114 &1485171167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485171163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.back
 --- !u!1 &1486986942
 GameObject:
   m_ObjectHideFlags: 0
@@ -72016,6 +73961,7 @@ GameObject:
   - component: {fileID: 1486986943}
   - component: {fileID: 1486986945}
   - component: {fileID: 1486986944}
+  - component: {fileID: 1486986946}
   m_Layer: 0
   m_Name: PeriodTitleLabel
   m_TagString: Untagged
@@ -72142,6 +74088,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1486986942}
   m_CullTransparentMesh: 1
+--- !u!114 &1486986946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1486986942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.period
 --- !u!1 &1488602574
 GameObject:
   m_ObjectHideFlags: 0
@@ -73034,6 +74993,7 @@ GameObject:
   - component: {fileID: 1512634814}
   - component: {fileID: 1512634816}
   - component: {fileID: 1512634815}
+  - component: {fileID: 1512634817}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -73160,6 +75120,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1512634813}
   m_CullTransparentMesh: 1
+--- !u!114 &1512634817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512634813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.back
 --- !u!1 &1512940556
 GameObject:
   m_ObjectHideFlags: 0
@@ -74063,6 +76036,7 @@ GameObject:
   - component: {fileID: 1530924854}
   - component: {fileID: 1530924856}
   - component: {fileID: 1530924855}
+  - component: {fileID: 1530924857}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -74131,6 +76105,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1530924853}
   m_CullTransparentMesh: 1
+--- !u!114 &1530924857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1530924853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.meditation
 --- !u!1 &1531103290
 GameObject:
   m_ObjectHideFlags: 0
@@ -74515,6 +76502,7 @@ GameObject:
   - component: {fileID: 1538413124}
   - component: {fileID: 1538413126}
   - component: {fileID: 1538413125}
+  - component: {fileID: 1538413127}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -74641,6 +76629,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1538413123}
   m_CullTransparentMesh: 1
+--- !u!114 &1538413127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538413123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.period.week
 --- !u!1 &1539491764
 GameObject:
   m_ObjectHideFlags: 0
@@ -74890,6 +76891,7 @@ GameObject:
   - component: {fileID: 1543237686}
   - component: {fileID: 1543237688}
   - component: {fileID: 1543237687}
+  - component: {fileID: 1543237689}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -75016,6 +77018,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1543237685}
   m_CullTransparentMesh: 1
+--- !u!114 &1543237689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1543237685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.period.month
 --- !u!1 &1546265329
 GameObject:
   m_ObjectHideFlags: 0
@@ -75447,6 +77462,7 @@ GameObject:
   - component: {fileID: 1560402458}
   - component: {fileID: 1560402456}
   - component: {fileID: 1560402457}
+  - component: {fileID: 1560402460}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -75593,6 +77609,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1560402460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560402455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.name
 --- !u!1 &1560871737
 GameObject:
   m_ObjectHideFlags: 0
@@ -76411,6 +78440,7 @@ GameObject:
   - component: {fileID: 1580398384}
   - component: {fileID: 1580398386}
   - component: {fileID: 1580398385}
+  - component: {fileID: 1580398387}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -76537,6 +78567,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1580398383}
   m_CullTransparentMesh: 1
+--- !u!114 &1580398387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1580398383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.tab.room
 --- !u!1 &1581622651
 GameObject:
   m_ObjectHideFlags: 0
@@ -76549,6 +78592,7 @@ GameObject:
   - component: {fileID: 1581622655}
   - component: {fileID: 1581622654}
   - component: {fileID: 1581622653}
+  - component: {fileID: 1581622656}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -76695,6 +78739,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1581622651}
   m_CullTransparentMesh: 1
+--- !u!114 &1581622656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581622651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.email
 --- !u!1 &1582291191
 GameObject:
   m_ObjectHideFlags: 0
@@ -77076,6 +79133,7 @@ GameObject:
   - component: {fileID: 1592116410}
   - component: {fileID: 1592116412}
   - component: {fileID: 1592116411}
+  - component: {fileID: 1592116413}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -77202,6 +79260,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1592116409}
   m_CullTransparentMesh: 1
+--- !u!114 &1592116413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592116409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.change_password
 --- !u!1 &1592147578
 GameObject:
   m_ObjectHideFlags: 0
@@ -77301,6 +79372,7 @@ GameObject:
   - component: {fileID: 1592877217}
   - component: {fileID: 1592877219}
   - component: {fileID: 1592877218}
+  - component: {fileID: 1592877220}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -77369,6 +79441,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1592877216}
   m_CullTransparentMesh: 1
+--- !u!114 &1592877220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592877216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.traveling
 --- !u!1 &1596839296
 GameObject:
   m_ObjectHideFlags: 0
@@ -77380,6 +79465,7 @@ GameObject:
   - component: {fileID: 1596839297}
   - component: {fileID: 1596839299}
   - component: {fileID: 1596839298}
+  - component: {fileID: 1596839300}
   m_Layer: 0
   m_Name: CardTitle
   m_TagString: Untagged
@@ -77506,6 +79592,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1596839296}
   m_CullTransparentMesh: 1
+--- !u!114 &1596839300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596839296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.mood.title
 --- !u!1 &1597981294
 GameObject:
   m_ObjectHideFlags: 0
@@ -78736,6 +80835,7 @@ GameObject:
   - component: {fileID: 1632148179}
   - component: {fileID: 1632148181}
   - component: {fileID: 1632148180}
+  - component: {fileID: 1632148182}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -78862,6 +80962,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1632148178}
   m_CullTransparentMesh: 1
+--- !u!114 &1632148182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1632148178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.confirm
 --- !u!1 &1632565787
 GameObject:
   m_ObjectHideFlags: 0
@@ -79011,6 +81124,7 @@ GameObject:
   - component: {fileID: 1633128057}
   - component: {fileID: 1633128056}
   - component: {fileID: 1633128055}
+  - component: {fileID: 1633128058}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -79157,6 +81271,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1633128053}
   m_CullTransparentMesh: 1
+--- !u!114 &1633128058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633128053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: who5.done
 --- !u!1 &1635065389
 GameObject:
   m_ObjectHideFlags: 0
@@ -80654,6 +82781,7 @@ GameObject:
   - component: {fileID: 1660621319}
   - component: {fileID: 1660621321}
   - component: {fileID: 1660621320}
+  - component: {fileID: 1660621322}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -80780,6 +82908,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1660621318}
   m_CullTransparentMesh: 1
+--- !u!114 &1660621322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1660621318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.language.title
 --- !u!1 &1661774136
 GameObject:
   m_ObjectHideFlags: 0
@@ -81218,6 +83359,7 @@ GameObject:
   - component: {fileID: 1673025087}
   - component: {fileID: 1673025089}
   - component: {fileID: 1673025088}
+  - component: {fileID: 1673025090}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -81344,6 +83486,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1673025086}
   m_CullTransparentMesh: 1
+--- !u!114 &1673025090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673025086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: account.logout
 --- !u!1 &1673817804
 GameObject:
   m_ObjectHideFlags: 0
@@ -81719,6 +83874,7 @@ GameObject:
   - component: {fileID: 1689070503}
   - component: {fileID: 1689070505}
   - component: {fileID: 1689070504}
+  - component: {fileID: 1689070506}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -81787,6 +83943,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1689070502}
   m_CullTransparentMesh: 1
+--- !u!114 &1689070506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689070502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: culture.asian
 --- !u!1 &1692204317
 GameObject:
   m_ObjectHideFlags: 0
@@ -82674,6 +84843,7 @@ GameObject:
   - component: {fileID: 1713770083}
   - component: {fileID: 1713770085}
   - component: {fileID: 1713770084}
+  - component: {fileID: 1713770086}
   m_Layer: 0
   m_Name: Day
   m_TagString: Untagged
@@ -82800,6 +84970,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1713770082}
   m_CullTransparentMesh: 1
+--- !u!114 &1713770086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1713770082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.weekday.mon
 --- !u!1 &1718790996
 GameObject:
   m_ObjectHideFlags: 0
@@ -82951,6 +85134,7 @@ GameObject:
   - component: {fileID: 1724269761}
   - component: {fileID: 1724269763}
   - component: {fileID: 1724269762}
+  - component: {fileID: 1724269764}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -83077,6 +85261,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1724269760}
   m_CullTransparentMesh: 1
+--- !u!114 &1724269764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724269760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.cancel
 --- !u!1 &1724806242
 GameObject:
   m_ObjectHideFlags: 0
@@ -83317,6 +85514,7 @@ GameObject:
   - component: {fileID: 1730590812}
   - component: {fileID: 1730590814}
   - component: {fileID: 1730590813}
+  - component: {fileID: 1730590815}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -83443,6 +85641,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1730590811}
   m_CullTransparentMesh: 1
+--- !u!114 &1730590815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730590811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: who5.start
 --- !u!1 &1730753771
 GameObject:
   m_ObjectHideFlags: 0
@@ -83550,6 +85761,7 @@ GameObject:
   - component: {fileID: 1732585204}
   - component: {fileID: 1732585206}
   - component: {fileID: 1732585205}
+  - component: {fileID: 1732585207}
   m_Layer: 0
   m_Name: DescriptionLabel
   m_TagString: Untagged
@@ -83677,6 +85889,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1732585203}
   m_CullTransparentMesh: 1
+--- !u!114 &1732585207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732585203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.description
 --- !u!1 &1735995095
 GameObject:
   m_ObjectHideFlags: 0
@@ -84321,6 +86546,7 @@ GameObject:
   - component: {fileID: 1746130435}
   - component: {fileID: 1746130434}
   - component: {fileID: 1746130433}
+  - component: {fileID: 1746130436}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -84467,6 +86693,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1746130431}
   m_CullTransparentMesh: 1
+--- !u!114 &1746130436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746130431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: checkin.motive.placeholder
 --- !u!1 &1748888299
 GameObject:
   m_ObjectHideFlags: 0
@@ -84780,6 +87019,7 @@ GameObject:
   - component: {fileID: 1759174706}
   - component: {fileID: 1759174708}
   - component: {fileID: 1759174707}
+  - component: {fileID: 1759174709}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -84906,6 +87146,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1759174705}
   m_CullTransparentMesh: 1
+--- !u!114 &1759174709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1759174705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.period.7
 --- !u!1 &1760826398
 GameObject:
   m_ObjectHideFlags: 0
@@ -84917,6 +87170,7 @@ GameObject:
   - component: {fileID: 1760826399}
   - component: {fileID: 1760826401}
   - component: {fileID: 1760826400}
+  - component: {fileID: 1760826402}
   m_Layer: 0
   m_Name: ConfirmLabel
   m_TagString: Untagged
@@ -85044,6 +87298,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1760826398}
   m_CullTransparentMesh: 1
+--- !u!114 &1760826402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1760826398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: home.logout.message
 --- !u!1 &1762354257
 GameObject:
   m_ObjectHideFlags: 0
@@ -85307,6 +87574,7 @@ GameObject:
   - component: {fileID: 1771329317}
   - component: {fileID: 1771329319}
   - component: {fileID: 1771329318}
+  - component: {fileID: 1771329320}
   m_Layer: 0
   m_Name: CardTitle
   m_TagString: Untagged
@@ -85433,6 +87701,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1771329316}
   m_CullTransparentMesh: 1
+--- !u!114 &1771329320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1771329316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.help.title
 --- !u!1 &1771883420
 GameObject:
   m_ObjectHideFlags: 0
@@ -85953,6 +88234,7 @@ GameObject:
   - component: {fileID: 1792817019}
   - component: {fileID: 1792817021}
   - component: {fileID: 1792817020}
+  - component: {fileID: 1792817022}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -86079,6 +88361,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1792817018}
   m_CullTransparentMesh: 1
+--- !u!114 &1792817022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792817018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: minigames.all
 --- !u!1 &1792874446
 GameObject:
   m_ObjectHideFlags: 0
@@ -86279,6 +88574,7 @@ GameObject:
   - component: {fileID: 1797366158}
   - component: {fileID: 1797366160}
   - component: {fileID: 1797366159}
+  - component: {fileID: 1797366161}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -86347,6 +88643,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1797366157}
   m_CullTransparentMesh: 1
+--- !u!114 &1797366161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1797366157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.cooking
 --- !u!1 &1804409193
 GameObject:
   m_ObjectHideFlags: 0
@@ -86359,6 +88668,7 @@ GameObject:
   - component: {fileID: 1804409196}
   - component: {fileID: 1804409194}
   - component: {fileID: 1804409195}
+  - component: {fileID: 1804409198}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -86505,6 +88815,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1804409198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804409193}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: diary.entry.content
 --- !u!1 &1804913764
 GameObject:
   m_ObjectHideFlags: 0
@@ -87631,6 +89954,7 @@ GameObject:
   - component: {fileID: 1836712932}
   - component: {fileID: 1836712934}
   - component: {fileID: 1836712933}
+  - component: {fileID: 1836712935}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -87757,6 +90081,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1836712931}
   m_CullTransparentMesh: 1
+--- !u!114 &1836712935
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1836712931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.place
 --- !u!1 &1837498582
 GameObject:
   m_ObjectHideFlags: 0
@@ -88288,6 +90625,7 @@ GameObject:
   - component: {fileID: 1844226590}
   - component: {fileID: 1844226592}
   - component: {fileID: 1844226591}
+  - component: {fileID: 1844226593}
   m_Layer: 0
   m_Name: Day (6)
   m_TagString: Untagged
@@ -88414,6 +90752,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1844226589}
   m_CullTransparentMesh: 1
+--- !u!114 &1844226593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844226589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.weekday.sun
 --- !u!1 &1847617431
 GameObject:
   m_ObjectHideFlags: 0
@@ -88562,6 +90913,7 @@ GameObject:
   - component: {fileID: 1849195560}
   - component: {fileID: 1849195562}
   - component: {fileID: 1849195561}
+  - component: {fileID: 1849195563}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -88630,6 +90982,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1849195559}
   m_CullTransparentMesh: 1
+--- !u!114 &1849195563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849195559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.sport
 --- !u!1 &1860071274
 GameObject:
   m_ObjectHideFlags: 0
@@ -89425,6 +91790,7 @@ GameObject:
   - component: {fileID: 1881286097}
   - component: {fileID: 1881286099}
   - component: {fileID: 1881286098}
+  - component: {fileID: 1881286100}
   m_Layer: 0
   m_Name: LoadingText
   m_TagString: Untagged
@@ -89551,6 +91917,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1881286096}
   m_CullTransparentMesh: 1
+--- !u!114 &1881286100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881286096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.loading
 --- !u!1 &1884233309
 GameObject:
   m_ObjectHideFlags: 0
@@ -90316,6 +92695,7 @@ GameObject:
   - component: {fileID: 1903953713}
   - component: {fileID: 1903953715}
   - component: {fileID: 1903953714}
+  - component: {fileID: 1903953716}
   m_Layer: 0
   m_Name: SectionTitle
   m_TagString: Untagged
@@ -90442,6 +92822,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1903953712}
   m_CullTransparentMesh: 1
+--- !u!114 &1903953716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1903953712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: checkin.photos.title
 --- !u!1 &1905797044
 GameObject:
   m_ObjectHideFlags: 0
@@ -91916,6 +94309,7 @@ GameObject:
   - component: {fileID: 1938128508}
   - component: {fileID: 1938128510}
   - component: {fileID: 1938128509}
+  - component: {fileID: 1938128511}
   m_Layer: 0
   m_Name: EmotionQuestion
   m_TagString: Untagged
@@ -92042,6 +94436,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1938128507}
   m_CullTransparentMesh: 1
+--- !u!114 &1938128511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938128507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: postgame.feeling
 --- !u!1 &1941785933
 GameObject:
   m_ObjectHideFlags: 0
@@ -92242,6 +94649,7 @@ GameObject:
   - component: {fileID: 1943482662}
   - component: {fileID: 1943482664}
   - component: {fileID: 1943482663}
+  - component: {fileID: 1943482665}
   m_Layer: 0
   m_Name: LabelMessage
   m_TagString: Untagged
@@ -92368,6 +94776,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1943482661}
   m_CullTransparentMesh: 1
+--- !u!114 &1943482665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943482661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.account.delete_message2
 --- !u!1 &1944655530
 GameObject:
   m_ObjectHideFlags: 0
@@ -92379,6 +94800,7 @@ GameObject:
   - component: {fileID: 1944655531}
   - component: {fileID: 1944655533}
   - component: {fileID: 1944655532}
+  - component: {fileID: 1944655534}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -92505,6 +94927,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1944655530}
   m_CullTransparentMesh: 1
+--- !u!114 &1944655534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1944655530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.audio.title
 --- !u!1 &1949524243
 GameObject:
   m_ObjectHideFlags: 0
@@ -92877,6 +95312,7 @@ GameObject:
   - component: {fileID: 1955387899}
   - component: {fileID: 1955387901}
   - component: {fileID: 1955387900}
+  - component: {fileID: 1955387902}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -93003,6 +95439,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1955387898}
   m_CullTransparentMesh: 1
+--- !u!114 &1955387902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955387898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.confirm
 --- !u!1 &1955733183
 GameObject:
   m_ObjectHideFlags: 0
@@ -94182,6 +96631,7 @@ GameObject:
   - component: {fileID: 1983896141}
   - component: {fileID: 1983896143}
   - component: {fileID: 1983896142}
+  - component: {fileID: 1983896144}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -94250,6 +96700,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1983896140}
   m_CullTransparentMesh: 1
+--- !u!114 &1983896144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1983896140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.volunteering
 --- !u!1 &1990193949
 GameObject:
   m_ObjectHideFlags: 0
@@ -94262,6 +96725,7 @@ GameObject:
   - component: {fileID: 1990193952}
   - component: {fileID: 1990193950}
   - component: {fileID: 1990193951}
+  - component: {fileID: 1990193954}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -94408,6 +96872,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1990193954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990193949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.day_hint
 --- !u!1 &1996872805
 GameObject:
   m_ObjectHideFlags: 0
@@ -94600,6 +97077,7 @@ GameObject:
   - component: {fileID: 1998396024}
   - component: {fileID: 1998396023}
   - component: {fileID: 1998396022}
+  - component: {fileID: 1998396025}
   m_Layer: 0
   m_Name: LabelReminder
   m_TagString: Untagged
@@ -94746,6 +97224,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1998396020}
   m_CullTransparentMesh: 1
+--- !u!114 &1998396025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998396020}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.notifications.hour
 --- !u!1 &2003103119
 GameObject:
   m_ObjectHideFlags: 0
@@ -94899,6 +97390,7 @@ GameObject:
   - component: {fileID: 2005166251}
   - component: {fileID: 2005166253}
   - component: {fileID: 2005166252}
+  - component: {fileID: 2005166254}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -95025,6 +97517,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2005166250}
   m_CullTransparentMesh: 1
+--- !u!114 &2005166254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005166250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.period.all
 --- !u!1 &2005780103
 GameObject:
   m_ObjectHideFlags: 0
@@ -95036,6 +97541,7 @@ GameObject:
   - component: {fileID: 2005780104}
   - component: {fileID: 2005780106}
   - component: {fileID: 2005780105}
+  - component: {fileID: 2005780107}
   m_Layer: 0
   m_Name: LabelTitle
   m_TagString: Untagged
@@ -95148,7 +97654,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -98.112, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -95162,6 +97668,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2005780103}
   m_CullTransparentMesh: 1
+--- !u!114 &2005780107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005780103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.title
 --- !u!1 &2006134449
 GameObject:
   m_ObjectHideFlags: 0
@@ -95173,6 +97692,7 @@ GameObject:
   - component: {fileID: 2006134450}
   - component: {fileID: 2006134452}
   - component: {fileID: 2006134451}
+  - component: {fileID: 2006134453}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -95299,6 +97819,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2006134449}
   m_CullTransparentMesh: 1
+--- !u!114 &2006134453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006134449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.continue
 --- !u!1 &2006969081
 GameObject:
   m_ObjectHideFlags: 0
@@ -95773,6 +98306,7 @@ GameObject:
   - component: {fileID: 2022669568}
   - component: {fileID: 2022669570}
   - component: {fileID: 2022669569}
+  - component: {fileID: 2022669571}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -95841,6 +98375,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2022669567}
   m_CullTransparentMesh: 1
+--- !u!114 &2022669571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2022669567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: culture.latin_american
 --- !u!1 &2027804507
 GameObject:
   m_ObjectHideFlags: 0
@@ -96549,6 +99096,7 @@ GameObject:
   - component: {fileID: 2043001606}
   - component: {fileID: 2043001608}
   - component: {fileID: 2043001607}
+  - component: {fileID: 2043001609}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -96675,6 +99223,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2043001605}
   m_CullTransparentMesh: 1
+--- !u!114 &2043001609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043001605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: export.open
 --- !u!1 &2044402454
 GameObject:
   m_ObjectHideFlags: 0
@@ -96919,6 +99480,7 @@ GameObject:
   - component: {fileID: 2046406833}
   - component: {fileID: 2046406832}
   - component: {fileID: 2046406831}
+  - component: {fileID: 2046406834}
   m_Layer: 0
   m_Name: Placeholder
   m_TagString: Untagged
@@ -97065,6 +99627,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2046406829}
   m_CullTransparentMesh: 1
+--- !u!114 &2046406834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2046406829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: form.surname
 --- !u!1 &2052121315
 GameObject:
   m_ObjectHideFlags: 0
@@ -97395,6 +99970,7 @@ GameObject:
   - component: {fileID: 2054824383}
   - component: {fileID: 2054824385}
   - component: {fileID: 2054824384}
+  - component: {fileID: 2054824386}
   m_Layer: 0
   m_Name: TitleLabel
   m_TagString: Untagged
@@ -97521,6 +100097,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2054824382}
   m_CullTransparentMesh: 1
+--- !u!114 &2054824386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054824382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: stats.title
 --- !u!1 &2055186096
 GameObject:
   m_ObjectHideFlags: 0
@@ -98383,6 +100972,7 @@ GameObject:
   - component: {fileID: 2073681193}
   - component: {fileID: 2073681192}
   - component: {fileID: 2073681191}
+  - component: {fileID: 2073681194}
   m_Layer: 0
   m_Name: LabelColorBlindness
   m_TagString: Untagged
@@ -98529,6 +101119,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2073681189}
   m_CullTransparentMesh: 1
+--- !u!114 &2073681194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073681189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.colorblind.title
 --- !u!1 &2082978319
 GameObject:
   m_ObjectHideFlags: 0
@@ -98540,6 +101143,7 @@ GameObject:
   - component: {fileID: 2082978320}
   - component: {fileID: 2082978322}
   - component: {fileID: 2082978321}
+  - component: {fileID: 2082978323}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -98608,6 +101212,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2082978319}
   m_CullTransparentMesh: 1
+--- !u!114 &2082978323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2082978319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.hiking
 --- !u!1 &2083961980
 GameObject:
   m_ObjectHideFlags: 0
@@ -99723,6 +102340,7 @@ GameObject:
   - component: {fileID: 2101701008}
   - component: {fileID: 2101701010}
   - component: {fileID: 2101701009}
+  - component: {fileID: 2101701011}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -99849,6 +102467,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2101701007}
   m_CullTransparentMesh: 1
+--- !u!114 &2101701011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101701007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.colorblind.none
 --- !u!1 &2102787074
 GameObject:
   m_ObjectHideFlags: 0
@@ -100069,6 +102700,7 @@ GameObject:
   - component: {fileID: 2105851555}
   - component: {fileID: 2105851554}
   - component: {fileID: 2105851553}
+  - component: {fileID: 2105851556}
   m_Layer: 0
   m_Name: LabelWarning
   m_TagString: Untagged
@@ -100215,6 +102847,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2105851551}
   m_CullTransparentMesh: 1
+--- !u!114 &2105851556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105851551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.notifications.streak
 --- !u!1 &2105914591
 GameObject:
   m_ObjectHideFlags: 0
@@ -100758,6 +103403,7 @@ GameObject:
   - component: {fileID: 2112830224}
   - component: {fileID: 2112830226}
   - component: {fileID: 2112830225}
+  - component: {fileID: 2112830227}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -100884,6 +103530,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2112830223}
   m_CullTransparentMesh: 1
+--- !u!114 &2112830227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2112830223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: settings.colorblind.deuteranopia
 --- !u!1 &2114819968
 GameObject:
   m_ObjectHideFlags: 0
@@ -101737,6 +104396,7 @@ GameObject:
   - component: {fileID: 2134638133}
   - component: {fileID: 2134638135}
   - component: {fileID: 2134638134}
+  - component: {fileID: 2134638136}
   m_Layer: 0
   m_Name: Label
   m_TagString: Untagged
@@ -101805,6 +104465,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2134638132}
   m_CullTransparentMesh: 1
+--- !u!114 &2134638136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134638132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: hobby_label.reading
 --- !u!1 &2135261526
 GameObject:
   m_ObjectHideFlags: 0
@@ -101891,6 +104564,7 @@ GameObject:
   - component: {fileID: 2140004287}
   - component: {fileID: 2140004289}
   - component: {fileID: 2140004288}
+  - component: {fileID: 2140004290}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -102017,6 +104691,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2140004286}
   m_CullTransparentMesh: 1
+--- !u!114 &2140004290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2140004286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: support.call_112
 --- !u!1 &2141480220
 GameObject:
   m_ObjectHideFlags: 0
@@ -102445,8 +105132,6 @@ MonoBehaviour:
   _inputs:
   - {fileID: 1045199850}
   _label: {fileID: 3284660491274804196}
-  _showText: Ver
-  _hideText: Ocultar
   _icon: {fileID: 0}
   _showSprite: {fileID: 0}
   _hideSprite: {fileID: 0}
@@ -102685,6 +105370,7 @@ GameObject:
   - component: {fileID: 8821627895685388019}
   - component: {fileID: 7460400760495590086}
   - component: {fileID: 5129199291643824692}
+  - component: {fileID: 8821627895685388020}
   m_Layer: 0
   m_Name: ComingSoonLabel
   m_TagString: Untagged
@@ -102961,6 +105647,7 @@ GameObject:
   - component: {fileID: 6049125444093185624}
   - component: {fileID: 5496592308340036298}
   - component: {fileID: 4821299556919581045}
+  - component: {fileID: 8116608026318299615}
   m_Layer: 0
   m_Name: ComingSoonLabel
   m_TagString: Untagged
@@ -102968,6 +105655,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8116608026318299615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8116608026318299614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: common.coming_soon
 --- !u!224 &8562455634976821916
 RectTransform:
   m_ObjectHideFlags: 0
@@ -103014,6 +105714,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 800, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8821627895685388020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4911894417132698968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b0037055549e1c41ba5b11c7e7f03d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LutraCore::Lutra.UI.Components.LocalizedText
+  _key: safezone.coming_soon
 --- !u!222 &8982575520816328073
 CanvasRenderer:
   m_ObjectHideFlags: 0

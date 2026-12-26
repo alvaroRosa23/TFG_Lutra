@@ -5,6 +5,12 @@ namespace Lutra.Core.Architecture
     /// </summary>
     public interface IAppState
     {
+        /// <summary>false si algo ocultó el estado sin salir de él.</summary>
+        bool IsVisible { get; }
+
+        /// <summary>Vuelve a mostrar el estado sin entrar de nuevo en él.</summary>
+        void Show();
+
         /// <summary>Llamado al entrar en este estado.</summary>
         void OnEnter();
 
